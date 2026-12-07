@@ -1,0 +1,4414 @@
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Healthcare Compliance &amp; Inspection Readiness — Panta Healthcare
+      Solutions
+    </title>
+    <meta
+      name="description"
+      content="Panta helps South African GP practices and specialists become inspection-ready through practical compliance, training and quality improvement."
+    />
+    <meta name="theme-color" content="#1F2326" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Oswald:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @font-face {
+        font-family: "Loral Virel";
+        src: url("loral-virel/LoralVirel.ttf") format("truetype");
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+      }
+      :root {
+        --teal-50: #edfafc;
+        --teal-100: #d6f3f7;
+        --teal-500: #2fbacb;
+        --teal-600: #1e9ead;
+        --teal-700: #0e7c8a;
+        --teal-800: #0a5f6a;
+        --gold-50: #faf4e8;
+        --gold-100: #f2e3c4;
+        --gold-400: #ddb05a;
+        --gold-500: #cc9933;
+        --gold-600: #b08227;
+        --gold-700: #8a6419;
+        --n0: #fff;
+        --n50: #f7f7f5;
+        --n100: #f1f1ef;
+        --n200: #e4e4e2;
+        --n300: #ccc;
+        --n400: #a8acad;
+        --n500: #7a7f81;
+        --n600: #5a5f61;
+        --n700: #3f4548;
+        --n800: #2c3032;
+        --n900: #1f2326;
+        --font-display: "Oswald", "Arial Narrow", sans-serif;
+        --font-head: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+        --font-body: "Open Sans", "Segoe UI", Roboto, Arial, sans-serif;
+        --font-accent: "Loral Virel", Georgia, serif;
+        --container: 77.5rem;
+        --gutter: clamp(1.25rem, 4vw, 4rem);
+        --section: clamp(4rem, 8vw, 8rem);
+        --radius: 2px;
+        --shadow: 0 16px 40px rgba(31, 35, 38, 0.12);
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: #fff;
+        color: var(--n700);
+        font: 400 1.0625rem/1.7 var(--font-body);
+        -webkit-font-smoothing: antialiased;
+      }
+      body.nav-open {
+        overflow: hidden;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: inherit;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: var(--font-head);
+        color: var(--n900);
+        margin: 0 0 0.5em;
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+      }
+      p {
+        margin: 0 0 1rem;
+      }
+      ul,
+      ol {
+        margin: 0 0 1rem;
+      }
+      strong {
+        color: var(--n900);
+      }
+      ::selection {
+        background: var(--gold-100);
+        color: var(--n900);
+      }
+      :focus-visible {
+        outline: 3px solid var(--teal-700);
+        outline-offset: 2px;
+      }
+      .skip-link {
+        position: absolute;
+        left: 1rem;
+        top: -100px;
+        z-index: 200;
+        background: var(--n900);
+        color: #fff;
+        padding: 0.75rem 1rem;
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .skip-link:focus {
+        top: 1rem;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .icon {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+      .sprite {
+        position: absolute;
+        width: 0;
+        height: 0;
+        overflow: hidden;
+      }
+      .container {
+        width: 100%;
+        max-width: var(--container);
+        margin: 0 auto;
+        padding: 0 var(--gutter);
+      }
+      .container--narrow {
+        max-width: 47.5rem;
+      }
+      .section {
+        padding: var(--section) 0;
+        position: relative;
+      }
+      .section--sm {
+        padding: clamp(3rem, 6vw, 5rem) 0;
+      }
+      .section--paper {
+        background: var(--n50);
+      }
+      .section--ash {
+        background: var(--n300);
+      }
+      .section--teal {
+        background: var(--teal-500);
+        color: var(--n900);
+        overflow: hidden;
+      }
+      .section--gold {
+        background: var(--gold-500);
+        color: var(--n900);
+        overflow: hidden;
+      }
+      .section--dark {
+        background: var(--n900);
+        color: rgba(255, 255, 255, 0.82);
+        overflow: hidden;
+      }
+      .section--dark h2,
+      .section--dark h3 {
+        color: #fff;
+      }
+      .section--teal p,
+      .section--gold p {
+        color: rgba(31, 35, 38, 0.82);
+      }
+      .section--teal .lead,
+      .section--gold .lead {
+        color: rgba(31, 35, 38, 0.82);
+      }
+      .section--dark .lead {
+        color: rgba(255, 255, 255, 0.8);
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--teal-700);
+        margin: 0 0 0.9rem;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 12px;
+        height: 12px;
+        background: var(--gold-500);
+        flex: none;
+      }
+      .eyebrow--light {
+        color: rgba(255, 255, 255, 0.9);
+      }
+      .section--teal .eyebrow,
+      .section--gold .eyebrow,
+      .section--ash .eyebrow {
+        color: var(--n900);
+      }
+      .section--dark .eyebrow {
+        color: var(--gold-400);
+      }
+      .display {
+        font-family: var(--font-display);
+        text-transform: uppercase;
+        font-weight: 700;
+        line-height: 0.95;
+        letter-spacing: 0.01em;
+        color: #fff;
+      }
+      .h2 {
+        font-family: var(--font-accent);
+        font-size: clamp(2rem, 3.5vw, 3rem);
+        font-weight: 800;
+      }
+      .h3 {
+        font-size: clamp(1.3rem, 2vw, 1.65rem);
+        font-weight: 800;
+      }
+      .lead {
+        font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+        line-height: 1.6;
+        color: var(--n700);
+        max-width: 62ch;
+      }
+      .accent {
+        color: var(--gold-700);
+      }
+      .section--dark .accent {
+        color: var(--gold-400);
+      }
+      .section--teal .accent,
+      .section--gold .accent {
+        color: var(--n900);
+        text-decoration: underline;
+        text-decoration-color: rgba(31, 35, 38, 0.35);
+        text-underline-offset: 0.12em;
+      }
+      .text-center {
+        text-align: center;
+      }
+      .text-center .eyebrow,
+      .text-center .lead {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .section-head {
+        margin-bottom: clamp(2rem, 4vw, 3.5rem);
+        max-width: 72ch;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        min-height: 48px;
+        padding: 0 1.5rem;
+        border: 1px solid transparent;
+        border-radius: var(--radius);
+        font: 700 0.8125rem/1 var(--font-body);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          background 0.2s var(--ease),
+          color 0.2s var(--ease),
+          border-color 0.2s var(--ease),
+          transform 0.2s var(--ease);
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+      .btn:active {
+        transform: none;
+      }
+      .btn .icon {
+        width: 16px;
+        height: 16px;
+      }
+      .btn--primary {
+        background: var(--gold-500);
+        color: var(--n900);
+      }
+      .btn--primary:hover {
+        background: var(--gold-600);
+      }
+      .btn--secondary {
+        border-color: var(--n900);
+        color: var(--n900);
+        background: transparent;
+      }
+      .btn--secondary:hover {
+        background: var(--n900);
+        color: #fff;
+      }
+      .btn--light {
+        border-color: rgba(255, 255, 255, 0.85);
+        color: #fff;
+        background: transparent;
+      }
+      .btn--light:hover {
+        background: #fff;
+        color: var(--n900);
+      }
+      .btn--sm {
+        min-height: 40px;
+        padding: 0 1rem;
+        font-size: 0.72rem;
+      }
+      .btn--block {
+        width: 100%;
+      }
+      .link-arrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-weight: 700;
+        font-size: 0.85rem;
+        letter-spacing: 0.04em;
+        color: var(--teal-700);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        padding: 0.35rem 0;
+      }
+      .link-arrow:hover {
+        border-color: currentColor;
+      }
+      .link-arrow .icon {
+        transition: transform 0.2s var(--ease);
+      }
+      .link-arrow:hover .icon {
+        transform: translateX(4px);
+      }
+      .section--dark .link-arrow {
+        color: var(--gold-400);
+      }
+      /* ---------- Header ---------- */
+      .site-header {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 80;
+        height: 80px;
+        background: #fff;
+        border-bottom: 1px solid transparent;
+        transition:
+          background 0.25s var(--ease),
+          box-shadow 0.25s var(--ease),
+          border-color 0.25s var(--ease);
+      }
+      .site-header.scrolled {
+        border-color: var(--n200);
+        box-shadow: 0 4px 20px rgba(31, 35, 38, 0.07);
+      }
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 100%;
+        gap: 1.5rem;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        text-decoration: none;
+        color: var(--n900);
+        flex: 0 1 auto;
+        min-width: 0;
+      }
+      .logo-mark {
+        width: 40px;
+        height: 40px;
+        flex: none;
+      }
+      .brand-word {
+        min-width: 0;
+        font-family: var(--font-accent);
+        font-size: 1.12rem;
+        line-height: 1;
+        letter-spacing: 0.005em;
+        color: inherit;
+      }
+      .brand-word small {
+        display: block;
+        font-family: var(--font-body);
+        font-size: 0.55rem;
+        letter-spacing: 0.19em;
+        text-transform: uppercase;
+        color: var(--n600);
+        margin-left: 0.4em;
+        font-weight: 700;
+      }
+      .desktop-nav {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin-left: auto;
+      }
+      .desktop-nav > a,
+      .nav-menu > summary {
+        font-size: 0.9rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        color: var(--n700);
+        text-decoration: none;
+        padding: 0.55rem 0;
+        border-bottom: 2px solid transparent;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .desktop-nav > a:hover,
+      .nav-menu > summary:hover {
+        border-color: var(--gold-500);
+        color: var(--n900);
+      }
+      .desktop-nav > a[aria-current="page"] {
+        border-color: var(--gold-500);
+        color: var(--n900);
+      }
+      .nav-menu {
+        position: relative;
+      }
+      .nav-menu > summary {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        list-style: none;
+      }
+      .nav-menu > summary::-webkit-details-marker {
+        display: none;
+      }
+      .nav-menu > summary .icon {
+        width: 14px;
+        height: 14px;
+        transition: transform 0.2s var(--ease);
+      }
+      .nav-menu[open] > summary .icon {
+        transform: rotate(180deg);
+      }
+      .dropdown {
+        position: absolute;
+        top: calc(100% + 0.6rem);
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(680px, 90vw);
+        background: #fff;
+        border: 1px solid var(--n200);
+        border-top: 3px solid var(--gold-500);
+        box-shadow: var(--shadow);
+        padding: 1.5rem;
+        display: grid;
+        grid-template-columns: 1fr 1.25fr;
+        gap: 1.5rem;
+        color: var(--n900);
+      }
+      .drop-label {
+        font-size: 0.68rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: var(--teal-700);
+        margin: 0 0 0.5rem;
+      }
+      .dropdown a {
+        display: block;
+        padding: 0.5rem 0.25rem;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.85rem;
+        line-height: 1.35;
+        border-bottom: 1px solid var(--n100);
+      }
+      .dropdown a:last-child {
+        border-bottom: 0;
+      }
+      .dropdown a:hover {
+        color: var(--teal-700);
+      }
+      .dropdown a span {
+        display: block;
+        font-weight: 400;
+        font-size: 0.76rem;
+        color: var(--n600);
+        margin-top: 0.15rem;
+      }
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex: none;
+      }
+      .header-phone {
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-decoration: none;
+        color: var(--n900);
+        white-space: nowrap;
+      }
+      .header-phone:hover {
+        color: var(--teal-700);
+      }
+      .menu-btn {
+        display: none;
+        width: 44px;
+        height: 44px;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: 1px solid currentColor;
+        color: var(--n900);
+        border-radius: var(--radius);
+        cursor: pointer;
+      }
+      .menu-btn .icon {
+        width: 24px;
+        height: 24px;
+      }
+      body.home .site-header:not(.scrolled) {
+        background: transparent;
+        border-color: transparent;
+        box-shadow: none;
+      }
+      body.home .site-header:not(.scrolled) .brand,
+      body.home .site-header:not(.scrolled) .brand-word small {
+        color: #fff;
+      }
+      body.home .site-header:not(.scrolled) .desktop-nav > a,
+      body.home .site-header:not(.scrolled) .nav-menu > summary,
+      body.home .site-header:not(.scrolled) .header-phone,
+      body.home .site-header:not(.scrolled) .menu-btn {
+        color: #fff;
+      }
+      body.home .site-header:not(.scrolled) .brand-word small {
+        color: rgba(255, 255, 255, 0.7);
+      }
+      body.home .site-header:not(.scrolled) :focus-visible {
+        outline-color: var(--gold-400);
+      }
+      /* ---------- Mobile nav ---------- */
+      .mobile-nav {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: #fff;
+        color: var(--n900);
+        padding: 1.25rem var(--gutter) 2rem;
+        overflow-y: auto;
+      }
+      .mobile-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+      }
+      .mobile-close {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        background: transparent;
+        border: 1px solid var(--n300);
+        border-radius: var(--radius);
+        cursor: pointer;
+        color: var(--n900);
+      }
+      .mobile-nav a {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.9rem 0;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.05rem;
+        border-bottom: 1px solid var(--n200);
+      }
+      .mobile-nav a:hover {
+        color: var(--teal-700);
+      }
+      .mobile-nav details > summary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.9rem 0;
+        font-weight: 600;
+        font-size: 1.05rem;
+        border-bottom: 1px solid var(--n200);
+        cursor: pointer;
+        list-style: none;
+      }
+      .mobile-nav details > summary::-webkit-details-marker {
+        display: none;
+      }
+      .mobile-nav details .sub {
+        padding-left: 1rem;
+      }
+      .mobile-nav details .sub a {
+        font-size: 0.92rem;
+        font-weight: 400;
+        color: var(--n600);
+      }
+      .mobile-nav .mobile-contact {
+        margin-top: 1.5rem;
+        font-size: 0.9rem;
+      }
+      .mobile-nav .mobile-contact a {
+        font-size: 0.95rem;
+        font-weight: 600;
+      }
+      .mobile-nav .btn {
+        margin-top: 1.25rem;
+        justify-content: center;
+        padding: 0 1.5rem;
+        border-bottom: 0;
+        text-align: center;
+      }
+      .mobile-nav a.brand {
+        padding: 0;
+        border-bottom: 0;
+      }
+      .mobile-nav .brand-word {
+        font-size: 1.1rem;
+      }
+      .mobile-nav address {
+        font-style: normal;
+        color: var(--n600);
+        margin-top: 0.35rem;
+      }
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative;
+        min-height: min(92vh, 900px);
+        display: flex;
+        align-items: flex-end;
+        padding: 140px 0 72px;
+        color: #fff;
+        background: #1f2326
+          url("https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1800&q=80")
+          center/cover no-repeat;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          100deg,
+          rgba(31, 35, 38, 0.88) 0%,
+          rgba(31, 35, 38, 0.62) 46%,
+          rgba(31, 35, 38, 0.2) 100%
+        );
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+      }
+      .hero h1 {
+        font-family: var(--font-accent);
+        text-transform: uppercase;
+        font-weight: 700;
+        font-size: clamp(2.2rem, 6.6vw, 6.2rem);
+        line-height: 0.94;
+        letter-spacing: 0.01em;
+        max-width: 17ch;
+        margin: 0 0 1.25rem;
+        color: #fff;
+      }
+      .hero h1 span {
+        color: var(--gold-400);
+        white-space: nowrap;
+      }
+      .hero-lead {
+        max-width: 54ch;
+        font-size: clamp(1.05rem, 1.5vw, 1.22rem);
+        line-height: 1.65;
+        color: rgba(255, 255, 255, 0.88);
+        margin-bottom: 1.75rem;
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-bottom: 2rem;
+      }
+      .hero-trust {
+        font-size: 0.78rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.72);
+        font-weight: 600;
+        margin: 0;
+      }
+      .hero-bands {
+        position: absolute;
+        right: -30px;
+        bottom: -10px;
+        width: min(46%, 520px);
+        height: 190px;
+        z-index: 1;
+        pointer-events: none;
+      }
+      .hero-bands::before,
+      .hero-bands::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        transform: skewY(-8deg);
+      }
+      .hero-bands::before {
+        width: 78%;
+        height: 12px;
+        bottom: 52px;
+        background: var(--teal-500);
+      }
+      .hero-bands::after {
+        width: 56%;
+        height: 10px;
+        bottom: 26px;
+        background: var(--gold-500);
+      }
+      /* ---------- Proof strip ---------- */
+      .proof {
+        border-top: 1px solid var(--n200);
+        border-bottom: 1px solid var(--n200);
+        background: #fff;
+        padding: 2rem 0;
+      }
+      .proof-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .stat {
+        padding: 0.25rem 1.75rem;
+        border-left: 1px solid var(--n200);
+      }
+      .stat:first-child {
+        border-left: 0;
+        padding-left: 0;
+      }
+      .stat strong {
+        display: block;
+        font-family: var(--font-head);
+        font-weight: 800;
+        font-size: clamp(1.8rem, 3vw, 2.6rem);
+        color: var(--teal-700);
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+      .stat span {
+        display: block;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-weight: 700;
+        color: var(--n600);
+        margin-top: 0.55rem;
+        max-width: 22ch;
+      }
+      /* ---------- Layout ---------- */
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+        gap: clamp(2rem, 5vw, 4.5rem);
+        align-items: start;
+      }
+      .split--even {
+        grid-template-columns: 1fr 1fr;
+      }
+      .split--narrow {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      }
+      .cols-2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+      .cols-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+      .ghost {
+        position: absolute;
+        right: -0.4rem;
+        top: 50%;
+        transform: translateY(-50%);
+        writing-mode: vertical-rl;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: clamp(4rem, 10vw, 9rem);
+        letter-spacing: 0.08em;
+        line-height: 1;
+        color: rgba(31, 35, 38, 0.08);
+        pointer-events: none;
+        user-select: none;
+        z-index: 0;
+      }
+      .section--dark .ghost {
+        color: rgba(255, 255, 255, 0.05);
+      }
+      .section > .container {
+        position: relative;
+        z-index: 1;
+      }
+      .circle-photo {
+        width: min(100%, 280px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 8px solid #fff;
+        box-shadow: var(--shadow);
+        margin-top: 1.5rem;
+      }
+      /* ---------- Tier cards ---------- */
+      .tier-card {
+        position: relative;
+        background: #fff;
+        border: 1px solid var(--n200);
+        border-top: 4px solid var(--gold-500);
+        padding: clamp(1.5rem, 3vw, 2rem);
+        display: flex;
+        flex-direction: column;
+        transition:
+          transform 0.25s var(--ease),
+          box-shadow 0.25s var(--ease),
+          border-color 0.25s var(--ease);
+      }
+      .tier-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow);
+        border-color: var(--gold-500);
+      }
+      .tier-card--dark {
+        background: var(--n900);
+        border-color: var(--n900);
+        border-top-color: var(--gold-500);
+        color: rgba(255, 255, 255, 0.78);
+      }
+      .tier-card--dark h3 {
+        color: #fff;
+      }
+      .tier-label {
+        font-size: 0.68rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: var(--gold-700);
+      }
+      .tier-card--dark .tier-label {
+        color: var(--gold-400);
+      }
+      .tier-card h3 {
+        font-size: 1.35rem;
+        margin: 0.55rem 0 0.5rem;
+        line-height: 1.2;
+      }
+      .tier-card .best {
+        font-size: 0.88rem;
+        line-height: 1.55;
+        color: var(--n600);
+        min-height: 4.6em;
+      }
+      .tier-card--dark .best {
+        color: rgba(255, 255, 255, 0.65);
+      }
+      .checklist {
+        list-style: none;
+        padding: 0;
+        margin: 1.25rem 0;
+        display: grid;
+        gap: 0.6rem;
+        font-size: 0.92rem;
+      }
+      .checklist li {
+        display: flex;
+        gap: 0.6rem;
+        align-items: flex-start;
+        line-height: 1.5;
+      }
+      .checklist .icon {
+        width: 18px;
+        height: 18px;
+        color: var(--teal-700);
+        margin-top: 0.15rem;
+      }
+      .tier-card--dark .checklist .icon {
+        color: var(--gold-400);
+      }
+      .tier-card .tier-foot {
+        margin-top: auto;
+        padding-top: 1rem;
+        border-top: 1px solid var(--n200);
+      }
+      .tier-card--dark .tier-foot {
+        border-color: rgba(255, 255, 255, 0.15);
+      }
+      .tier-note {
+        font-size: 0.8rem;
+        color: var(--n600);
+        margin: 1.25rem 0 0;
+      }
+      /* ---------- Focus cards ---------- */
+      .focus-card {
+        border-top: 1px solid var(--n200);
+        padding-top: 1.5rem;
+      }
+      .focus-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--teal-100);
+        color: var(--teal-700);
+        display: grid;
+        place-items: center;
+        margin-bottom: 1rem;
+      }
+      .focus-icon .icon {
+        width: 23px;
+        height: 23px;
+      }
+      .focus-card h3 {
+        font-size: 1.12rem;
+        margin-bottom: 0.35rem;
+      }
+      .focus-card p {
+        font-size: 0.92rem;
+        line-height: 1.6;
+        margin: 0;
+        color: var(--n600);
+      }
+      /* ---------- Principles ---------- */
+      .principles {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 1.4rem;
+      }
+      .principle {
+        display: grid;
+        grid-template-columns: 44px 1fr;
+        gap: 1rem;
+        align-items: start;
+      }
+      .principle-num {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--gold-500);
+        color: var(--n900);
+        display: grid;
+        place-items: center;
+        font-family: var(--font-head);
+        font-weight: 800;
+        font-size: 0.95rem;
+      }
+      .principle h3 {
+        font-size: 1.02rem;
+        margin: 0.2rem 0 0.25rem;
+      }
+      .principle p {
+        font-size: 0.92rem;
+        line-height: 1.55;
+        margin: 0;
+        color: rgba(31, 35, 38, 0.8);
+      }
+      /* ---------- Phases ---------- */
+      .phases {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.75rem 1.5rem;
+        margin-top: 2.5rem;
+      }
+      .phase {
+        border-top: 1px solid var(--n200);
+        padding-top: 1.25rem;
+      }
+      .phase-label {
+        display: inline-block;
+        background: var(--gold-500);
+        color: var(--n900);
+        font-size: 0.64rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 0.38rem 0.55rem;
+        margin-bottom: 0.9rem;
+      }
+      .phase h3 {
+        font-size: 1.08rem;
+        margin-bottom: 0.4rem;
+      }
+      .phase p {
+        font-size: 0.9rem;
+        line-height: 1.55;
+        color: var(--n600);
+        margin-bottom: 0.7rem;
+      }
+      .phase-output {
+        display: flex;
+        gap: 0.45rem;
+        font-size: 0.82rem;
+        font-style: italic;
+        color: var(--teal-700);
+        line-height: 1.45;
+        margin: 0;
+      }
+      .phase-output .icon {
+        width: 16px;
+        height: 16px;
+        margin-top: 0.1rem;
+      }
+      /* ---------- Quote ---------- */
+      .quote-panel {
+        padding: clamp(3.5rem, 7vw, 6rem) 0;
+        text-align: center;
+        position: relative;
+      }
+      .quote-panel blockquote {
+        max-width: 24ch;
+        margin: 0 auto;
+        font-size: clamp(1.5rem, 3.1vw, 2.4rem);
+        font-style: italic;
+        line-height: 1.35;
+        font-weight: 400;
+        color: var(--n900);
+      }
+      .quote-panel cite {
+        display: block;
+        margin-top: 1.5rem;
+        font-style: normal;
+        font-size: 0.7rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: rgba(31, 35, 38, 0.7);
+      }
+      /* ---------- CTA band ---------- */
+      .cta-band {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(3.5rem, 7vw, 6rem) 0;
+      }
+      .cta-band::before,
+      .cta-band::after {
+        content: "";
+        position: absolute;
+        right: 7%;
+        transform: skewY(-8deg);
+        pointer-events: none;
+      }
+      .cta-band::before {
+        width: 150px;
+        height: 10px;
+        top: 20%;
+        background: var(--teal-500);
+      }
+      .cta-band::after {
+        width: 110px;
+        height: 8px;
+        bottom: 22%;
+        background: var(--gold-500);
+      }
+      .cta-band .container {
+        position: relative;
+        z-index: 1;
+        max-width: 52rem;
+      }
+      .cta-band h2 {
+        color: #fff;
+        font-size: clamp(1.9rem, 3.5vw, 3rem);
+        margin-bottom: 0.75rem;
+      }
+      .cta-band p {
+        color: rgba(255, 255, 255, 0.78);
+        max-width: 52ch;
+        margin-bottom: 1.5rem;
+      }
+      .cta-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: center;
+      }
+      /* ---------- Page hero ---------- */
+      .page-hero {
+        background: var(--n50);
+        padding: calc(80px + clamp(3rem, 6vw, 5rem)) 0 clamp(3rem, 6vw, 5rem);
+        border-bottom: 1px solid var(--n200);
+        position: relative;
+        overflow: hidden;
+      }
+      .page-hero--teal {
+        background: var(--teal-500);
+        border-color: transparent;
+      }
+      .page-hero--teal .lead {
+        color: rgba(31, 35, 38, 0.82);
+      }
+      .page-hero--teal .eyebrow {
+        color: var(--n900);
+      }
+      .page-hero h1 {
+        font-family: var(--font-accent);
+        max-width: 19ch;
+        font-size: clamp(2.2rem, 4.8vw, 4rem);
+        font-weight: 800;
+        line-height: 1.04;
+        margin: 0.1rem 0 1rem;
+      }
+      .page-hero .lead {
+        max-width: 60ch;
+      }
+      /* ---------- Table ---------- */
+      .table-wrap {
+        overflow-x: auto;
+        margin-top: 1.5rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+        background: #fff;
+      }
+      caption {
+        text-align: left;
+        font-size: 0.78rem;
+        color: var(--n600);
+        padding-bottom: 0.75rem;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 1rem;
+        border-bottom: 1px solid var(--n200);
+        vertical-align: top;
+      }
+      thead th {
+        background: var(--teal-700);
+        color: #fff;
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-weight: 700;
+        border: 0;
+      }
+      tbody th {
+        font-weight: 700;
+        color: var(--n900);
+        width: 24%;
+        font-size: 0.9rem;
+      }
+      tbody tr:hover {
+        background: var(--n50);
+      }
+      .yes {
+        color: var(--teal-700);
+        font-weight: 800;
+      }
+      .no {
+        color: var(--n400);
+        font-weight: 700;
+      }
+      .table-note {
+        font-size: 0.8rem;
+        color: var(--n600);
+        margin-top: 0.75rem;
+      }
+      /* ---------- Forms ---------- */
+      .contact-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: clamp(2rem, 5vw, 4rem);
+        align-items: start;
+      }
+      .contact-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 1.25rem;
+      }
+      .contact-list li {
+        display: grid;
+        grid-template-columns: 42px 1fr;
+        gap: 0.9rem;
+        align-items: start;
+      }
+      .contact-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: var(--teal-100);
+        color: var(--teal-700);
+        display: grid;
+        place-items: center;
+      }
+      .contact-icon .icon {
+        width: 20px;
+        height: 20px;
+      }
+      .contact-list .label {
+        display: block;
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: var(--n600);
+        margin-bottom: 0.15rem;
+      }
+      .contact-list a,
+      .contact-list address {
+        font-style: normal;
+        font-weight: 600;
+        color: var(--n900);
+        text-decoration: none;
+        line-height: 1.5;
+      }
+      .contact-list a:hover {
+        color: var(--teal-700);
+      }
+      .form-card {
+        background: #fff;
+        border: 1px solid var(--n200);
+        border-top: 4px solid var(--gold-500);
+        padding: clamp(1.5rem, 4vw, 2.5rem);
+        box-shadow: var(--shadow);
+      }
+      .form-card h2 {
+        font-size: 1.4rem;
+        margin-bottom: 0.35rem;
+      }
+      .form-intro {
+        font-size: 0.9rem;
+        color: var(--n600);
+        margin-bottom: 1.5rem;
+      }
+      .field {
+        display: grid;
+        gap: 0.35rem;
+        margin-bottom: 1rem;
+      }
+      .field label {
+        font-weight: 700;
+        font-size: 0.82rem;
+        color: var(--n900);
+      }
+      .field .hint {
+        font-size: 0.75rem;
+        color: var(--n600);
+      }
+      .field input,
+      .field select,
+      .field textarea {
+        width: 100%;
+        min-height: 48px;
+        padding: 0.7rem 0.8rem;
+        border: 1px solid var(--n300);
+        border-radius: var(--radius);
+        font: inherit;
+        font-size: 16px;
+        background: #fff;
+        color: var(--n900);
+      }
+      .field textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+      .field input:focus,
+      .field select:focus,
+      .field textarea:focus {
+        outline: 2px solid var(--teal-700);
+        outline-offset: 0;
+        border-color: var(--teal-700);
+      }
+      .consent {
+        display: flex;
+        gap: 0.6rem;
+        align-items: flex-start;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        color: var(--n600);
+        margin: 0.5rem 0 1.25rem;
+      }
+      .consent input {
+        width: 20px;
+        height: 20px;
+        min-height: 0;
+        margin: 0.15rem 0 0;
+        flex: none;
+        accent-color: var(--teal-700);
+      }
+      .consent a {
+        color: var(--teal-700);
+      }
+      .form-note {
+        font-size: 0.72rem;
+        color: var(--n600);
+        margin-top: 0.75rem;
+      }
+      .success-panel {
+        border-left: 4px solid var(--teal-700);
+        background: var(--teal-50);
+        padding: 1.5rem;
+        margin-top: 1rem;
+      }
+      .success-panel h2 {
+        font-size: 1.25rem;
+        margin-bottom: 0.4rem;
+      }
+      .success-panel p {
+        font-size: 0.92rem;
+        margin: 0;
+      }
+      .steps {
+        list-style: none;
+        padding: 0;
+        margin: 2rem 0 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        counter-reset: step;
+      }
+      .steps li {
+        border-top: 1px solid var(--n200);
+        padding-top: 1rem;
+      }
+      .steps li::before {
+        counter-increment: step;
+        content: "0" counter(step);
+        display: block;
+        font-family: var(--font-display);
+        font-size: 1.6rem;
+        color: var(--gold-700);
+        line-height: 1;
+        margin-bottom: 0.5rem;
+      }
+      .steps h3 {
+        font-size: 1rem;
+        margin-bottom: 0.3rem;
+      }
+      .steps p {
+        font-size: 0.88rem;
+        color: var(--n600);
+        margin: 0;
+      }
+      /* ---------- Footer ---------- */
+      .footer {
+        background: var(--n900);
+        color: rgba(255, 255, 255, 0.72);
+        padding: clamp(3rem, 6vw, 4.5rem) 0 2rem;
+        font-size: 0.88rem;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.7fr 1fr 1fr 1.25fr;
+        gap: 2rem;
+      }
+      .footer h3 {
+        font-size: 0.68rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #fff;
+        margin-bottom: 0.9rem;
+      }
+      .footer a {
+        color: rgba(255, 255, 255, 0.72);
+        text-decoration: none;
+        display: block;
+        padding: 0.24rem 0;
+        line-height: 1.45;
+      }
+      .footer a:hover {
+        color: var(--gold-400);
+      }
+      .footer .brand {
+        color: #fff;
+        margin-bottom: 0.8rem;
+      }
+      .footer .brand-word {
+        color: #fff;
+      }
+      .footer .brand-word small {
+        color: rgba(255, 255, 255, 0.55);
+      }
+      .footer p {
+        line-height: 1.6;
+        margin-bottom: 0.75rem;
+      }
+      .footer .footer-meta {
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .footer-legal {
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        margin-top: 2.5rem;
+        padding-top: 1.25rem;
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.55);
+      }
+      .footer-legal a {
+        display: inline;
+        padding: 0;
+        margin-right: 1rem;
+      }
+      .footer-disclaimer {
+        max-width: 70ch;
+        margin-top: 0.75rem;
+        font-size: 0.72rem;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.45);
+      }
+      /* ---------- Mobile CTA ---------- */
+      .mobile-cta {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 70;
+        display: none;
+        grid-template-columns: 1fr 1fr;
+        background: #fff;
+        border-top: 1px solid var(--n200);
+        transform: translateY(110%);
+        transition: transform 0.25s var(--ease);
+      }
+      .mobile-cta.visible {
+        transform: none;
+      }
+      .mobile-cta a {
+        padding: 1rem;
+        text-align: center;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-decoration: none;
+        min-height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .mobile-cta .call {
+        color: var(--n900);
+        border-right: 1px solid var(--n200);
+      }
+      .mobile-cta .book {
+        background: var(--gold-500);
+        color: var(--n900);
+      }
+      /* ---------- Responsive ---------- */
+      @media (max-width: 1100px) {
+        .desktop-nav {
+          gap: 1.1rem;
+        }
+        .header-phone {
+          display: none;
+        }
+      }
+      @media (max-width: 1024px) {
+        .desktop-nav {
+          display: none;
+        }
+        .menu-btn {
+          display: inline-flex;
+        }
+        .header-actions .btn {
+          display: none;
+        }
+        .phases {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .footer-grid {
+          grid-template-columns: 1.5fr 1fr 1fr;
+        }
+        .footer-grid > div:last-child {
+          grid-column: 1/-1;
+        }
+      }
+      @media (max-width: 900px) {
+        .split,
+        .split--even,
+        .split--narrow,
+        .contact-layout {
+          grid-template-columns: 1fr;
+        }
+        .cols-3 {
+          grid-template-columns: 1fr;
+        }
+        .cols-2 {
+          grid-template-columns: 1fr;
+        }
+        .proof-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 1.5rem 0;
+        }
+        .stat:nth-child(3) {
+          border-left: 0;
+          padding-left: 0;
+        }
+        .tier-card .best {
+          min-height: 0;
+        }
+        .steps {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          min-height: 80vh;
+        }
+      }
+      @media (max-width: 768px) {
+        body {
+          padding-bottom: 56px;
+        }
+        .mobile-cta {
+          display: grid;
+        }
+        .hero {
+          padding: 120px 0 56px;
+          min-height: 0;
+        }
+        .hero-bands {
+          display: none;
+        }
+        .hero-lead {
+          font-size: 1rem;
+        }
+        .hero-actions .btn {
+          width: 100%;
+        }
+        .page-hero {
+          padding: calc(80px + 3rem) 0 3rem;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .footer-grid > div:first-child {
+          grid-column: 1/-1;
+        }
+        .footer-legal {
+          flex-direction: column;
+        }
+        table,
+        tbody,
+        tr,
+        th,
+        td {
+          display: block;
+        }
+        thead {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip: rect(0 0 0 0);
+          white-space: nowrap;
+        }
+        tr {
+          border: 1px solid var(--n200);
+          margin-bottom: 1rem;
+          padding: 0.5rem 1rem;
+          background: #fff;
+        }
+        tbody th,
+        td {
+          border: 0;
+          padding: 0.4rem 0;
+          width: auto;
+        }
+        tbody th {
+          font-size: 1.02rem;
+        }
+        td::before {
+          content: attr(data-label);
+          display: block;
+          font-size: 0.64rem;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          font-weight: 700;
+          color: var(--n600);
+          margin-bottom: 0.15rem;
+        }
+        tbody tr:hover {
+          background: #fff;
+        }
+      }
+      @media (max-width: 520px) {
+        .brand-word {
+          font-size: 1rem;
+        }
+        .brand-word small {
+          font-size: 0.5rem;
+        }
+        .proof-grid {
+          grid-template-columns: 1fr;
+        }
+        .stat {
+          border-left: 0;
+          padding: 0.75rem 0;
+          border-top: 1px solid var(--n200);
+        }
+        .stat:first-child {
+          border-top: 0;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+        .phases {
+          grid-template-columns: 1fr;
+        }
+        .quote-panel blockquote {
+          max-width: 20ch;
+        }
+      }
+      /* ---------- Additional page patterns ---------- */
+      .portrait {
+        position: relative;
+        aspect-ratio: 4/5;
+        background: var(--n900);
+        border: 1px solid var(--n800);
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+      .portrait::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            circle at 28% 18%,
+            rgba(47, 186, 203, 0.35),
+            transparent 62%
+          ),
+          linear-gradient(160deg, rgba(204, 153, 51, 0.18), transparent 55%);
+      }
+      .portrait span {
+        position: relative;
+        font-family: var(--font-display);
+        font-size: 2.4rem;
+        letter-spacing: 0.22em;
+        color: var(--gold-400);
+      }
+      .portrait-note {
+        font-size: 0.78rem;
+        color: var(--n600);
+        margin-top: 0.75rem;
+        line-height: 1.5;
+      }
+      .note-card {
+        border-left: 4px solid var(--teal-700);
+        background: var(--teal-50);
+        padding: 1.25rem 1.5rem;
+        font-size: 0.92rem;
+        line-height: 1.6;
+      }
+      .note-card strong {
+        display: block;
+        margin-bottom: 0.25rem;
+      }
+      .note-card--gold {
+        border-color: var(--gold-500);
+        background: var(--gold-50);
+      }
+      .service-detail {
+        border-top: 1px solid var(--n200);
+        padding-top: clamp(2rem, 4vw, 3rem);
+        margin-top: clamp(2rem, 4vw, 3rem);
+      }
+      .service-detail:first-of-type {
+        border-top: 0;
+        margin-top: 0;
+        padding-top: 0;
+      }
+      .service-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.75rem 1rem;
+        margin-bottom: 0.5rem;
+      }
+      .service-head .tier-label {
+        font-size: 0.7rem;
+      }
+      .service-head h2 {
+        font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+        margin: 0;
+      }
+      .service-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 1rem 0 1.25rem;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        border: 1px solid var(--n300);
+        padding: 0.3rem 0.6rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--n700);
+        background: #fff;
+      }
+      .chip--teal {
+        border-color: var(--teal-700);
+        color: var(--teal-700);
+      }
+      .spec-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+      .spec-card {
+        background: #fff;
+        border: 1px solid var(--n200);
+        padding: clamp(1.25rem, 3vw, 2rem);
+        display: flex;
+        flex-direction: column;
+      }
+      .spec-card h3 {
+        font-size: 1.15rem;
+        margin-bottom: 0.4rem;
+      }
+      .spec-card p {
+        font-size: 0.92rem;
+        color: var(--n600);
+        margin-bottom: 1rem;
+      }
+      .spec-card .checklist {
+        margin-top: auto;
+        font-size: 0.86rem;
+      }
+      .spec-card--wide {
+        grid-column: 1/-1;
+      }
+      .reason {
+        display: grid;
+        grid-template-columns: 56px 1fr;
+        gap: 1.25rem;
+        align-items: start;
+        padding: 1.5rem 0;
+        border-top: 1px solid var(--n200);
+      }
+      .reason-num {
+        font-family: var(--font-display);
+        font-size: 1.8rem;
+        line-height: 1;
+        color: var(--gold-700);
+      }
+      .reason h3 {
+        font-size: 1.1rem;
+        margin: 0.15rem 0 0.3rem;
+      }
+      .reason p {
+        font-size: 0.94rem;
+        color: var(--n600);
+        margin: 0;
+        max-width: 62ch;
+      }
+      .hours {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        font-size: 0.9rem;
+      }
+      .hours li {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.45rem 0;
+        border-bottom: 1px dashed var(--n200);
+      }
+      .hours li:last-child {
+        border-bottom: 0;
+      }
+      .map-note {
+        margin-top: 1.25rem;
+        background: var(--n100);
+        border: 1px solid var(--n200);
+        padding: 1rem;
+        font-size: 0.82rem;
+        color: var(--n600);
+        line-height: 1.5;
+      }
+      #enquiry,
+      .service-detail,
+      #tier-1,
+      #tier-2,
+      #tier-3,
+      #specialist,
+      #ohs {
+        scroll-margin-top: 96px;
+      }
+      main:focus {
+        outline: none;
+      }
+      .tier-card--dark .link-arrow {
+        color: var(--gold-400);
+      }
+      .section--teal .checklist .icon,
+      .section--gold .checklist .icon {
+        color: var(--n900);
+      }
+      .section--teal .link-arrow,
+      .section--gold .link-arrow {
+        color: var(--n900);
+      }
+      .mobile-cta.is-hidden {
+        display: none !important;
+      }
+      @media (max-width: 768px) {
+        .spec-grid {
+          grid-template-columns: 1fr;
+        }
+        .reason {
+          grid-template-columns: 40px 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="sprite"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m4 12 5 5L20 6" />
+      </symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24">
+        <path
+          d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2Z"
+        />
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="1" />
+        <path d="m3 7 9 6 9-6" />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M3 6h18M3 12h18M3 18h18" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="M5 5l14 14M19 5 5 19" />
+      </symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="i-clipboard" viewBox="0 0 24 24">
+        <rect x="6" y="4" width="12" height="17" rx="2" />
+        <path d="M9 4V2h6v2M9 10h6M9 14h6" />
+      </symbol>
+      <symbol id="i-badge" viewBox="0 0 24 24">
+        <circle cx="12" cy="9" r="6" />
+        <path d="m8 14-2 8 6-3 6 3-2-8" />
+      </symbol>
+      <symbol id="i-file" viewBox="0 0 24 24">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+        <path d="M14 2v6h6M8 13h8M8 17h8" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5Z" />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="i-pill" viewBox="0 0 24 24">
+        <path d="m10.5 20.5-7-7a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7Z" />
+        <path d="m8 8 8 8" />
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" />
+      </symbol>
+      <symbol id="i-wrench" viewBox="0 0 24 24">
+        <path
+          d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.1 2.1-2.1-2.1Z"
+        />
+      </symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24">
+        <path d="m2 9 10-5 10 5-10 5Z" />
+        <path d="M6 11v4c0 1.5 3 3 6 3s6-1.5 6-3v-4" />
+      </symbol>
+      <symbol id="i-map" viewBox="0 0 24 24">
+        <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2Z" />
+        <path d="M9 4v14M15 6v14" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="5" y="11" width="14" height="10" rx="2" />
+        <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+      </symbol>
+    </svg>
+
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a
+          class="brand"
+          href="#/"
+          aria-label="Panta Healthcare Solutions — home"
+        >
+          <img
+            src="./panta_logo.svg"
+            class="logo-mark"
+            style="width: 50px; height: 50px; object-fit: contain"
+            alt="panta healthcare solutions"
+          />
+
+          <span class="brand-word"
+            >Panta Healthcare Solutions<small
+              >Health Quality Standards</small
+            ></span
+          >
+        </a>
+
+        <nav class="desktop-nav" aria-label="Primary">
+          <a href="#/about" data-nav>About</a>
+          <details class="nav-menu">
+            <summary>
+              Services <svg class="icon"><use href="#i-chev" /></svg>
+            </summary>
+            <div class="dropdown">
+              <div>
+                <p class="drop-label">Packages</p>
+                <a href="#/services" data-goto="tier-1"
+                  >Basic Readiness<span
+                    >A clear baseline and prioritised plan</span
+                  ></a
+                >
+                <a href="#/services" data-goto="tier-2"
+                  >Standard Compliance<span
+                    >Priority SOPs and hands-on implementation</span
+                  ></a
+                >
+                <a href="#/services" data-goto="tier-3"
+                  >Comprehensive Certification<span
+                    >Mock inspection and readiness verification</span
+                  ></a
+                >
+              </div>
+              <div>
+                <p class="drop-label">Specialist services</p>
+                <a href="#/services" data-goto="specialist"
+                  >Risk Assessment<span
+                    >Six domains, register and ratings</span
+                  ></a
+                >
+                <a href="#/services" data-goto="specialist"
+                  >Staff Training<span>Four modules for every layer</span></a
+                >
+                <a href="#/services" data-goto="specialist"
+                  >Quality Improvement<span
+                    >Four pillars for improvement that lasts</span
+                  ></a
+                >
+                <a href="#/services" data-goto="ohs"
+                  >Occupational Health<span
+                    >Medicals, certificates and OHS training</span
+                  ></a
+                >
+              </div>
+            </div>
+          </details>
+          <a href="#/approach" data-nav>Approach</a>
+          <a href="#/why-panta" data-nav>Why Panta</a>
+          <a href="#/contact" data-nav>Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="header-phone" href="tel:+27827824413"
+            ><svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg>
+            082 782 4413</a
+          >
+          <a
+            class="btn btn--primary btn--sm"
+            href="#/contact"
+            data-goto="enquiry"
+            >Book a consultation</a
+          >
+          <button
+            class="menu-btn"
+            id="menuBtn"
+            aria-expanded="false"
+            aria-controls="mobileNav"
+            aria-label="Open menu"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <div class="mobile-head">
+        <a
+          class="brand"
+          href="#/"
+          aria-label="Panta Healthcare Solutions — home"
+        >
+          <img
+            src="./panta_logo.svg"
+            class="logo-mark"
+            style="width: 50px; height: 50px; object-fit: contain"
+            alt="panta healthcare solutions"
+          />
+
+          <span class="brand-word"
+            >Panta Healthcare Solutions<small
+              >Health Quality Standards</small
+            ></span
+          >
+        </a>
+        <button class="mobile-close" id="closeNav" aria-label="Close menu">
+          <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <nav aria-label="Mobile">
+        <a href="#/about">About</a>
+        <details>
+          <summary>
+            Services
+            <svg class="icon" aria-hidden="true"><use href="#i-chev" /></svg>
+          </summary>
+          <div class="sub">
+            <a href="#/services" data-goto="tier-1">Basic Readiness</a>
+            <a href="#/services" data-goto="tier-2">Standard Compliance</a>
+            <a href="#/services" data-goto="tier-3"
+              >Comprehensive Certification</a
+            >
+            <a href="#/services" data-goto="specialist">Risk Assessment</a>
+            <a href="#/services" data-goto="specialist">Staff Training</a>
+            <a href="#/services" data-goto="specialist">Quality Improvement</a>
+            <a href="#/services" data-goto="ohs">Occupational Health</a>
+          </div>
+        </details>
+        <a href="#/approach">Approach</a>
+        <a href="#/why-panta">Why Panta</a>
+        <a href="#/contact">Contact</a>
+      </nav>
+      <div class="mobile-contact">
+        <a href="tel:+27827824413">082 782 4413</a>
+        <a href="mailto:info@pantahealthcare.co.za"
+          >info@pantahealthcare.co.za</a
+        >
+        <address>55 Marguerite Crescent, Naturena, Johannesburg</address>
+      </div>
+      <a
+        class="btn btn--primary btn--block"
+        href="#/contact"
+        data-goto="enquiry"
+        >Book a consultation</a
+      >
+    </div>
+
+    <main id="main" tabindex="-1">
+      <section class="page" id="page-home">
+        <div class="hero">
+          <div class="container hero-content">
+            <p class="eyebrow eyebrow--light">
+              Healthcare compliance advisory · South Africa
+            </p>
+            <h1>
+              Health quality standards should be <span>non-negotiable.</span>
+            </h1>
+            <p class="hero-lead">
+              We help GP practices and specialists become genuinely
+              inspection-ready — with practical systems, plain-language SOPs and
+              hands-on support from people who have worked inside the system.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn--primary" href="#/contact" data-goto="enquiry"
+                >Book a readiness consultation
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow" /></svg
+              ></a>
+              <a class="btn btn--light" href="#/services"
+                >Explore our services</a
+              >
+            </div>
+            <p class="hero-trust">
+              Est. 2022 · Naturena, Johannesburg · 30+ years' healthcare quality
+              leadership
+            </p>
+          </div>
+          <div class="hero-bands" aria-hidden="true"></div>
+        </div>
+
+        <div class="proof">
+          <div class="container proof-grid">
+            <div class="stat">
+              <strong>30+</strong
+              ><span>Years of healthcare quality leadership</span>
+            </div>
+            <div class="stat">
+              <strong>3</strong><span>Service tiers, one standard</span>
+            </div>
+            <div class="stat">
+              <strong>6</strong><span>Risk domains assessed</span>
+            </div>
+            <div class="stat">
+              <strong>6</strong><span>Methodology phases</span>
+            </div>
+          </div>
+        </div>
+
+        <section class="section">
+          <div class="container split">
+            <div>
+              <p class="eyebrow">The reality</p>
+              <h2 class="h2">
+                The comfortable middle ground is
+                <span class="accent">gone.</span>
+              </h2>
+              <img
+                class="circle-photo"
+                src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=80"
+                alt="Practice manager reviewing compliance documents with a colleague"
+                width="280"
+                height="280"
+                loading="lazy"
+              />
+            </div>
+            <div>
+              <p class="lead">
+                South Africa's compliance landscape is shifting fast. For every
+                GP practice and specialist, the choice is simple: meet the
+                standard, or don't qualify.
+              </p>
+              <p>
+                Compliance is not a checklist you complete the week before an
+                inspection. It is a system — clinical governance, documentation,
+                infection prevention, medicines management, staff competence and
+                quality improvement working together.
+              </p>
+              <p>
+                Panta was established in May 2022 to sit precisely in that gap:
+                not as an auditor or a bureaucratic watchdog, but as a genuine
+                advisory partner that rolls up its sleeves and gets the work
+                done, together with you.
+              </p>
+              <a class="link-arrow" href="#/about"
+                >Why we exist
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow" /></svg
+              ></a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--paper" id="tiers">
+          <div class="container">
+            <div class="section-head">
+              <p class="eyebrow">How we work</p>
+              <h2 class="h2">Three tiers. One standard.</h2>
+              <p class="lead">
+                No one-size-fits-all. Choose where you enter — we handle the
+                rest.
+              </p>
+            </div>
+            <div class="cols-3">
+              <article class="tier-card">
+                <p class="tier-label">Tier 1</p>
+                <h3>Basic Readiness Package</h3>
+                <p class="best">
+                  For practices preparing for inspection, with identified gaps,
+                  or at the start of a compliance journey.
+                </p>
+                <ul class="checklist">
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Baseline compliance assessment
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Certification readiness gap analysis
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Prioritised compliance gap report
+                  </li>
+                </ul>
+                <div class="tier-foot">
+                  <a class="link-arrow" href="#/services" data-goto="tier-1"
+                    >Explore Tier 1
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-arrow" /></svg
+                  ></a>
+                </div>
+              </article>
+              <article class="tier-card tier-card--dark">
+                <p class="tier-label">Tier 2</p>
+                <h3>Standard Compliance &amp; Implementation</h3>
+                <p class="best">
+                  For new or existing GPs and specialists preparing for a first
+                  assessment, or unsure of their standing.
+                </p>
+                <ul class="checklist">
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Priority SOPs written for your workflow
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Policy alignment and IPC support
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Inspection-ready files and staff orientation
+                  </li>
+                </ul>
+                <div class="tier-foot">
+                  <a class="link-arrow" href="#/services" data-goto="tier-2"
+                    >Explore Tier 2
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-arrow" /></svg
+                  ></a>
+                </div>
+              </article>
+              <article class="tier-card">
+                <p class="tier-label">Tier 3</p>
+                <h3>Comprehensive Inspection &amp; Certification Readiness</h3>
+                <p class="best">
+                  For practices seeking full inspection confidence or
+                  accreditation readiness at the highest level.
+                </p>
+                <ul class="checklist">
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >All required SOPs and policies
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Full mock inspection
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Readiness verification and action plan
+                  </li>
+                </ul>
+                <div class="tier-foot">
+                  <a class="link-arrow" href="#/services" data-goto="tier-3"
+                    >Explore Tier 3
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-arrow" /></svg
+                  ></a>
+                </div>
+              </article>
+            </div>
+            <p class="tier-note">
+              No published pricing. Every engagement is scoped after a readiness
+              conversation.
+            </p>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="section-head">
+              <p class="eyebrow">What we cover</p>
+              <h2 class="h2">Six areas. One system.</h2>
+              <p class="lead">
+                Compliance is not one document or one visit. It is the whole
+                practice working to the same standard.
+              </p>
+            </div>
+            <div class="cols-3">
+              <article class="focus-card">
+                <div class="focus-icon">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-clipboard" />
+                  </svg>
+                </div>
+                <h3>Regulatory compliance</h3>
+                <p>
+                  Registration assistance, baseline assessments, inspection
+                  files and mock inspections.
+                </p>
+              </article>
+              <article class="focus-card">
+                <div class="focus-icon">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-badge" />
+                  </svg>
+                </div>
+                <h3>NHI accreditation readiness</h3>
+                <p>
+                  Gap analysis, policy framework alignment and readiness reports
+                  with prioritised pathways.
+                </p>
+              </article>
+              <article class="focus-card">
+                <div class="focus-icon">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-file" />
+                  </svg>
+                </div>
+                <h3>Clinical governance</h3>
+                <p>
+                  SOPs, clinical and operational policies, document control and
+                  evidence management.
+                </p>
+              </article>
+              <article class="focus-card">
+                <div class="focus-icon">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-shield" />
+                  </svg>
+                </div>
+                <h3>Patient safety &amp; IPC</h3>
+                <p>
+                  Infection prevention, patient safety systems, user rights and
+                  practical staff coaching.
+                </p>
+              </article>
+              <article class="focus-card">
+                <div class="focus-icon">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-pill" />
+                  </svg>
+                </div>
+                <h3>Medicines &amp; equipment</h3>
+                <p>
+                  Storage and cold chain, scheduling, stock control and
+                  equipment compliance checks.
+                </p>
+              </article>
+              <article class="focus-card">
+                <div class="focus-icon">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-users" />
+                  </svg>
+                </div>
+                <h3>Staff development</h3>
+                <p>
+                  Orientation, training registers, competency sign-off and
+                  quality improvement planning.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+        <section class="section section--teal">
+          <span class="ghost" aria-hidden="true">STANDARD</span>
+          <div class="container split split--narrow">
+            <div>
+              <p class="eyebrow">How we work</p>
+              <h2 class="h2">Practical. Honest. On your side.</h2>
+              <p>
+                We have sat on both sides of an inspection. We know what
+                inspectors look for, what staff actually do under pressure, and
+                what it takes to close the gap between the two.
+              </p>
+            </div>
+            <ol class="principles">
+              <li class="principle">
+                <span class="principle-num" aria-hidden="true">1</span>
+                <div>
+                  <h3>Plain language, not jargon</h3>
+                  <p>
+                    Policies written so a receptionist, a locum and an inspector
+                    can all follow them.
+                  </p>
+                </div>
+              </li>
+              <li class="principle">
+                <span class="principle-num" aria-hidden="true">2</span>
+                <div>
+                  <h3>Systems that survive a busy Monday</h3>
+                  <p>
+                    We design for the practice you actually run, not the one in
+                    a textbook.
+                  </p>
+                </div>
+              </li>
+              <li class="principle">
+                <span class="principle-num" aria-hidden="true">3</span>
+                <div>
+                  <h3>Hands-on partnership</h3>
+                  <p>
+                    We do the work with you — drafting, coaching, checking and
+                    fixing.
+                  </p>
+                </div>
+              </li>
+              <li class="principle">
+                <span class="principle-num" aria-hidden="true">4</span>
+                <div>
+                  <h3>Honest assessment</h3>
+                  <p>
+                    If something is not ready, we say so early, while there is
+                    still time to fix it.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="section section--paper">
+          <div class="container split split--even">
+            <div>
+              <p class="eyebrow">Our method</p>
+              <h2 class="h2">
+                Six phases from first conversation to
+                <span class="accent">verified readiness.</span>
+              </h2>
+              <p class="lead">
+                Every engagement follows the same disciplined path. The depth
+                changes with your tier; the standard does not.
+              </p>
+              <a class="link-arrow" href="#/approach"
+                >See the full approach
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow" /></svg
+              ></a>
+            </div>
+            <div class="phases">
+              <article class="phase">
+                <span class="phase-label">Phase 01</span>
+                <h3>Discover</h3>
+                <p>
+                  Understand the practice, its people, its pressures and its
+                  starting point.
+                </p>
+              </article>
+              <article class="phase">
+                <span class="phase-label">Phase 02</span>
+                <h3>Assess</h3>
+                <p>
+                  Measure against the regulatory and accreditation standard that
+                  applies.
+                </p>
+              </article>
+              <article class="phase">
+                <span class="phase-label">Phase 03</span>
+                <h3>Prioritise</h3>
+                <p>Rank gaps by patient risk, inspection risk and effort.</p>
+              </article>
+              <article class="phase">
+                <span class="phase-label">Phase 04</span>
+                <h3>Implement</h3>
+                <p>
+                  Draft SOPs, align policies and put workable systems in place.
+                </p>
+              </article>
+              <article class="phase">
+                <span class="phase-label">Phase 05</span>
+                <h3>Embed</h3>
+                <p>
+                  Train staff, test the system and correct what does not hold.
+                </p>
+              </article>
+              <article class="phase">
+                <span class="phase-label">Phase 06</span>
+                <h3>Verify</h3>
+                <p>
+                  Mock inspection, evidence check and a clear readiness verdict.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--gold quote-panel">
+          <div class="container">
+            <blockquote>
+              “We are not here to audit you. We are here to make sure you are
+              ready.”
+            </blockquote>
+            <cite>The Panta approach</cite>
+          </div>
+        </section>
+
+        <section class="section section--dark cta-band">
+          <span class="ghost" aria-hidden="true">READY</span>
+          <div class="container">
+            <p class="eyebrow eyebrow--light">Start here</p>
+            <h2>Find out where you actually stand.</h2>
+            <p>
+              A 30-minute readiness conversation. No obligation, no sales script
+              — just an honest view of your practice and the next sensible step.
+            </p>
+            <div class="cta-actions">
+              <a class="btn btn--primary" href="#/contact" data-goto="enquiry"
+                >Book a consultation
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow" /></svg
+              ></a>
+              <a class="btn btn--light" href="tel:+27827824413"
+                >Call 082 782 4413</a
+              >
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="page" id="page-about" hidden>
+        <header class="page-hero">
+          <div class="container">
+            <p class="eyebrow">About Panta</p>
+            <h1>
+              Built for the gap between good care and
+              <span class="accent">provable care.</span>
+            </h1>
+            <p class="lead">
+              Panta Healthcare Solutions is a South African compliance advisory
+              practice for GP practices, specialists and healthcare providers
+              who want their standards to hold up under scrutiny.
+            </p>
+          </div>
+        </header>
+
+        <section class="section">
+          <div class="container split">
+            <div>
+              <p class="eyebrow">Our story</p>
+              <h2 class="h2">
+                Established to make compliance
+                <span class="accent">doable.</span>
+              </h2>
+              <p class="lead">
+                Panta was founded in May 2022 in Naturena, Johannesburg, after
+                three decades of watching good practices struggle with a system
+                that rarely explains itself.
+              </p>
+            </div>
+            <div>
+              <p>
+                Healthcare quality in South Africa is not short of standards. It
+                is short of practical help to meet them. Small practices are
+                expected to interpret dense regulation, write their own
+                policies, train their own staff and produce evidence on demand —
+                usually while seeing patients.
+              </p>
+              <p>
+                Panta exists to close that gap. We bring 30+ years of healthcare
+                quality leadership into the practice, alongside your team, and
+                leave behind systems your staff can actually run.
+              </p>
+              <p>
+                We work across GP practices, specialist rooms, sub-acute
+                facilities and occupational health services. Some clients come
+                to us before an inspection. Others come after a bad result. Most
+                stay because the system we build makes the next inspection
+                uneventful.
+              </p>
+              <div class="note-card">
+                <strong>Our position</strong>
+                We are advisers, not auditors. We do not issue certifications
+                and we do not pretend to. We prepare you so that the body that
+                does issue them finds nothing to argue with.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--paper">
+          <div class="container">
+            <div class="section-head">
+              <p class="eyebrow">What guides us</p>
+              <h2 class="h2">Four commitments we do not trade away.</h2>
+            </div>
+            <div class="cols-2">
+              <article class="focus-card">
+                <div class="focus-icon">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-shield" />
+                  </svg>
+                </div>
+                <h3>Integrity over easy answers</h3>
+                <p>
+                  If your practice is not ready, we will tell you. A comfortable
+                  report that fails at inspection helps nobody.
+                </p>
+              </article>
+              <article class="focus-card">
+                <div class="focus-icon">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-file" />
+                  </svg>
+                </div>
+                <h3>Evidence over intention</h3>
+                <p>
+                  Good intentions do not survive an inspection. We build the
+                  records, registers and routines that prove the work is
+                  happening.
+                </p>
+              </article>
+              <article class="focus-card">
+                <div class="focus-icon">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-users" />
+                  </svg>
+                </div>
+                <h3>Partnership over handover</h3>
+                <p>
+                  We do not drop a folder at reception and leave. We coach the
+                  people who have to use the system every day.
+                </p>
+              </article>
+              <article class="focus-card">
+                <div class="focus-icon">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-badge" />
+                  </svg>
+                </div>
+                <h3>Improvement over compliance theatre</h3>
+                <p>
+                  A file that exists only for inspection is a liability. We
+                  build quality improvement that keeps working after the visit.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container split split--narrow">
+            <div>
+              <p class="eyebrow">Leadership</p>
+              <h2 class="h2">Experience from inside the system.</h2>
+              <p>
+                Panta is led by a healthcare quality professional with more than
+                30 years of experience across clinical governance, accreditation
+                and nursing leadership.
+              </p>
+              <div class="note-card note-card--gold">
+                <strong>Profile pending</strong>
+                Director name, qualifications and headshot are awaiting client
+                confirmation before publication.
+              </div>
+            </div>
+            <div>
+              <div
+                class="portrait"
+                role="img"
+                aria-label="Portrait placeholder for the Panta director"
+              >
+                <span aria-hidden="true">PH</span>
+              </div>
+              <p class="portrait-note">
+                Placeholder — replace with an approved portrait and a short
+                biography in the final build.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--teal">
+          <div class="container split split--even">
+            <div>
+              <p class="eyebrow">Who we work with</p>
+              <h2 class="h2">
+                Small enough to notice. Experienced enough to fix it.
+              </h2>
+              <p>
+                Our clients share one thing: they would rather build a proper
+                system than gamble on an inspection.
+              </p>
+            </div>
+            <ul class="checklist" style="font-size: 1rem">
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-check" /></svg
+                >GP practices, single and multi-doctor
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-check" /></svg
+                >Specialist rooms and private clinics
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-check" /></svg
+                >Sub-acute and rehabilitation facilities
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-check" /></svg
+                >Occupational health services
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-check" /></svg
+                >New practices preparing to register
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section section--dark cta-band">
+          <div class="container">
+            <p class="eyebrow eyebrow--light">Next step</p>
+            <h2>Talk to someone who has been there.</h2>
+            <p>
+              Tell us where your practice is today. We will tell you what we
+              would do next — and whether you need us at all.
+            </p>
+            <div class="cta-actions">
+              <a class="btn btn--primary" href="#/contact" data-goto="enquiry"
+                >Book a consultation
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow" /></svg
+              ></a>
+              <a class="btn btn--light" href="#/services">See our services</a>
+            </div>
+          </div>
+        </section>
+      </section>
+      <section class="page" id="page-services" hidden>
+        <header class="page-hero page-hero--teal">
+          <div class="container">
+            <p class="eyebrow">Services</p>
+            <h1>
+              Three tiers. One standard.
+              <span class="accent">Your starting point.</span>
+            </h1>
+            <p class="lead">
+              Panta does not offer a one-size-fits-all solution. Each tier is
+              built for a different readiness level, budget and sense of
+              urgency. You choose where you enter.
+            </p>
+          </div>
+        </header>
+
+        <section class="section">
+          <div class="container">
+            <div class="section-head">
+              <p class="eyebrow">Compare</p>
+              <h2 class="h2">What is included, by tier.</h2>
+              <p class="lead">
+                Not sure which tier fits? Start with a readiness conversation.
+                We will tell you honestly where you are — even if the next step
+                is not with us.
+              </p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <caption>
+                  Service tier comparison. Scope is confirmed after a readiness
+                  assessment.
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Included</th>
+                    <th scope="col">Tier 1 — Basic Readiness</th>
+                    <th scope="col">Tier 2 — Standard Compliance</th>
+                    <th scope="col">Tier 3 — Comprehensive Certification</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Baseline compliance assessment</th>
+                    <td data-label="Tier 1"><span class="yes">Yes</span></td>
+                    <td data-label="Tier 2"><span class="yes">Yes</span></td>
+                    <td data-label="Tier 3"><span class="yes">Yes</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Practice registration assistance</th>
+                    <td data-label="Tier 1"><span class="yes">Yes</span></td>
+                    <td data-label="Tier 2"><span class="yes">Yes</span></td>
+                    <td data-label="Tier 3"><span class="yes">Yes</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Gap analysis and prioritised report</th>
+                    <td data-label="Tier 1"><span class="yes">Yes</span></td>
+                    <td data-label="Tier 2"><span class="yes">Yes</span></td>
+                    <td data-label="Tier 3"><span class="yes">Yes</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Priority SOP drafting</th>
+                    <td data-label="Tier 1"><span class="yes">Yes</span></td>
+                    <td data-label="Tier 2"><span class="yes">Yes</span></td>
+                    <td data-label="Tier 3"><span class="yes">Yes</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Full policy framework</th>
+                    <td data-label="Tier 1"><span class="no">—</span></td>
+                    <td data-label="Tier 2">Alignment of existing policies</td>
+                    <td data-label="Tier 3">
+                      <span class="yes">Full framework</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">SOP implementation support</th>
+                    <td data-label="Tier 1"><span class="no">—</span></td>
+                    <td data-label="Tier 2"><span class="yes">Yes</span></td>
+                    <td data-label="Tier 3"><span class="yes">Yes</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">IPC and patient safety support</th>
+                    <td data-label="Tier 1"><span class="no">—</span></td>
+                    <td data-label="Tier 2"><span class="yes">Yes</span></td>
+                    <td data-label="Tier 3"><span class="yes">Yes</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Compliance file packaging</th>
+                    <td data-label="Tier 1"><span class="no">—</span></td>
+                    <td data-label="Tier 2"><span class="yes">Yes</span></td>
+                    <td data-label="Tier 3"><span class="yes">Yes</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Staff orientation and training</th>
+                    <td data-label="Tier 1"><span class="no">—</span></td>
+                    <td data-label="Tier 2"><span class="yes">Yes</span></td>
+                    <td data-label="Tier 3"><span class="yes">Yes</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Mock inspection</th>
+                    <td data-label="Tier 1"><span class="no">—</span></td>
+                    <td data-label="Tier 2"><span class="no">—</span></td>
+                    <td data-label="Tier 3"><span class="yes">Yes</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Readiness verification and action plan</th>
+                    <td data-label="Tier 1"><span class="no">—</span></td>
+                    <td data-label="Tier 2"><span class="no">—</span></td>
+                    <td data-label="Tier 3"><span class="yes">Yes</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note">
+              Pricing is scoped per practice. Training can be added to any tier.
+              Occupational health is a separate add-on.
+            </p>
+          </div>
+        </section>
+
+        <section class="section section--paper" id="tier-1">
+          <div class="container">
+            <article class="service-detail">
+              <div class="service-head">
+                <span class="tier-label">Tier 1</span>
+                <h2>Basic Readiness Package</h2>
+              </div>
+              <div class="service-meta">
+                <span class="chip chip--teal">Entry level</span
+                ><span class="chip">Assessment</span
+                ><span class="chip">Prioritised plan</span>
+              </div>
+              <div class="split split--even">
+                <div>
+                  <p class="lead">
+                    A clear, honest baseline — and a plan for what to fix first.
+                  </p>
+                  <p>
+                    For practices preparing for inspection, already aware of
+                    gaps, or at the start of a compliance journey. Tier 1 tells
+                    you where you stand and what matters most, without
+                    committing to a full implementation programme.
+                  </p>
+                  <p>
+                    <strong>Best for:</strong> practices that need direction
+                    before they need hands-on support.
+                  </p>
+                </div>
+                <div>
+                  <h3 class="h3">What is included</h3>
+                  <ul class="checklist">
+                    <li>
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#i-check" /></svg
+                      >Baseline compliance assessment against the applicable
+                      standard
+                    </li>
+                    <li>
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#i-check" /></svg
+                      >Practice registration assistance
+                    </li>
+                    <li>
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#i-check" /></svg
+                      >Certification readiness gap analysis
+                    </li>
+                    <li>
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#i-check" /></svg
+                      >Prioritised compliance gap report
+                    </li>
+                    <li>
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#i-check" /></svg
+                      >Priority SOP drafting for the highest-risk areas
+                    </li>
+                  </ul>
+                  <a
+                    class="btn btn--primary"
+                    href="#/contact"
+                    data-goto="enquiry"
+                    >Enquire about Tier 1
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-arrow" /></svg
+                  ></a>
+                </div>
+              </div>
+            </article>
+
+            <article class="service-detail" id="tier-2">
+              <div class="service-head">
+                <span class="tier-label">Tier 2</span>
+                <h2>Standard Compliance &amp; Implementation</h2>
+              </div>
+              <div class="service-meta">
+                <span class="chip chip--teal">Implementation focus</span
+                ><span class="chip">Implementation</span
+                ><span class="chip">Staff orientation</span>
+              </div>
+              <div class="split split--even">
+                <div>
+                  <p class="lead">
+                    We do not just identify the gaps. We close them with you.
+                  </p>
+                  <p>
+                    For new or existing GP practices and specialists preparing
+                    for a first assessment, or unsure of their current standing.
+                    Tier 2 covers the policies, SOPs, infection prevention and
+                    patient safety work needed to run a compliant practice day
+                    to day.
+                  </p>
+                  <p>
+                    <strong>Best for:</strong> practices that want a working
+                    system, not just a report.
+                  </p>
+                </div>
+                <div>
+                  <h3 class="h3">What is included</h3>
+                  <ul class="checklist">
+                    <li>
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#i-check" /></svg
+                      >Everything in Tier 1
+                    </li>
+                    <li>
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#i-check" /></svg
+                      >Full policy framework aligned to your practice
+                    </li>
+                    <li>
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#i-check" /></svg
+                      >SOP implementation support and document control
+                    </li>
+                    <li>
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#i-check" /></svg
+                      >Infection prevention, patient safety and user rights
+                      support
+                    </li>
+                    <li>
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#i-check" /></svg
+                      >Equipment and device compliance guidance
+                    </li>
+                    <li>
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#i-check" /></svg
+                      >Compliance file packaging and staff orientation
+                    </li>
+                  </ul>
+                  <a
+                    class="btn btn--primary"
+                    href="#/contact"
+                    data-goto="enquiry"
+                    >Enquire about Tier 2
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-arrow" /></svg
+                  ></a>
+                </div>
+              </div>
+            </article>
+
+            <article class="service-detail" id="tier-3">
+              <div class="service-head">
+                <span class="tier-label">Tier 3</span>
+                <h2>Comprehensive Inspection &amp; Certification Readiness</h2>
+              </div>
+              <div class="service-meta">
+                <span class="chip chip--teal">Highest assurance</span
+                ><span class="chip">Mock inspection</span
+                ><span class="chip">Verification</span>
+              </div>
+              <div class="split split--even">
+                <div>
+                  <p class="lead">
+                    Full inspection confidence, tested before it counts.
+                  </p>
+                  <p>
+                    For practices pursuing certification or accreditation at the
+                    highest level, or facing a high-stakes inspection. Tier 3
+                    builds the complete system, then tests it under realistic
+                    conditions.
+                  </p>
+                  <p>
+                    <strong>Best for:</strong> practices that cannot afford to
+                    find out at inspection.
+                  </p>
+                </div>
+                <div>
+                  <h3 class="h3">What is included</h3>
+                  <ul class="checklist">
+                    <li>
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#i-check" /></svg
+                      >Everything in Tier 2
+                    </li>
+                    <li>
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#i-check" /></svg
+                      >All required SOPs and policies
+                    </li>
+                    <li>
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#i-check" /></svg
+                      >Full mock inspection with findings
+                    </li>
+                    <li>
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#i-check" /></svg
+                      >Readiness verification against the applicable standard
+                    </li>
+                    <li>
+                      <svg class="icon" aria-hidden="true">
+                        <use href="#i-check" /></svg
+                      >Post-inspection action plan and close-out support
+                    </li>
+                  </ul>
+                  <a
+                    class="btn btn--primary"
+                    href="#/contact"
+                    data-goto="enquiry"
+                    >Enquire about Tier 3
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-arrow" /></svg
+                  ></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="specialist">
+          <div class="container">
+            <div class="section-head">
+              <p class="eyebrow">Specialist services</p>
+              <h2 class="h2">
+                Targeted work where the risk is
+                <span class="accent">concentrated.</span>
+              </h2>
+              <p class="lead">
+                These services can stand alone or be added to any tier.
+              </p>
+            </div>
+            <div class="spec-grid">
+              <article class="spec-card">
+                <h3>Risk Assessment</h3>
+                <p>
+                  A structured assessment across six domains, with a risk
+                  register, ratings and mitigation priorities.
+                </p>
+                <ul class="checklist">
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Clinical and patient safety
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Infection prevention and control
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Medicines management
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Equipment and environment
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Records and information governance
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Workforce competence
+                  </li>
+                </ul>
+              </article>
+              <article class="spec-card">
+                <h3>Staff Training &amp; Development</h3>
+                <p>
+                  Four practical modules that turn policy into everyday
+                  behaviour, with attendance registers and competency sign-off.
+                </p>
+                <ul class="checklist">
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Infection prevention and control
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Patient safety and incident reporting
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Records, consent and confidentiality
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Medicines and equipment handling
+                  </li>
+                </ul>
+              </article>
+              <article class="spec-card">
+                <h3>Quality Improvement Planning</h3>
+                <p>
+                  A four-pillar improvement plan that gives the practice a
+                  measurable cycle rather than a once-off clean-up.
+                </p>
+                <ul class="checklist">
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Measure and baseline
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Prioritise and plan
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Implement and monitor
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Review and sustain
+                  </li>
+                </ul>
+              </article>
+              <article class="spec-card" id="ohs">
+                <h3>Occupational Health Add-on</h3>
+                <p>
+                  Support for practices running occupational health services,
+                  from medicals and certificates to OHS training and
+                  record-keeping.
+                </p>
+                <ul class="checklist">
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Medical surveillance support
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Certificate and record templates
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >OHS training and orientation
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Compliance file integration
+                  </li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--dark cta-band">
+          <div class="container">
+            <p class="eyebrow eyebrow--light">Not sure where to start?</p>
+            <h2>Let us scope it with you.</h2>
+            <p>
+              Tell us about your practice and what is prompting the review. We
+              will recommend the smallest sensible engagement — not the biggest
+              one we can sell.
+            </p>
+            <div class="cta-actions">
+              <a class="btn btn--primary" href="#/contact" data-goto="enquiry"
+                >Book a readiness conversation
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow" /></svg
+              ></a>
+              <a class="btn btn--light" href="tel:+27827824413"
+                >Call 082 782 4413</a
+              >
+            </div>
+          </div>
+        </section>
+      </section>
+      <section class="page" id="page-approach" hidden>
+        <header class="page-hero">
+          <div class="container">
+            <p class="eyebrow">Our approach</p>
+            <h1>
+              Compliance is a system, not a
+              <span class="accent">scramble.</span>
+            </h1>
+            <p class="lead">
+              Every Panta engagement follows six disciplined phases. The depth
+              changes with your tier. The standard does not.
+            </p>
+          </div>
+        </header>
+
+        <section class="section">
+          <div class="container">
+            <div class="section-head">
+              <p class="eyebrow">The methodology</p>
+              <h2 class="h2">From first conversation to verified readiness.</h2>
+              <p class="lead">
+                We start by understanding the practice as it actually runs, then
+                build outward from the highest-risk gaps.
+              </p>
+            </div>
+            <div class="phases">
+              <article class="phase">
+                <span class="phase-label">Phase 01</span>
+                <h3>Discover</h3>
+                <p>
+                  We walk the practice, meet the team and understand workflows,
+                  records and pressure points. No assumptions from a distance.
+                </p>
+                <p class="phase-output">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-arrow" /></svg
+                  ><span>Output: practice profile and scope confirmation</span>
+                </p>
+              </article>
+              <article class="phase">
+                <span class="phase-label">Phase 02</span>
+                <h3>Assess</h3>
+                <p>
+                  We measure the practice against the regulatory and
+                  accreditation standard that applies to it, using evidence
+                  rather than impression.
+                </p>
+                <p class="phase-output">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-arrow" /></svg
+                  ><span>Output: scored assessment and evidence log</span>
+                </p>
+              </article>
+              <article class="phase">
+                <span class="phase-label">Phase 03</span>
+                <h3>Prioritise</h3>
+                <p>
+                  Gaps are ranked by patient risk, inspection risk and effort.
+                  You get a sequence, not an overwhelming list.
+                </p>
+                <p class="phase-output">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-arrow" /></svg
+                  ><span>Output: prioritised gap report</span>
+                </p>
+              </article>
+              <article class="phase">
+                <span class="phase-label">Phase 04</span>
+                <h3>Implement</h3>
+                <p>
+                  We draft the SOPs, align the policies, set up registers and
+                  build the compliance file with your team.
+                </p>
+                <p class="phase-output">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-arrow" /></svg
+                  ><span>Output: implemented policy and SOP set</span>
+                </p>
+              </article>
+              <article class="phase">
+                <span class="phase-label">Phase 05</span>
+                <h3>Embed</h3>
+                <p>
+                  Staff are trained and orientated. We test the system in real
+                  conditions and correct what does not hold.
+                </p>
+                <p class="phase-output">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-arrow" /></svg
+                  ><span
+                    >Output: training register and competency sign-off</span
+                  >
+                </p>
+              </article>
+              <article class="phase">
+                <span class="phase-label">Phase 06</span>
+                <h3>Verify</h3>
+                <p>
+                  A mock inspection tests the evidence, the files and the
+                  people. You receive a clear readiness verdict and a close-out
+                  plan.
+                </p>
+                <p class="phase-output">
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-arrow" /></svg
+                  ><span>Output: readiness report and action plan</span>
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--paper">
+          <div class="container split split--narrow">
+            <div>
+              <p class="eyebrow">Quality improvement</p>
+              <h2 class="h2">
+                A cycle, not a <span class="accent">clean-up.</span>
+              </h2>
+              <p>
+                Inspection readiness decays the moment the file closes. Our
+                quality improvement planning gives the practice a repeating
+                cycle it can run without us.
+              </p>
+              <div class="note-card">
+                <strong>What good looks like</strong>
+                A named owner, a monthly review, a visible measure and a short
+                record of what changed. That is enough to keep a system alive.
+              </div>
+            </div>
+            <ol class="principles">
+              <li class="principle">
+                <span class="principle-num" aria-hidden="true">1</span>
+                <div>
+                  <h3>Measure and baseline</h3>
+                  <p>
+                    Know what you are improving before you start changing it.
+                  </p>
+                </div>
+              </li>
+              <li class="principle">
+                <span class="principle-num" aria-hidden="true">2</span>
+                <div>
+                  <h3>Prioritise and plan</h3>
+                  <p>Choose the few changes that reduce the most risk.</p>
+                </div>
+              </li>
+              <li class="principle">
+                <span class="principle-num" aria-hidden="true">3</span>
+                <div>
+                  <h3>Implement and monitor</h3>
+                  <p>
+                    Make the change visible, assign an owner and check it
+                    monthly.
+                  </p>
+                </div>
+              </li>
+              <li class="principle">
+                <span class="principle-num" aria-hidden="true">4</span>
+                <div>
+                  <h3>Review and sustain</h3>
+                  <p>
+                    Keep what works, fix what drifted and record the learning.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container split split--even">
+            <div>
+              <p class="eyebrow">Working together</p>
+              <h2 class="h2">What we need from you.</h2>
+              <p>
+                We do the heavy lifting, but a compliance system only works when
+                the practice owns it. Our best results come from clients who
+                give us three things.
+              </p>
+            </div>
+            <div>
+              <div class="reason">
+                <span class="reason-num" aria-hidden="true">01</span>
+                <div>
+                  <h3>A decision-maker in the room</h3>
+                  <p>
+                    Someone who can approve policy changes and allocate staff
+                    time without a committee meeting.
+                  </p>
+                </div>
+              </div>
+              <div class="reason">
+                <span class="reason-num" aria-hidden="true">02</span>
+                <div>
+                  <h3>Honest access</h3>
+                  <p>
+                    Real files, real registers and real staff routines —
+                    including the parts that are not working.
+                  </p>
+                </div>
+              </div>
+              <div class="reason">
+                <span class="reason-num" aria-hidden="true">03</span>
+                <div>
+                  <h3>A little protected time</h3>
+                  <p>
+                    A short weekly slot for the internal lead to work through
+                    actions with us.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--dark cta-band">
+          <div class="container">
+            <p class="eyebrow eyebrow--light">Start the method</p>
+            <h2>Begin with an honest assessment.</h2>
+            <p>
+              The first phase is a conversation, not a contract. We will tell
+              you what we see and what we would do next.
+            </p>
+            <div class="cta-actions">
+              <a class="btn btn--primary" href="#/contact" data-goto="enquiry"
+                >Book a consultation
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow" /></svg
+              ></a>
+              <a class="btn btn--light" href="#/services">Compare the tiers</a>
+            </div>
+          </div>
+        </section>
+      </section>
+      <section class="page" id="page-why" hidden>
+        <header class="page-hero page-hero--teal">
+          <div class="container">
+            <p class="eyebrow">Why Panta</p>
+            <h1>
+              We prepare you for the inspection you cannot
+              <span class="accent">redo.</span>
+            </h1>
+            <p class="lead">
+              Compliance advice is easy to buy. Advice that survives an
+              inspector's questions, a staff shortage and a busy Monday is
+              harder to find.
+            </p>
+          </div>
+        </header>
+
+        <section class="section">
+          <div class="container split split--narrow">
+            <div>
+              <p class="eyebrow">The difference</p>
+              <h2 class="h2">
+                Six reasons practices keep us
+                <span class="accent">on call.</span>
+              </h2>
+              <p class="lead">
+                We are not the biggest consultancy. We are deliberately small,
+                hands-on and accountable for the result.
+              </p>
+              <div class="note-card note-card--gold">
+                <strong>Our promise</strong>
+                If we do not believe we can move your practice to a genuinely
+                stronger position, we will say so before you sign anything.
+              </div>
+            </div>
+            <div>
+              <div class="reason">
+                <span class="reason-num" aria-hidden="true">01</span>
+                <div>
+                  <h3>Operator experience, not theory</h3>
+                  <p>
+                    Our guidance comes from 30+ years inside healthcare quality,
+                    accreditation and clinical governance — not from a textbook.
+                  </p>
+                </div>
+              </div>
+              <div class="reason">
+                <span class="reason-num" aria-hidden="true">02</span>
+                <div>
+                  <h3>We write for your practice</h3>
+                  <p>
+                    No generic template pack. SOPs and policies are written
+                    around your workflows, your staff and your patient mix.
+                  </p>
+                </div>
+              </div>
+              <div class="reason">
+                <span class="reason-num" aria-hidden="true">03</span>
+                <div>
+                  <h3>We stay for implementation</h3>
+                  <p>
+                    Identifying a gap is the easy part. We help close it, train
+                    the team and check that the fix holds.
+                  </p>
+                </div>
+              </div>
+              <div class="reason">
+                <span class="reason-num" aria-hidden="true">04</span>
+                <div>
+                  <h3>Honest, early warnings</h3>
+                  <p>
+                    You hear about a serious gap while there is still time to
+                    act — not in a report after the inspection.
+                  </p>
+                </div>
+              </div>
+              <div class="reason">
+                <span class="reason-num" aria-hidden="true">05</span>
+                <div>
+                  <h3>One standard across three tiers</h3>
+                  <p>
+                    Every tier is built on the same methodology. You are
+                    choosing depth, not a lower quality of thinking.
+                  </p>
+                </div>
+              </div>
+              <div class="reason">
+                <span class="reason-num" aria-hidden="true">06</span>
+                <div>
+                  <h3>Systems your staff can run</h3>
+                  <p>
+                    The measure of our work is what happens on the days we are
+                    not there.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="proof">
+          <div class="container proof-grid">
+            <div class="stat">
+              <strong>30+</strong
+              ><span>Years of healthcare quality leadership</span>
+            </div>
+            <div class="stat">
+              <strong>6</strong><span>Risk domains assessed</span>
+            </div>
+            <div class="stat">
+              <strong>4</strong><span>Quality improvement pillars</span>
+            </div>
+            <div class="stat">
+              <strong>2022</strong
+              ><span>Established in Naturena, Johannesburg</span>
+            </div>
+          </div>
+        </div>
+
+        <section class="section section--paper">
+          <div class="container">
+            <div class="section-head">
+              <p class="eyebrow">Good fit / poor fit</p>
+              <h2 class="h2">
+                We work best with practices that want the truth.
+              </h2>
+            </div>
+            <div class="cols-2">
+              <div
+                class="note-card"
+                style="background: #fff; border-left-color: var(--teal-700)"
+              >
+                <strong>A good fit if you…</strong>
+                <ul class="checklist" style="margin-top: 0.75rem">
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Want a working system, not a folder for the shelf
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Can give a decision-maker and a little protected time
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Prefer plain answers, even when they are uncomfortable
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >See compliance as patient safety, not paperwork
+                  </li>
+                </ul>
+              </div>
+              <div class="note-card note-card--gold" style="background: #fff">
+                <strong>Probably not a fit if you…</strong>
+                <ul class="checklist" style="margin-top: 0.75rem">
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-close" /></svg
+                    >Want a certificate without changing anything
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-close" /></svg
+                    >Need a signature by Friday and nothing else
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-close" /></svg
+                    >Are looking for the cheapest possible document pack
+                  </li>
+                  <li>
+                    <svg class="icon" aria-hidden="true">
+                      <use href="#i-close" /></svg
+                    >Do not want staff involved in the process
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--gold quote-panel">
+          <div class="container">
+            <blockquote>
+              “The measure of our work is what happens on the days we are not
+              there.”
+            </blockquote>
+            <cite>The Panta standard</cite>
+          </div>
+        </section>
+
+        <section class="section section--dark cta-band">
+          <div class="container">
+            <p class="eyebrow eyebrow--light">Ready to talk?</p>
+            <h2>Let's find the shortest honest route to ready.</h2>
+            <p>
+              Bring your questions, your last inspection report or just the knot
+              in your stomach. We will start there.
+            </p>
+            <div class="cta-actions">
+              <a class="btn btn--primary" href="#/contact" data-goto="enquiry"
+                >Book a consultation
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow" /></svg
+              ></a>
+              <a class="btn btn--light" href="#/about">Meet Panta</a>
+            </div>
+          </div>
+        </section>
+      </section>
+      <section class="page" id="page-contact" hidden>
+        <header class="page-hero">
+          <div class="container">
+            <p class="eyebrow">Contact</p>
+            <h1>
+              Start with an honest <span class="accent">conversation.</span>
+            </h1>
+            <p class="lead">
+              Tell us where your practice is today. We will tell you what we
+              would do next — and whether you need us at all.
+            </p>
+          </div>
+        </header>
+
+        <section class="section">
+          <div class="container contact-layout">
+            <div>
+              <h2 class="h2" style="font-size: 1.6rem">Talk to Panta</h2>
+              <p>
+                We reply to enquiries within one business day. For urgent
+                inspection deadlines, please call.
+              </p>
+              <ul class="contact-list">
+                <li>
+                  <span class="contact-icon"
+                    ><svg class="icon" aria-hidden="true">
+                      <use href="#i-phone" /></svg
+                  ></span>
+                  <div>
+                    <span class="label">Phone</span
+                    ><a href="tel:+27827824413">082 782 4413</a><br /><a
+                      href="tel:+27636859226"
+                      >063 685 9226</a
+                    >
+                  </div>
+                </li>
+                <li>
+                  <span class="contact-icon"
+                    ><svg class="icon" aria-hidden="true">
+                      <use href="#i-mail" /></svg
+                  ></span>
+                  <div>
+                    <span class="label">Email</span
+                    ><a href="mailto:info@pantahealthcare.co.za"
+                      >info@pantahealthcare.co.za</a
+                    >
+                  </div>
+                </li>
+                <li>
+                  <span class="contact-icon"
+                    ><svg class="icon" aria-hidden="true">
+                      <use href="#i-pin" /></svg
+                  ></span>
+                  <div>
+                    <span class="label">Office</span>
+                    <address>
+                      55 Marguerite Crescent<br />Naturena, Johannesburg<br />Gauteng,
+                      South Africa
+                    </address>
+                  </div>
+                </li>
+              </ul>
+              <h3 class="h3" style="margin-top: 2rem">Business hours</h3>
+              <ul class="hours">
+                <li>
+                  <span>Monday – Thursday</span><strong>08:00 – 17:00</strong>
+                </li>
+                <li><span>Friday</span><strong>08:00 – 16:00</strong></li>
+                <li>
+                  <span>Weekends &amp; public holidays</span
+                  ><strong>Closed</strong>
+                </li>
+              </ul>
+              <p class="map-note">
+                <strong>Visits by appointment.</strong> We work on-site at
+                practices across Gauteng and support clients nationally. Office
+                visits are by arrangement only.
+              </p>
+            </div>
+
+            <div class="form-card" id="enquiry">
+              <h2>Book a readiness consultation</h2>
+              <p class="form-intro">
+                A 30-minute conversation. No obligation and no sales script.
+              </p>
+              <form id="enquiryForm" novalidate>
+                <div class="cols-2" style="gap: 0 1rem">
+                  <div class="field">
+                    <label for="name"
+                      >Full name <span aria-hidden="true">*</span></label
+                    >
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      autocomplete="name"
+                      required
+                      aria-describedby="name-error"
+                    />
+                    <span class="hint" id="name-error" hidden
+                      >Please enter your name.</span
+                    >
+                  </div>
+                  <div class="field">
+                    <label for="practice">Practice name</label>
+                    <input
+                      id="practice"
+                      name="practice"
+                      type="text"
+                      autocomplete="organization"
+                    />
+                  </div>
+                </div>
+                <div class="cols-2" style="gap: 0 1rem">
+                  <div class="field">
+                    <label for="email"
+                      >Email <span aria-hidden="true">*</span></label
+                    >
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      required
+                      aria-describedby="email-error"
+                    />
+                    <span class="hint" id="email-error" hidden
+                      >Please enter a valid email address.</span
+                    >
+                  </div>
+                  <div class="field">
+                    <label for="phone">Phone</label>
+                    <input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      autocomplete="tel"
+                    />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="interest">What are you interested in?</label>
+                  <select id="interest" name="interest">
+                    <option value="">Select an option</option>
+                    <option>Tier 1 — Basic Readiness</option>
+                    <option>
+                      Tier 2 — Standard Compliance &amp; Implementation
+                    </option>
+                    <option>
+                      Tier 3 — Comprehensive Certification Readiness
+                    </option>
+                    <option>Risk Assessment</option>
+                    <option>Staff Training &amp; Development</option>
+                    <option>Quality Improvement Planning</option>
+                    <option>Occupational Health add-on</option>
+                    <option>Not sure yet</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="message"
+                    >What is prompting the review?
+                    <span aria-hidden="true">*</span></label
+                  >
+                  <textarea
+                    id="message"
+                    name="message"
+                    required
+                    aria-describedby="message-error"
+                    placeholder="e.g. inspection scheduled, new practice, previous findings, general readiness…"
+                  ></textarea>
+                  <span class="hint" id="message-error" hidden
+                    >Please tell us a little about your practice.</span
+                  >
+                </div>
+                <label class="consent">
+                  <input
+                    type="checkbox"
+                    id="consent"
+                    name="consent"
+                    required
+                    aria-describedby="consent-error"
+                  />
+                  <span
+                    >I agree that Panta may contact me about this enquiry. See
+                    the <a href="#/contact">privacy notice</a>.
+                    <span id="consent-error" class="hint" hidden
+                      >Please confirm consent.</span
+                    ></span
+                  >
+                </label>
+                <button class="btn btn--primary btn--block" type="submit">
+                  Send enquiry
+                  <svg class="icon" aria-hidden="true">
+                    <use href="#i-arrow" />
+                  </svg>
+                </button>
+                <p class="form-note">
+                  Fields marked * are required. This demo form does not transmit
+                  data.
+                </p>
+              </form>
+              <div
+                class="success-panel"
+                id="formSuccess"
+                hidden
+                role="status"
+                tabindex="-1"
+              >
+                <h2>Thank you — your enquiry is ready to send.</h2>
+                <p>
+                  In the live site this would reach the Panta inbox and you
+                  would receive a reply within one business day. For now, please
+                  call <a href="tel:+27827824413">082 782 4413</a>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section section--paper">
+          <div class="container">
+            <div class="section-head">
+              <p class="eyebrow">What happens next</p>
+              <h2 class="h2">Three steps, no pressure.</h2>
+            </div>
+            <ol class="steps">
+              <li>
+                <h3>We listen</h3>
+                <p>
+                  A short call to understand your practice, your deadline and
+                  your concerns.
+                </p>
+              </li>
+              <li>
+                <h3>We scope</h3>
+                <p>
+                  We recommend the smallest sensible engagement and explain what
+                  it will and will not fix.
+                </p>
+              </li>
+              <li>
+                <h3>You decide</h3>
+                <p>
+                  No obligation. If we are not the right fit, we will say so and
+                  point you elsewhere.
+                </p>
+              </li>
+            </ol>
+          </div>
+        </section>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div style="text-align: center;">
+            <a
+              class="brand"
+              style="display: grid;justify-content: center; text-align: center;"
+              href="#/"
+              aria-label="Panta Healthcare Solutions — home"
+            >
+              <img
+                src="./panta_logo.svg"
+                style="width: 100px; height: 100px; object-fit: contain;margin: 0px auto;"
+                alt="panta healthcare solutions"
+              />
+              <span class="brand-word"
+                >Panta Healthcare Solutions<small
+                  >Health Quality Standards</small
+                ></span
+              >
+            </a>
+            <p>
+              Practical compliance, training and quality improvement for South
+              African healthcare practices.
+            </p>
+            <p class="footer-meta">Est. May 2022 · Naturena, Johannesburg</p>
+          </div>
+          <div>
+            <h3>Services</h3>
+            <a href="#/services" data-goto="tier-1">Basic Readiness</a>
+            <a href="#/services" data-goto="tier-2">Standard Compliance</a>
+            <a href="#/services" data-goto="tier-3"
+              >Comprehensive Certification</a
+            >
+            <a href="#/services" data-goto="specialist">Risk Assessment</a>
+            <a href="#/services" data-goto="specialist">Staff Training</a>
+            <a href="#/services" data-goto="specialist">Quality Improvement</a>
+            <a href="#/services" data-goto="ohs">Occupational Health</a>
+          </div>
+          <div>
+            <h3>Company</h3>
+            <a href="#/about">About Panta</a>
+            <a href="#/approach">Our approach</a>
+            <a href="#/why-panta">Why Panta</a>
+            <a href="#/contact">Contact</a>
+            <a href="#/contact" data-goto="enquiry">Book a consultation</a>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <a href="tel:+27827824413">082 782 4413</a>
+            <a href="tel:+27636859226">063 685 9226</a>
+            <a href="mailto:info@pantahealthcare.co.za"
+              >info@pantahealthcare.co.za</a
+            >
+            <p style="margin-top: 0.6rem">
+              55 Marguerite Crescent<br />Naturena, Johannesburg<br />Gauteng,
+              South Africa
+            </p>
+          </div>
+        </div>
+        <div class="footer-legal">
+          <span>© 2026 Panta Healthcare Solutions. All rights reserved.</span>
+          <span>
+            <a href="#/contact">Privacy</a>
+            <a href="#/contact">Terms</a>
+            <a href="#/contact">PAIA</a>
+            <a href="#/contact">Disclaimer</a>
+          </span>
+        </div>
+        <p class="footer-disclaimer">
+          Panta Healthcare Solutions provides advisory, training and quality
+          improvement services. We do not issue certification or accreditation,
+          and we are not a regulatory body. Client outcomes depend on
+          implementation within the practice.
+        </p>
+      </div>
+    </footer>
+
+    <div class="mobile-cta" id="mobileCta">
+      <a class="call" href="tel:+27827824413"
+        ><svg class="icon" aria-hidden="true"><use href="#i-phone" /></svg
+        >&nbsp;Call</a
+      >
+      <a class="book" href="#/contact" data-goto="enquiry"
+        >Book a consultation</a
+      >
+    </div>
+    <script>
+      (function () {
+        "use strict";
+
+        var routes = {
+          "/": {
+            page: "page-home",
+            title:
+              "Healthcare Compliance & Inspection Readiness — Panta Healthcare Solutions",
+            desc: "Panta helps South African GP practices and specialists become inspection-ready through practical compliance, training and quality improvement.",
+          },
+          "/about": {
+            page: "page-about",
+            title:
+              "About Panta Healthcare Solutions — Healthcare Compliance Advisory",
+            desc: "Established in 2022 in Johannesburg, Panta brings 30+ years of healthcare quality leadership to practices that need practical compliance support.",
+          },
+          "/services": {
+            page: "page-services",
+            title:
+              "Compliance Packages & Specialist Services — Panta Healthcare",
+            desc: "Compare three compliance tiers plus risk assessment, staff training, quality improvement and occupational health support.",
+          },
+          "/approach": {
+            page: "page-approach",
+            title:
+              "Our Six-Phase Compliance Approach — Panta Healthcare Solutions",
+            desc: "From discovery to verified readiness: how Panta builds compliance systems that survive inspection and daily practice.",
+          },
+          "/why-panta": {
+            page: "page-why",
+            title: "Why Choose Panta — Practical, Honest Healthcare Compliance",
+            desc: "Operator experience, practice-specific systems and hands-on implementation. See why healthcare practices keep Panta on call.",
+          },
+          "/contact": {
+            page: "page-contact",
+            title: "Contact & Book a Consultation — Panta Healthcare Solutions",
+            desc: "Book a 30-minute readiness consultation with Panta. Call 082 782 4413 or email info@pantahealthcare.co.za.",
+          },
+        };
+
+        var main = document.getElementById("main");
+        var header = document.getElementById("siteHeader");
+        var menuBtn = document.getElementById("menuBtn");
+        var mobileNav = document.getElementById("mobileNav");
+        var closeNav = document.getElementById("closeNav");
+        var mobileCta = document.getElementById("mobileCta");
+        var metaDesc = document.querySelector('meta[name="description"]');
+        var pendingTarget = null;
+        var currentPath = null;
+        var lastFocus = null;
+
+        function pathFromHash() {
+          var h = window.location.hash.replace(/^#/, "");
+          if (!h) return "/";
+          if (h.charAt(0) !== "/") return "/" + h;
+          return h.replace(/\/+$/, "") || "/";
+        }
+
+        function showRoute(path, initial) {
+          var route = routes[path];
+          if (!route) {
+            route = routes["/"];
+            if (path !== "/") {
+              try {
+                history.replaceState(null, "", "#/");
+              } catch (e) {
+                window.location.hash = "#/";
+              }
+            }
+            path = "/";
+          }
+          if (path === currentPath && !initial) {
+            if (pendingTarget) {
+              scrollToTarget(pendingTarget);
+              pendingTarget = null;
+            }
+            return;
+          }
+
+          var pages = document.querySelectorAll(".page");
+          for (var i = 0; i < pages.length; i++) {
+            pages[i].hidden = pages[i].id !== route.page;
+          }
+
+          document.body.classList.toggle("home", path === "/");
+          document.body.dataset.route = path;
+          document.title = route.title;
+          if (metaDesc) metaDesc.setAttribute("content", route.desc);
+
+          var navLinks = document.querySelectorAll("[data-nav]");
+          for (var j = 0; j < navLinks.length; j++) {
+            if (navLinks[j].getAttribute("href") === "#" + path) {
+              navLinks[j].setAttribute("aria-current", "page");
+            } else {
+              navLinks[j].removeAttribute("aria-current");
+            }
+          }
+
+          currentPath = path;
+
+          if (pendingTarget) {
+            var target = pendingTarget;
+            pendingTarget = null;
+            window.requestAnimationFrame(function () {
+              scrollToTarget(target);
+            });
+          } else if (!initial) {
+            window.scrollTo(0, 0);
+            if (main) main.focus({ preventScroll: true });
+          }
+
+          if (mobileCta)
+            mobileCta.classList.toggle("is-hidden", path === "/contact");
+          closeMobileNav(false);
+          setupReveals();
+          updateHeader();
+        }
+
+        function scrollToTarget(id) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+          var focusable = el.querySelector("h1, h2, h3, input, button, a");
+          if (focusable) {
+            if (
+              !focusable.hasAttribute("tabindex") &&
+              !/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(focusable.tagName)
+            ) {
+              focusable.setAttribute("tabindex", "-1");
+            }
+            window.setTimeout(function () {
+              focusable.focus({ preventScroll: true });
+            }, 450);
+          }
+        }
+
+        function updateHeader() {
+          if (!header) return;
+          header.classList.toggle("scrolled", window.scrollY > 8);
+          if (mobileCta) {
+            var show = window.scrollY > 480 && currentPath !== "/contact";
+            mobileCta.classList.toggle("visible", show);
+          }
+        }
+
+        function openMobileNav() {
+          if (!mobileNav) return;
+          lastFocus = document.activeElement;
+          mobileNav.hidden = false;
+          document.body.classList.add("nav-open");
+          if (menuBtn) menuBtn.setAttribute("aria-expanded", "true");
+          var first = mobileNav.querySelector("a, button");
+          if (first) first.focus();
+        }
+
+        function closeMobileNav(restoreFocus) {
+          if (!mobileNav || mobileNav.hidden) return;
+          mobileNav.hidden = true;
+          document.body.classList.remove("nav-open");
+          if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+          if (
+            restoreFocus !== false &&
+            lastFocus &&
+            typeof lastFocus.focus === "function"
+          )
+            lastFocus.focus();
+        }
+
+        document.addEventListener("click", function (event) {
+          var goto = event.target.closest("[data-goto]");
+          if (goto) {
+            var targetId = goto.getAttribute("data-goto");
+            var href = goto.getAttribute("href") || "";
+            var hash = href.charAt(0) === "#" ? href.slice(1) : "";
+            if (!hash) return;
+            event.preventDefault();
+            pendingTarget = targetId;
+            if (pathFromHash() === hash) {
+              scrollToTarget(targetId);
+              pendingTarget = null;
+            } else {
+              window.location.hash = href;
+              if (pathFromHash() !== hash) {
+                showRoute(hash, false);
+                window.scrollTo(0, 0);
+              }
+            }
+            closeMobileNav(false);
+            return;
+          }
+
+          var link = event.target.closest('a[href^="#/"]');
+          if (link) {
+            closeMobileNav(false);
+            var details = link.closest("details[open]");
+            if (details) details.removeAttribute("open");
+          }
+
+          if (menuBtn && menuBtn.contains(event.target)) {
+            openMobileNav();
+          }
+          if (closeNav && closeNav.contains(event.target)) {
+            closeMobileNav(true);
+          }
+
+          if (
+            mobileNav &&
+            !mobileNav.hidden &&
+            !mobileNav.contains(event.target) &&
+            !menuBtn.contains(event.target)
+          ) {
+            closeMobileNav(false);
+          }
+
+          var openMenu = document.querySelector(".nav-menu[open]");
+          if (openMenu && !openMenu.contains(event.target))
+            openMenu.removeAttribute("open");
+        });
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") {
+            if (mobileNav && !mobileNav.hidden) closeMobileNav(true);
+            var openMenu = document.querySelector(".nav-menu[open]");
+            if (openMenu) openMenu.removeAttribute("open");
+          }
+          if (event.key === "Tab" && mobileNav && !mobileNav.hidden) {
+            var items = mobileNav.querySelectorAll(
+              "a[href], button:not([disabled]), summary",
+            );
+            if (!items.length) return;
+            var first = items[0];
+            var last = items[items.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+              event.preventDefault();
+              last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+              event.preventDefault();
+              first.focus();
+            }
+          }
+        });
+
+        var resizeTimer;
+        window.addEventListener("resize", function () {
+          window.clearTimeout(resizeTimer);
+          resizeTimer = window.setTimeout(function () {
+            if (window.innerWidth > 1024) closeMobileNav(false);
+          }, 150);
+        });
+
+        window.addEventListener("scroll", updateHeader, { passive: true });
+        window.addEventListener("hashchange", function () {
+          showRoute(pathFromHash(), false);
+        });
+
+        /* Reveal on scroll removed: content stays visible without JS */
+        function setupReveals() {}
+
+        /* Enquiry form (demo only) */
+        var form = document.getElementById("enquiryForm");
+        var success = document.getElementById("formSuccess");
+
+        function setError(input, errorEl, show) {
+          if (!input) return;
+          input.setAttribute("aria-invalid", show ? "true" : "false");
+          if (errorEl) errorEl.hidden = !show;
+        }
+
+        if (form) {
+          var name = document.getElementById("name");
+          var email = document.getElementById("email");
+          var message = document.getElementById("message");
+          var consent = document.getElementById("consent");
+
+          [name, email, message, consent].forEach(function (el) {
+            if (!el) return;
+            function clear() {
+              setError(el, document.getElementById(el.id + "-error"), false);
+            }
+            el.addEventListener("input", clear);
+            el.addEventListener("change", clear);
+          });
+
+          form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            var firstInvalid = null;
+
+            var nameBad = !name.value.trim();
+            setError(name, document.getElementById("name-error"), nameBad);
+            if (nameBad && !firstInvalid) firstInvalid = name;
+
+            var emailBad = !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(
+              email.value.trim(),
+            );
+            setError(email, document.getElementById("email-error"), emailBad);
+            if (emailBad && !firstInvalid) firstInvalid = email;
+
+            var messageBad = message.value.trim().length < 5;
+            setError(
+              message,
+              document.getElementById("message-error"),
+              messageBad,
+            );
+            if (messageBad && !firstInvalid) firstInvalid = message;
+
+            var consentBad = !consent.checked;
+            setError(
+              consent,
+              document.getElementById("consent-error"),
+              consentBad,
+            );
+            if (consentBad && !firstInvalid) firstInvalid = consent;
+
+            if (firstInvalid) {
+              firstInvalid.focus();
+              return;
+            }
+
+            form.hidden = true;
+            success.hidden = false;
+            success.focus();
+          });
+        }
+
+        /* Boot */
+        var initialPath = pathFromHash();
+        if (!routes[initialPath] && initialPath !== "/") {
+          try {
+            history.replaceState(null, "", "#/");
+          } catch (e) {
+            window.location.hash = "#/";
+          }
+          initialPath = "/";
+        }
+        showRoute(initialPath, true);
+        setupReveals();
+        updateHeader();
+      })();
+    </script>
+  </body>
+</html>
