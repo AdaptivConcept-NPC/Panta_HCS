@@ -182,7 +182,7 @@ The website must do four jobs:
 | Element | Copy | Link |
 |---|---|---|
 | Phone | 082 782 4413 | `tel:+27827824413` |
-| Email | info@pantahealthcare.co.za | `mailto:info@pantahealthcare.co.za` |
+| Email | info@pantahealthcaresolutions.co.za | `mailto:info@pantahealthcaresolutions.co.za` |
 | Location | Naturena, Johannesburg | `/contact` |
 
 **Rules:** hidden below 768px; phone and email are links; analytics event on click.
@@ -244,7 +244,7 @@ The website must do four jobs:
 
 - 55 Marguerite Crescent, Naturena, Johannesburg, Gauteng
 - 082 782 4413 / 063 685 9226
-- info@pantahealthcare.co.za
+- info@pantahealthcaresolutions.co.za
 - www.pantahealthcare.co.za
 
 **Legal row**
@@ -266,7 +266,7 @@ The website must do four jobs:
 | Address | 55 Marguerite Crescent, Naturena, Johannesburg, Gauteng |
 | Phone 1 | 082 782 4413 |
 | Phone 2 | 063 685 9226 |
-| Email | info@pantahealthcare.co.za |
+| Email | info@pantahealthcaresolutions.co.za |
 | Website | www.pantahealthcare.co.za |
 | Hours | **Confirm** — proposed Monday–Friday, 08:00–17:00 |
 | Service area | **Confirm** — South Africa, with Johannesburg/Gauteng base |
@@ -323,7 +323,7 @@ Buttons: **Accept analytics** · **Essential only** · **Manage preferences**
 
 **H1:** “Something went wrong on our side.”
 
-**Body:** “Please try again in a moment. If it keeps happening, call us on 082 782 4413 or email info@pantahealthcare.co.za.”
+**Body:** “Please try again in a moment. If it keeps happening, call us on 082 782 4413 or email info@pantahealthcaresolutions.co.za.”
 
 **CTA:** Back to home
 
@@ -1717,7 +1717,7 @@ This means:
 | **Goal** | Make it easy to ask a question, request a quote or book a conversation |
 | **Audience** | Anyone ready to talk, or unsure which service fits |
 | **SEO title** | Contact Panta Healthcare Solutions — Johannesburg |
-| **Meta description** | Contact Panta Healthcare Solutions in Naturena, Johannesburg. Call 082 782 4413, email info@pantahealthcare.co.za or send an enquiry. |
+| **Meta description** | Contact Panta Healthcare Solutions in Naturena, Johannesburg. Call 082 782 4413, email info@pantahealthcaresolutions.co.za or send an enquiry. |
 | **H1** | Let's talk about where your practice stands. |
 | **Standfirst** | Tell us a little about your practice and what you need. We'll respond with a clear next step — not a sales pitch. |
 | **Primary CTA** | Send an enquiry |
@@ -1739,7 +1739,7 @@ This means:
 |---|---|---|
 | Phone | 082 782 4413 | `tel:+27827824413` |
 | Phone | 063 685 9226 | `tel:+27636859226` |
-| Email | info@pantahealthcare.co.za | `mailto:info@pantahealthcare.co.za` |
+| Email | info@pantahealthcaresolutions.co.za | `mailto:info@pantahealthcaresolutions.co.za` |
 | Website | www.pantahealthcare.co.za | `https://www.pantahealthcare.co.za` |
 | Address | 55 Marguerite Crescent, Naturena, Johannesburg, Gauteng | Map link |
 | Hours | **Confirm** — proposed Monday–Friday, 08:00–17:00 | — |
@@ -2176,7 +2176,7 @@ Avoid:
 | `/approach` | Our Approach & Six-Phase Methodology — Panta | Practical, inspection-focused compliance support rooted in South African regulatory reality — with skills transfer and a six-phase methodology. |
 | `/why-panta` | Why Choose Panta Healthcare Solutions — Compliance Advisory | Practical solutions, capacity building, end-to-end support and deep South African regulatory expertise — why GP practices and specialists choose Panta. |
 | `/insights` | Insights for Inspection-Ready Practices — Panta | Practical guidance on NHI accreditation, inspection readiness, risk registers, staff training and quality improvement for South African practices. |
-| `/contact` | Contact Panta Healthcare Solutions — Johannesburg | Contact Panta Healthcare Solutions in Naturena, Johannesburg. Call 082 782 4413, email info@pantahealthcare.co.za or send an enquiry. |
+| `/contact` | Contact Panta Healthcare Solutions — Johannesburg | Contact Panta Healthcare Solutions in Naturena, Johannesburg. Call 082 782 4413, email info@pantahealthcaresolutions.co.za or send an enquiry. |
 | `/book` | Book a Readiness Consultation — Panta | Book a focused readiness consultation with Panta Healthcare Solutions. Identify your compliance gaps, priorities and the right next step. |
 
 ### 9.3 Schema plan
@@ -2201,7 +2201,7 @@ Panta Healthcare Solutions
 Naturena, Johannesburg
 Gauteng, South Africa
 +27 82 782 4413
-info@pantahealthcare.co.za
+info@pantahealthcaresolutions.co.za
 https://www.pantahealthcare.co.za
 ```
 

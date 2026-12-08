@@ -849,7 +849,7 @@ Components are grouped by job. Each entry gives purpose, anatomy, variants, stat
 #### `UtilityBar`
 
 - **Purpose:** phone, email and a short trust line above the header.
-- **Content:** `082 782 4413` · `info@pantahealthcare.co.za` · `Naturena, Johannesburg`.
+- **Content:** `082 782 4413` · `info@pantahealthcaresolutions.co.za` · `Naturena, Johannesburg`.
 - **Rules:** hidden on mobile; 36–40px tall; `neutral.900` background, white text; phone and email are links.
 
 #### `SiteHeader`
@@ -1866,7 +1866,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   1. Validate payload.
   2. Honeypot + time-to-submit check.
   3. Rate limit by IP.
-  4. Send email via Resend/Postmark to `info@pantahealthcare.co.za`.
+  4. Send email via Resend/Postmark to `info@pantahealthcaresolutions.co.za`.
   5. POST to CRM (HubSpot/Pipedrive/Google Sheet) if configured.
   6. Return `{ ok: true }` and redirect to `/thank-you`.
 - Record consent: version, timestamp, IP hash, source page.
@@ -1882,7 +1882,7 @@ export const site = {
   name: "Panta Healthcare Solutions",
   url: "https://www.pantahealthcare.co.za",
   phone: "+27827824413",
-  email: "info@pantahealthcare.co.za",
+  email: "info@pantahealthcaresolutions.co.za",
   address: {
     street: "55 Marguerite Crescent",
     suburb: "Naturena",
