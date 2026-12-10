@@ -6,7 +6,7 @@ const routes = {
     title:
       "Healthcare Compliance & Inspection Readiness — Panta Healthcare Solutions",
     description:
-      "Panta helps South African GP practices and specialists become inspection-ready through practical compliance, training and quality improvement.",
+      "Panta helps South African healthcare practices and providers become inspection-ready and sustain quality care through practical compliance, training and quality improvement.",
   },
   "/about": {
     page: "page-about",
@@ -36,9 +36,110 @@ const routes = {
     page: "page-contact",
     title: "Contact & Book a Consultation — Panta Healthcare Solutions",
     description:
-      "Book a 30-minute readiness consultation with Panta. Call 082 782 4413 or email info@pantahealthcaresolutions.co.za.",
+      "Book a 30-minute readiness consultation with Panta. Call 082 782 4413 or email pantahealthcaresolutions@gmail.com.",
+  },
+  "/survey": {
+    page: "page-survey",
+    title: "Service Feedback — Panta Healthcare Solutions",
+    description:
+      "Share feedback about your Panta Healthcare Solutions service experience and help us sustain quality healthcare.",
   },
 };
+
+const serviceTiers = {
+  "1": {
+    name: "Basic Readiness",
+    intro: "A clear baseline and a prioritised plan for what to address first.",
+    inclusions: [
+      "Baseline compliance assessment",
+      "Readiness gap analysis",
+      "Prioritised compliance gap report",
+    ],
+  },
+  "2": {
+    name: "Standard Compliance & Implementation",
+    intro: "Practical implementation support to help close priority gaps.",
+    inclusions: [
+      "Everything in Tier 1",
+      "Priority SOPs for your workflow",
+      "Policy alignment and IPC support",
+      "Implementation and document-control support",
+      "Staff orientation",
+    ],
+  },
+  "3": {
+    name: "Comprehensive Inspection Readiness",
+    intro: "A full readiness programme, with systems tested before inspection.",
+    inclusions: [
+      "Baseline assessment and prioritised gap report",
+      "Full policy and SOP framework",
+      "Implementation and document-control support",
+      "IPC and patient safety support",
+      "Mock inspection and findings",
+      "Readiness verification and action plan",
+      "Post-inspection close-out support",
+    ],
+  },
+};
+
+function TierDialog({ tier, onClose }) {
+  const dialog = useRef(null);
+  const details = serviceTiers[tier];
+
+  useEffect(() => {
+    if (!details) return;
+    dialog.current?.showModal();
+  }, [details]);
+
+  if (!details) return null;
+
+  return (
+    <dialog
+      className="tier-dialog"
+      ref={dialog}
+      aria-labelledby="tier-dialog-title"
+      onClose={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) dialog.current?.close();
+      }}
+    >
+      <div className="tier-dialog__content">
+        <button
+          className="tier-dialog__close"
+          type="button"
+          onClick={() => dialog.current?.close()}
+          aria-label="Close tier details"
+        >
+          <svg className="icon" aria-hidden="true"><use href="#i-close" /></svg>
+        </button>
+        <p className="eyebrow">Tier {tier}</p>
+        <h2 id="tier-dialog-title">{details.name}</h2>
+        <p className="lead">{details.intro}</p>
+        <h3>Included support</h3>
+        <ul className="checklist">
+          {details.inclusions.map((inclusion) => (
+            <li key={inclusion}>
+              <svg className="icon" aria-hidden="true"><use href="#i-check" /></svg>
+              {inclusion}
+            </li>
+          ))}
+        </ul>
+        <p className="tier-dialog__note">
+          Final scope and fees are confirmed case by case after we understand
+          your practice and its needs.
+        </p>
+        <a
+          className="btn btn--primary"
+          href="#/contact"
+          data-goto="enquiry"
+        >
+          Discuss this tier
+          <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+        </a>
+      </div>
+    </dialog>
+  );
+}
 
 function pathFromHash() {
   const hash = window.location.hash.replace(/^#/, "");
@@ -68,6 +169,15 @@ function scrollToTarget(id) {
   window.setTimeout(() => focusable.focus({ preventScroll: true }), 450);
 }
 
+function BrandMotifs({ variant }) {
+  return (
+    <div className={`brand-motifs brand-motifs--${variant}`} aria-hidden="true">
+      <span className="brand-motifs__wedge" data-parallax="1" />
+      <span className="brand-motifs__band" data-parallax="-0.6" />
+    </div>
+  );
+}
+
 export default function App() {
   const initialPath = pathFromHash();
   const [route, setRoute] = useState(routes[initialPath] ? initialPath : "/");
@@ -75,6 +185,8 @@ export default function App() {
   const [scrolled, setScrolled] = useState(window.scrollY > 8);
   const [submitted, setSubmitted] = useState(false);
   const [formErrors, setFormErrors] = useState({});
+  const [activeTier, setActiveTier] = useState(null);
+  const [surveyEmail, setSurveyEmail] = useState("");
   const pendingTarget = useRef(null);
   const previousRoute = useRef(null);
   const menuButton = useRef(null);
@@ -131,6 +243,48 @@ export default function App() {
     }
     previousRoute.current = route;
   }, [menuOpen, route]);
+
+  useEffect(() => {
+    const activePage = main.current?.querySelector(".page:not([hidden])");
+    const motifs = activePage?.querySelectorAll("[data-parallax]");
+    const motionPreference = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
+    if (!motifs?.length) return undefined;
+
+    let frame = 0;
+    const updateMotifs = () => {
+      frame = 0;
+      if (motionPreference.matches) {
+        motifs.forEach((motif) =>
+          motif.style.removeProperty("--parallax-offset"),
+        );
+        return;
+      }
+      motifs.forEach((motif) => {
+        const bounds = motif.getBoundingClientRect();
+        const distance = window.innerHeight / 2 - (bounds.top + bounds.height / 2);
+        const speed = Number(motif.dataset.parallax) || 0;
+        const offset = Math.max(-12, Math.min(12, distance * 0.025 * speed));
+        motif.style.setProperty("--parallax-offset", `${offset}px`);
+      });
+    };
+    const scheduleUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateMotifs);
+    };
+
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    motionPreference.addEventListener("change", scheduleUpdate);
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      motionPreference.removeEventListener("change", scheduleUpdate);
+      if (frame) window.cancelAnimationFrame(frame);
+      motifs.forEach((motif) => motif.style.removeProperty("--parallax-offset"));
+    };
+  }, [route]);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -200,6 +354,14 @@ export default function App() {
     if (!element) return;
 
     const goto = element.closest("[data-goto]");
+    const tierLink = element.closest("[data-tier]");
+    if (tierLink) {
+      event.preventDefault();
+      setActiveTier(tierLink.getAttribute("data-tier"));
+      closeMenu();
+      return;
+    }
+
     if (goto) {
       const href = goto.getAttribute("href") || "";
       const hash = href.startsWith("#") ? href.slice(1) : "";
@@ -221,6 +383,7 @@ export default function App() {
 
     const routeLink = element.closest('a[href^="#/"]');
     if (routeLink) {
+      setActiveTier(null);
       closeMenu();
       routeLink.closest("details[open]")?.removeAttribute("open");
     }
@@ -265,6 +428,26 @@ export default function App() {
     }
     setSubmitted(true);
     requestAnimationFrame(() => successMessage.current?.focus());
+  };
+
+  const handleSurveySubmit = (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const response = [
+      `Service: ${formData.get("service") || "Not specified"}`,
+      `Overall experience: ${formData.get("rating")} / 5`,
+      `Customer care: ${formData.get("care") || "Not specified"}`,
+      `Training and CPD relevance: ${formData.get("training") || "Not applicable"}`,
+      `What worked well: ${String(formData.get("worked") || "").trim() || "Not provided"}`,
+      `What could improve: ${String(formData.get("improve") || "").trim() || "Not provided"}`,
+      `Name: ${String(formData.get("name") || "").trim() || "Not provided"}`,
+      `Reply email: ${String(formData.get("email") || "").trim() || "Not provided"}`,
+      `Permission to consider feedback as a testimonial: ${formData.get("testimonial") === "on" ? "Yes" : "No"}`,
+    ].join("\n");
+    const subject = encodeURIComponent("Panta service feedback");
+    setSurveyEmail(
+      `mailto:pantahealthcaresolutions@gmail.com?subject=${subject}&body=${encodeURIComponent(response)}`,
+    );
   };
 
   return (
@@ -375,21 +558,21 @@ export default function App() {
             </summary>
             <div className="dropdown">
               <div>
-                <p className="drop-label">Packages</p>
-                <a href="#/services" data-goto="tier-1"
+                <p className="drop-label">Tiers</p>
+                <button className="dropdown-tier" type="button" data-tier="1"
                   >Basic Readiness<span
                     >A clear baseline and prioritised plan</span
-                  ></a
+                  ></button
                 >
-                <a href="#/services" data-goto="tier-2"
+                <button className="dropdown-tier" type="button" data-tier="2"
                   >Standard Compliance<span
                     >Priority SOPs and hands-on implementation</span
-                  ></a
+                  ></button
                 >
-                <a href="#/services" data-goto="tier-3"
+                <button className="dropdown-tier" type="button" data-tier="3"
                   >Comprehensive Certification<span
                     >Mock inspection and readiness verification</span
-                  ></a
+                  ></button
                 >
               </div>
               <div>
@@ -400,7 +583,7 @@ export default function App() {
                   ></a
                 >
                 <a href="#/services" data-goto="specialist"
-                  >Staff Training<span>Four modules for every layer</span></a
+                  >Staff Training<span>Customised training and continuing CPD</span></a
                 >
                 <a href="#/services" data-goto="specialist"
                   >Quality Improvement<span
@@ -417,6 +600,7 @@ export default function App() {
           </details>
           <a href="#/approach" data-nav aria-current={route === "/approach" ? "page" : undefined}>Approach</a>
           <a href="#/why-panta" data-nav aria-current={route === "/why-panta" ? "page" : undefined}>Why Panta</a>
+          <a href="#/survey" data-nav aria-current={route === "/survey" ? "page" : undefined}>Service feedback</a>
           <a href="#/contact" data-nav aria-current={route === "/contact" ? "page" : undefined}>Contact</a>
         </nav>
 
@@ -478,11 +662,9 @@ export default function App() {
             <svg className="icon" aria-hidden="true"><use href="#i-chev" /></svg>
           </summary>
           <div className="sub">
-            <a href="#/services" data-goto="tier-1">Basic Readiness</a>
-            <a href="#/services" data-goto="tier-2">Standard Compliance</a>
-            <a href="#/services" data-goto="tier-3"
-              >Comprehensive Certification</a
-            >
+            <button className="mobile-tier" type="button" data-tier="1">Basic Readiness</button>
+            <button className="mobile-tier" type="button" data-tier="2">Standard Compliance</button>
+            <button className="mobile-tier" type="button" data-tier="3">Comprehensive Certification</button>
             <a href="#/services" data-goto="specialist">Risk Assessment</a>
             <a href="#/services" data-goto="specialist">Staff Training</a>
             <a href="#/services" data-goto="specialist">Quality Improvement</a>
@@ -491,12 +673,13 @@ export default function App() {
         </details>
         <a href="#/approach">Approach</a>
         <a href="#/why-panta">Why Panta</a>
+        <a href="#/survey">Service feedback</a>
         <a href="#/contact">Contact</a>
       </nav>
       <div className="mobile-contact">
         <a href="tel:+27827824413">082 782 4413</a>
-        <a href="mailto:info@pantahealthcaresolutions.co.za"
-          >info@pantahealthcaresolutions.co.za</a
+        <a href="mailto:pantahealthcaresolutions@gmail.com"
+          >pantahealthcaresolutions@gmail.com</a
         >
         <address>55 Marguerite Crescent, Naturena, Johannesburg</address>
       </div>
@@ -511,6 +694,7 @@ export default function App() {
     <main id="main" tabIndex="-1" ref={main}>
       <section className="page" id="page-home" hidden={route !== "/"}>
         <div className="hero">
+          <BrandMotifs variant="home" />
           <div className="container hero-content">
             <p className="eyebrow eyebrow--light">
               Healthcare compliance advisory · South Africa
@@ -519,9 +703,11 @@ export default function App() {
               Health quality standards should be <span>non-negotiable.</span>
             </h1>
             <p className="hero-lead">
-              We help GP practices and specialists become genuinely
-              inspection-ready — with practical systems, plain-language SOPs and
-              hands-on support from people who have worked inside the system.
+              We help private and public health practices such as GP's, nurse-led clinics 
+              and other professional health agencies to become genuinely inspection-ready 
+              — and sustain quality care — 
+              with practical systems, plain-language SOPs, continuous training and
+              hands-on support from people who have worked inside the health sector.
             </p>
             <div className="hero-actions">
               <a className="btn btn--primary" href="#/contact" data-goto="enquiry"
@@ -538,7 +724,6 @@ export default function App() {
               leadership
             </p>
           </div>
-          <div className="hero-bands" aria-hidden="true"></div>
         </div>
 
         <div className="proof">
@@ -559,6 +744,21 @@ export default function App() {
           </div>
         </div>
 
+        <section className="training-proof" aria-label="Training credentials">
+          <div className="container training-proof__grid">
+            <div>
+              <span className="training-proof__label">Training</span>
+              <strong>QCTO-approved programmes</strong>
+              <p>Health and Safety Assistance · OHS Officer · Home-Based Care</p>
+            </div>
+            <div>
+              <span className="training-proof__label">Continuing development</span>
+              <strong>Recognised HPCSA CPD service provider</strong>
+              <p>Continuing professional development alongside tailored staff training.</p>
+            </div>
+          </div>
+        </section>
+
         <section className="section">
           <div className="container split">
             <div>
@@ -578,9 +778,9 @@ export default function App() {
             </div>
             <div>
               <p className="lead">
-                South Africa's compliance landscape is shifting fast. For every
-                GP practice and specialist, the choice is simple: meet the
-                standard, or don't qualify.
+                South Africa's compliance landscape is shifting fast. Every
+                healthcare provider must understand and meet the standards that
+                apply to their service.
               </p>
               <p>
                 Compliance is not a checklist you complete the week before an
@@ -639,25 +839,30 @@ export default function App() {
                   </li>
                 </ul>
                 <div className="tier-foot">
-                  <a className="link-arrow" href="#/services" data-goto="tier-1"
+                  <button className="link-arrow" type="button" data-tier="1"
                     >Explore Tier 1
                     <svg className="icon" aria-hidden="true">
                       <use href="#i-arrow" /></svg
-                  ></a>
+                  ></button>
                 </div>
               </article>
               <article className="tier-card tier-card--dark">
                 <p className="tier-label">Tier 2</p>
                 <h3>Standard Compliance &amp; Implementation</h3>
                 <p className="best">
-                  For new or existing GPs and specialists preparing for a first
-                  assessment, or unsure of their standing.
+                  For healthcare practices preparing for an assessment or unsure
+                  of their current standing.
                 </p>
                 <ul className="checklist">
                   <li>
                     <svg className="icon" aria-hidden="true">
                       <use href="#i-check" /></svg
-                    >Priority SOPs written for your workflow
+                    >Everything in Tier 1
+                  </li>
+                  <li>
+                    <svg className="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Priority SOPs for your workflow
                   </li>
                   <li>
                     <svg className="icon" aria-hidden="true">
@@ -667,15 +872,20 @@ export default function App() {
                   <li>
                     <svg className="icon" aria-hidden="true">
                       <use href="#i-check" /></svg
-                    >Inspection-ready files and staff orientation
+                    >Implementation and document-control support
+                  </li>
+                  <li>
+                    <svg className="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Staff orientation
                   </li>
                 </ul>
                 <div className="tier-foot">
-                  <a className="link-arrow" href="#/services" data-goto="tier-2"
+                  <button className="link-arrow" type="button" data-tier="2"
                     >Explore Tier 2
                     <svg className="icon" aria-hidden="true">
                       <use href="#i-arrow" /></svg
-                  ></a>
+                  ></button>
                 </div>
               </article>
               <article className="tier-card">
@@ -689,31 +899,51 @@ export default function App() {
                   <li>
                     <svg className="icon" aria-hidden="true">
                       <use href="#i-check" /></svg
-                    >All required SOPs and policies
+                    >Baseline assessment and prioritised gap report
                   </li>
                   <li>
                     <svg className="icon" aria-hidden="true">
                       <use href="#i-check" /></svg
-                    >Full mock inspection
+                    >Full policy and SOP framework
+                  </li>
+                  <li>
+                    <svg className="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Implementation and document-control support
+                  </li>
+                  <li>
+                    <svg className="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >IPC and patient safety support
+                  </li>
+                  <li>
+                    <svg className="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Mock inspection and findings
                   </li>
                   <li>
                     <svg className="icon" aria-hidden="true">
                       <use href="#i-check" /></svg
                     >Readiness verification and action plan
                   </li>
+                  <li>
+                    <svg className="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Post-inspection close-out support
+                  </li>
                 </ul>
                 <div className="tier-foot">
-                  <a className="link-arrow" href="#/services" data-goto="tier-3"
+                  <button className="link-arrow" type="button" data-tier="3"
                     >Explore Tier 3
                     <svg className="icon" aria-hidden="true">
                       <use href="#i-arrow" /></svg
-                  ></a>
+                  ></button>
                 </div>
               </article>
             </div>
             <p className="tier-note">
-              No published pricing. Every engagement is scoped after a readiness
-              conversation.
+              Fees are confirmed case by case after we scope your practice’s
+              needs and the support required.
             </p>
           </div>
         </section>
@@ -747,10 +977,11 @@ export default function App() {
                     <use href="#i-badge" />
                   </svg>
                 </div>
-                <h3>NHI accreditation readiness</h3>
+                <h3>Inspection readiness and NHI preparation</h3>
                 <p>
-                  Gap analysis, policy framework alignment and readiness reports
-                  with prioritised pathways.
+                  Practical gap analysis against applicable standards, with a
+                  pathway to strengthen inspection readiness and work towards
+                  future NHI readiness.
                 </p>
               </article>
               <article className="focus-card">
@@ -797,8 +1028,8 @@ export default function App() {
                 </div>
                 <h3>Staff development</h3>
                 <p>
-                  Orientation, training registers, competency sign-off and
-                  quality improvement planning.
+                  Continuous CPD, customised training for healthcare teams,
+                  QCTO-approved programmes and competency development.
                 </p>
               </article>
             </div>
@@ -961,6 +1192,7 @@ export default function App() {
 
       <section className="page" id="page-about" hidden={route !== "/about"}>
         <header className="page-hero">
+          <BrandMotifs variant="about" />
           <div className="container">
             <p className="eyebrow">About Panta</p>
             <h1>
@@ -968,14 +1200,15 @@ export default function App() {
               <span className="accent">provable care.</span>
             </h1>
             <p className="lead">
-              Panta Healthcare Solutions is a South African compliance advisory
-              practice for GP practices, specialists and healthcare providers
-              who want their standards to hold up under scrutiny.
+              Panta Healthcare Solutions is a South African healthcare quality
+              partner supporting practices and providers across the sector to
+              meet applicable standards and sustain safe, person-centred care.
             </p>
           </div>
         </header>
 
         <section className="section">
+          <span className="ghost ghost--left" aria-hidden="true">OUR STORY</span>
           <div className="container split">
             <div>
               <p className="eyebrow">Our story</p>
@@ -1003,9 +1236,10 @@ export default function App() {
                 leave behind systems your staff can actually run.
               </p>
               <p>
-                We work across GP practices, specialist rooms, sub-acute
-                facilities and occupational health services. Some clients come
-                to us before an inspection. Others come after a bad result. Most
+                We work across primary and specialist care, nurse-led services,
+                sub-acute facilities, occupational health and other healthcare
+                settings. Some clients come to us before an inspection. Others
+                come after a bad result. Most
                 stay because the system we build makes the next inspection
                 uneventful.
               </p>
@@ -1083,29 +1317,34 @@ export default function App() {
           <div className="container split split--narrow">
             <div>
               <p className="eyebrow">Leadership</p>
-              <h2 className="h2">Experience from inside the system.</h2>
+              <h2 className="h2">
+                Experience from inside the system. Delivered as a team.
+              </h2>
               <p>
-                Panta is led by a healthcare quality professional with more than
-                30 years of experience across clinical governance, accreditation
-                and nursing leadership.
+                Panta's team draws on practical experience across healthcare
+                quality, clinical governance, accreditation and frontline
+                service delivery. We work alongside your people, bringing
+                different perspectives together to make standards clear and
+                systems practical for everyday use.
               </p>
               <div className="note-card note-card--gold">
-                <strong>Profile pending</strong>
-                Director name, qualifications and headshot are awaiting client
-                confirmation before publication.
+                <strong>Built with your team</strong>
+                We listen, share knowledge and develop solutions together — so
+                the people who use the system can understand it, own it and
+                sustain it.
               </div>
             </div>
             <div>
               <div
                 className="portrait"
                 role="img"
-                aria-label="Portrait placeholder for the Panta director"
+                aria-label="Placeholder for a Panta team photograph"
               >
-                <span aria-hidden="true">PH</span>
+                <span aria-hidden="true">TEAM</span>
               </div>
               <p className="portrait-note">
-                Placeholder — replace with an approved portrait and a short
-                biography in the final build.
+                Team photograph placeholder — replace with approved team
+                photography before launch.
               </p>
             </div>
           </div>
@@ -1127,12 +1366,12 @@ export default function App() {
               <li>
                 <svg className="icon" aria-hidden="true">
                   <use href="#i-check" /></svg
-                >GP practices, single and multi-doctor
+                >Primary care practices and multi-disciplinary teams
               </li>
               <li>
                 <svg className="icon" aria-hidden="true">
                   <use href="#i-check" /></svg
-                >Specialist rooms and private clinics
+                >Specialist and nurse-led practices
               </li>
               <li>
                 <svg className="icon" aria-hidden="true">
@@ -1174,6 +1413,7 @@ export default function App() {
       </section>
       <section className="page" id="page-services" hidden={route !== "/services"}>
         <header className="page-hero page-hero--teal">
+          <BrandMotifs variant="services" />
           <div className="container">
             <p className="eyebrow">Services</p>
             <h1>
@@ -1286,7 +1526,8 @@ export default function App() {
               </table>
             </div>
             <p className="table-note">
-              Pricing is scoped per practice. Training can be added to any tier.
+              Fees are scoped case by case after we understand your service and
+              support needs. Training can be added to any tier.
               Occupational health is a separate add-on.
             </p>
           </div>
@@ -1378,8 +1619,8 @@ export default function App() {
                     We do not just identify the gaps. We close them with you.
                   </p>
                   <p>
-                    For new or existing GP practices and specialists preparing
-                    for a first assessment, or unsure of their current standing.
+                    For healthcare practices preparing for a first assessment,
+                    or unsure of their current standing.
                     Tier 2 covers the policies, SOPs, infection prevention and
                     patient safety work needed to run a compliant practice day
                     to day.
@@ -1452,8 +1693,8 @@ export default function App() {
                     Full inspection confidence, tested before it counts.
                   </p>
                   <p>
-                    For practices pursuing certification or accreditation at the
-                    highest level, or facing a high-stakes inspection. Tier 3
+                    For healthcare providers seeking comprehensive inspection
+                    readiness or working towards relevant accreditation. Tier 3
                     builds the complete system, then tests it under realistic
                     conditions.
                   </p>
@@ -1506,6 +1747,7 @@ export default function App() {
         </section>
 
         <section className="section" id="specialist">
+          <span className="ghost" aria-hidden="true">SPECIALIST</span>
           <div className="container">
             <div className="section-head">
               <p className="eyebrow">Specialist services</p>
@@ -1560,8 +1802,8 @@ export default function App() {
               <article className="spec-card">
                 <h3>Staff Training &amp; Development</h3>
                 <p>
-                  Four practical modules that turn policy into everyday
-                  behaviour, with attendance registers and competency sign-off.
+                  Continuous professional development and customised training
+                  that help healthcare teams put policy into everyday practice.
                 </p>
                 <ul className="checklist">
                   <li>
@@ -1583,6 +1825,22 @@ export default function App() {
                     <svg className="icon" aria-hidden="true">
                       <use href="#i-check" /></svg
                     >Medicines and equipment handling
+                  </li>
+                  <li>
+                    <svg className="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >Customised GP and healthcare team training
+                  </li>
+                  <li>
+                    <svg className="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >QCTO-approved Health and Safety Assistance, OHS Officer and
+                    Home-Based Care programmes
+                  </li>
+                  <li>
+                    <svg className="icon" aria-hidden="true">
+                      <use href="#i-check" /></svg
+                    >HPCSA CPD opportunities
                   </li>
                 </ul>
               </article>
@@ -1673,6 +1931,7 @@ export default function App() {
       </section>
       <section className="page" id="page-approach" hidden={route !== "/approach"}>
         <header className="page-hero">
+          <BrandMotifs variant="approach" />
           <div className="container">
             <p className="eyebrow">Our approach</p>
             <h1>
@@ -1686,7 +1945,9 @@ export default function App() {
           </div>
         </header>
 
-        <section className="section">
+        <section className="section section--folio">
+          <span className="ghost ghost--left" aria-hidden="true">METHOD</span>
+          <span className="folio-number" aria-hidden="true">06</span>
           <div className="container">
             <div className="section-head">
               <p className="eyebrow">The methodology</p>
@@ -1908,16 +2169,17 @@ export default function App() {
       </section>
       <section className="page" id="page-why" hidden={route !== "/why-panta"}>
         <header className="page-hero page-hero--teal">
+          <BrandMotifs variant="why" />
           <div className="container">
             <p className="eyebrow">Why Panta</p>
             <h1>
-              We prepare you for the inspection you cannot{" "}
-              <span className="accent">redo.</span>
+              We prepare healthcare providers to{" "}
+              <span className="accent">sustain quality healthcare.</span>
             </h1>
             <p className="lead">
-              Compliance advice is easy to buy. Advice that survives an
-              inspector's questions, a staff shortage and a busy Monday is
-              harder to find.
+              Our ambition is to be a game-changing partner across the
+              healthcare system — empowering teams with customer-focused
+              systems, continuous training and support to sustain quality care.
             </p>
           </div>
         </header>
@@ -2025,6 +2287,24 @@ export default function App() {
         </div>
 
         <section className="section section--paper">
+          <div className="container testimonial-panel">
+            <div>
+              <p className="eyebrow">Testimonials</p>
+              <h2 className="h2">Your experience helps us improve.</h2>
+              <p className="lead">
+                We are gathering feedback from the practices and teams we
+                support. We will only publish a testimonial with the client's
+                permission.
+              </p>
+            </div>
+            <a className="btn btn--primary" href="#/survey">
+              Share service feedback
+              <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+          </div>
+        </section>
+
+        <section className="section section--paper">
           <div className="container">
             <div className="section-head">
               <p className="eyebrow">Good fit / poor fit</p>
@@ -2121,6 +2401,7 @@ export default function App() {
       </section>
       <section className="page" id="page-contact" hidden={route !== "/contact"}>
         <header className="page-hero">
+          <BrandMotifs variant="contact" />
           <div className="container">
             <p className="eyebrow">Contact</p>
             <h1>
@@ -2162,8 +2443,8 @@ export default function App() {
                   ></span>
                   <div>
                     <span className="label">Email</span
-                    ><a href="mailto:info@pantahealthcaresolutions.co.za"
-                      >info@pantahealthcaresolutions.co.za</a
+                    ><a href="mailto:pantahealthcaresolutions@gmail.com"
+                      >pantahealthcaresolutions@gmail.com</a
                     >
                   </div>
                 </li>
@@ -2371,6 +2652,132 @@ export default function App() {
           </div>
         </section>
       </section>
+      <section className="page" id="page-survey" hidden={route !== "/survey"}>
+        <header className="page-hero page-hero--teal">
+          <div className="container">
+            <p className="eyebrow">Service feedback</p>
+            <h1>
+              Help us keep improving{" "}
+              <span className="accent">quality healthcare.</span>
+            </h1>
+            <p className="lead">
+              Thank you for working with Panta. Your feedback helps us make our
+              support more practical, responsive and useful for healthcare
+              teams.
+            </p>
+          </div>
+        </header>
+        <section className="section">
+          <div className="container container--narrow">
+            <div className="form-card">
+              <h2>Tell us about your experience</h2>
+              <p className="form-intro">
+                This should take about two minutes. Please do not include
+                patient names or other identifiable health information.
+              </p>
+              {!surveyEmail ? (
+                <form onSubmit={handleSurveySubmit}>
+                  <div className="field">
+                    <label htmlFor="survey-service">Which service did you receive?</label>
+                    <select id="survey-service" name="service">
+                      <option value="">Select a service (optional)</option>
+                      <option>Compliance readiness and implementation</option>
+                      <option>Risk assessment</option>
+                      <option>Staff training or CPD</option>
+                      <option>Occupational health and safety</option>
+                      <option>Other support</option>
+                    </select>
+                  </div>
+                  <div className="field">
+                    <label htmlFor="survey-rating">Overall, how would you rate your experience? *</label>
+                    <select id="survey-rating" name="rating" required defaultValue="">
+                      <option value="" disabled>Select a rating</option>
+                      <option value="5">5 — Excellent</option>
+                      <option value="4">4 — Good</option>
+                      <option value="3">3 — Fair</option>
+                      <option value="2">2 — Poor</option>
+                      <option value="1">1 — Very poor</option>
+                    </select>
+                  </div>
+                  <div className="field">
+                    <label htmlFor="survey-care">Did our team listen and respond to your needs?</label>
+                    <select id="survey-care" name="care" defaultValue="">
+                      <option value="">Select an option (optional)</option>
+                      <option>Always</option>
+                      <option>Usually</option>
+                      <option>Sometimes</option>
+                      <option>Not yet</option>
+                    </select>
+                  </div>
+                  <div className="field">
+                    <label htmlFor="survey-training">How relevant was the training or CPD to your work?</label>
+                    <select id="survey-training" name="training" defaultValue="">
+                      <option value="">Not applicable / not sure</option>
+                      <option>Very relevant</option>
+                      <option>Relevant</option>
+                      <option>Somewhat relevant</option>
+                      <option>Not relevant</option>
+                    </select>
+                  </div>
+                  <div className="field">
+                    <label htmlFor="survey-worked">What worked well?</label>
+                    <textarea id="survey-worked" name="worked" />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="survey-improve">What could we improve?</label>
+                    <textarea id="survey-improve" name="improve" />
+                  </div>
+                  <div className="cols-2" style={{"gap": "0 1rem"}}>
+                    <div className="field">
+                      <label htmlFor="survey-name">Your name (optional)</label>
+                      <input id="survey-name" name="name" autoComplete="name" />
+                    </div>
+                    <div className="field">
+                      <label htmlFor="survey-email">Email (optional)</label>
+                      <input id="survey-email" name="email" type="email" autoComplete="email" />
+                    </div>
+                  </div>
+                  <label className="consent">
+                    <input type="checkbox" name="testimonial" />
+                    <span>
+                      I am open to being contacted about a possible testimonial.
+                      This is not permission to publish my comments.
+                    </span>
+                  </label>
+                  <button className="btn btn--primary btn--block" type="submit">
+                    Prepare feedback email
+                    <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                  </button>
+                  <p className="form-note">
+                    This site does not store or transmit survey responses.
+                    Submitting prepares an email draft; choose “Open email
+                    draft” below to review it and press Send.
+                  </p>
+                </form>
+              ) : (
+                <div className="success-panel" role="status">
+                  <h2>Your feedback email is ready.</h2>
+                  <p>
+                    Review your answers in your email app, then press Send to
+                    share them with Panta.
+                  </p>
+                  <a className="btn btn--primary" href={surveyEmail}>
+                    Open email draft
+                    <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                  </a>
+                  <button
+                    className="link-arrow"
+                    type="button"
+                    onClick={() => setSurveyEmail("")}
+                  >
+                    Edit or prepare another response
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      </section>
     </main>
     <footer className="footer">
       <div className="container">
@@ -2401,11 +2808,9 @@ export default function App() {
           </div>
           <div>
             <h3>Services</h3>
-            <a href="#/services" data-goto="tier-1">Basic Readiness</a>
-            <a href="#/services" data-goto="tier-2">Standard Compliance</a>
-            <a href="#/services" data-goto="tier-3"
-              >Comprehensive Certification</a
-            >
+            <button className="footer-tier" type="button" data-tier="1">Basic Readiness</button>
+            <button className="footer-tier" type="button" data-tier="2">Standard Compliance</button>
+            <button className="footer-tier" type="button" data-tier="3">Comprehensive Certification</button>
             <a href="#/services" data-goto="specialist">Risk Assessment</a>
             <a href="#/services" data-goto="specialist">Staff Training</a>
             <a href="#/services" data-goto="specialist">Quality Improvement</a>
@@ -2416,6 +2821,7 @@ export default function App() {
             <a href="#/about">About Panta</a>
             <a href="#/approach">Our approach</a>
             <a href="#/why-panta">Why Panta</a>
+            <a href="#/survey">Service feedback</a>
             <a href="#/contact">Contact</a>
             <a href="#/contact" data-goto="enquiry">Book a consultation</a>
           </div>
@@ -2423,8 +2829,8 @@ export default function App() {
             <h3>Contact</h3>
             <a href="tel:+27827824413">082 782 4413</a>
             <a href="tel:+27636859226">063 685 9226</a>
-            <a href="mailto:info@pantahealthcaresolutions.co.za"
-              >info@pantahealthcaresolutions.co.za</a
+            <a href="mailto:pantahealthcaresolutions@gmail.com"
+              >pantahealthcaresolutions@gmail.com</a
             >
             <p style={{"marginTop": "0.6rem"}}>
               55 Marguerite Crescent<br />Naturena, Johannesburg<br />Gauteng,
@@ -2449,6 +2855,8 @@ export default function App() {
         </p>
       </div>
     </footer>
+
+    <TierDialog tier={activeTier} onClose={() => setActiveTier(null)} />
 
     <div className={`mobile-cta${scrolled && route !== "/contact" ? " visible" : ""}${route === "/contact" ? " is-hidden" : ""}`} id="mobileCta">
       <a className="call" href="tel:+27827824413"

@@ -50,9 +50,9 @@ The website must do four jobs:
 
 | Audience | What they need | Primary pages |
 |---|---|---|
-| **GP practice owners** | Confidence that the practice will pass inspection; a clear starting point; someone who understands the regulator | Home, Services, Tier pages, Why Panta |
-| **Specialists** | Accreditation readiness, documentation, privacy and clinical governance | Services, Tier 2/3, Risk Assessment |
-| **Practice managers** | Practical implementation, SOPs, staff training, evidence files, manageable timelines | Services, Staff Training, QI, Approach |
+| **Healthcare practice owners and providers** | Confidence that their service is inspection-ready; a clear starting point; someone who understands the regulator | Home, Services, Tier pages, Why Panta |
+| **Doctors, nurses and other health professionals** | Relevant compliance, documentation, privacy, clinical governance and ongoing development | Services, Training, Approach |
+| **Practice managers and healthcare teams** | Practical implementation, SOPs, continuous training, evidence files, manageable timelines | Services, Staff Training, QI, Approach |
 | **New practice founders** | Registration assistance, baseline compliance, first inspection | Tier 1, Contact |
 | **Healthcare groups / multi-site owners** | Consistent systems across sites, risk oversight, training evidence | Risk Assessment, QI, Contact |
 | **Occupational health buyers** | Medicals, fitness certificates, OHS training | Occupational Health page |
@@ -159,6 +159,7 @@ The website must do four jobs:
 | `/insights` | Insights | Hub | Yes | 0.6 | Book a consultation |
 | `/insights/[slug]` | Article | Article | Yes | 0.5 | Contextual service CTA |
 | `/contact` | Contact | Contact | Yes | 0.8 | Send an enquiry |
+| `/survey` | Service Feedback | Feedback | Yes | 0.4 | Share service feedback |
 | `/book` | Book a consultation | Booking | Yes | 0.9 | Request consultation |
 | `/legal/privacy-policy` | Privacy & POPIA | Legal | Yes | 0.2 | Contact us |
 | `/legal/cookie-policy` | Cookie Policy | Legal | Yes | 0.2 | Contact us |
@@ -182,7 +183,7 @@ The website must do four jobs:
 | Element | Copy | Link |
 |---|---|---|
 | Phone | 082 782 4413 | `tel:+27827824413` |
-| Email | info@pantahealthcaresolutions.co.za | `mailto:info@pantahealthcaresolutions.co.za` |
+| Email | pantahealthcaresolutions@gmail.com | `mailto:pantahealthcaresolutions@gmail.com` |
 | Location | Naturena, Johannesburg | `/contact` |
 
 **Rules:** hidden below 768px; phone and email are links; analytics event on click.
@@ -203,21 +204,21 @@ The website must do four jobs:
 
 | Group | Item | Description |
 |---|---|---|
-| **Packages** | Basic Readiness | A clear baseline and prioritised gap report |
+| **Tiers** | Basic Readiness | A clear baseline and prioritised gap report |
 | | Standard Compliance & Implementation | Priority SOPs, policy alignment and hands-on support |
 | | Comprehensive Certification Readiness | Full implementation, mock inspection and readiness verification |
 | **Specialist services** | Risk Assessment | Six domains, a risk register and a rating methodology |
-| | Staff Training & Development | Four modules for every layer of the practice |
+| | Staff Training & Development | Customised training, continuing CPD and QCTO-approved programmes |
 | | Quality Improvement Planning | Four pillars for improvement that lasts |
 | **Value-added** | Occupational Health & Safety | Medicals, fitness certificates and OHS training |
 
-**Rules:** the dropdown closes on route change, Escape and click outside; each item is a link to a service page; no more than 3 groups.
+**Rules:** tier choices open accessible detail modals without leaving the current page; specialist-service choices open the services hub. Close the dropdown on route change, Escape and outside click.
 
 ### 5.3 Footer
 
 **Column 1 — Brand**
 
-> Panta Healthcare Solutions is a South African healthcare advisory practice helping GPs and specialists build inspection-ready, patient-centred quality systems — practically, ethically, and for the long term.
+> Panta Healthcare Solutions supports healthcare practices and providers across the sector to build inspection-ready, patient-centred quality systems — practically, ethically and for the long term.
 >
 > Est. 2022 · Naturena, Johannesburg
 
@@ -238,13 +239,14 @@ The website must do four jobs:
 - Why Panta
 - Insights
 - Contact
+- Service feedback
 - Book a consultation
 
 **Column 4 — Contact**
 
 - 55 Marguerite Crescent, Naturena, Johannesburg, Gauteng
 - 082 782 4413 / 063 685 9226
-- info@pantahealthcaresolutions.co.za
+- pantahealthcaresolutions@gmail.com
 - www.pantahealthcare.co.za
 
 **Legal row**
@@ -266,7 +268,7 @@ The website must do four jobs:
 | Address | 55 Marguerite Crescent, Naturena, Johannesburg, Gauteng |
 | Phone 1 | 082 782 4413 |
 | Phone 2 | 063 685 9226 |
-| Email | info@pantahealthcaresolutions.co.za |
+| Email | pantahealthcaresolutions@gmail.com |
 | Website | www.pantahealthcare.co.za |
 | Hours | **Confirm** — proposed Monday–Friday, 08:00–17:00 |
 | Service area | **Confirm** — South Africa, with Johannesburg/Gauteng base |
@@ -297,7 +299,7 @@ The website must do four jobs:
 
 Use only when there is a real, time-bound update. Example:
 
-> **NHI accreditation readiness:** new gap analysis engagements are open for Q1 2027. [Learn more →](/services/standard-compliance)
+> **NHI readiness:** Panta is working towards NHI readiness. Current support focuses on applicable standards and inspection readiness. [Learn more →](/services)
 
 **Rules:** dismissible; store dismissal in a cookie/localStorage; do not use fake urgency; do not stack with the utility bar on mobile.
 
@@ -323,7 +325,7 @@ Buttons: **Accept analytics** · **Essential only** · **Manage preferences**
 
 **H1:** “Something went wrong on our side.”
 
-**Body:** “Please try again in a moment. If it keeps happening, call us on 082 782 4413 or email info@pantahealthcaresolutions.co.za.”
+**Body:** “Please try again in a moment. If it keeps happening, call us on 082 782 4413 or email pantahealthcaresolutions@gmail.com.”
 
 **CTA:** Back to home
 
@@ -353,9 +355,9 @@ Each page definition includes the route, template, goal, SEO, H1, section order,
 |---|---|
 | **Template** | Home |
 | **Goal** | Establish the conviction, explain the three-tier offer, build trust and drive a booked consultation |
-| **Audience** | GP practice owners, specialists and practice managers who are unsure where to start |
+| **Audience** | Healthcare providers, practice owners and managers who are unsure where to start |
 | **SEO title** | Healthcare Compliance & Inspection Readiness — Panta |
-| **Meta description** | Panta Healthcare Solutions helps GP practices and specialists become inspection-ready through practical compliance, training and quality improvement. |
+| **Meta description** | Panta Healthcare Solutions helps healthcare practices and providers become inspection-ready and sustain quality care through practical compliance, training and quality improvement. |
 | **H1** | Health quality standards should be non-negotiable. |
 | **Primary CTA** | Book a readiness consultation |
 | **Secondary CTA** | Explore our services |
@@ -367,16 +369,17 @@ Each page definition includes the route, template, goal, SEO, H1, section order,
 |---|---|---|---|---|
 | 1 | Hero | `HeroFullBleed` | See 6.1.1 | Extracted p.3 + Proposed |
 | 2 | Proof strip | `StatBand` | 30+ years · 3 service tiers · 6 risk domains · 6 methodology phases | Extracted p.3, p.19, p.24 |
-| 3 | The reality | `EditorialSplit` | See 6.1.2 | Extracted p.3, p.5 |
-| 4 | Three tiers | `ServiceTierGrid` | See 6.1.3 | Extracted p.11–13 |
-| 5 | What we cover | `FocusAreaGrid` | 6 focus areas | Extracted p.6 |
-| 6 | Our approach | `EditorialSplit` + `PrincipleList` | See 6.1.4 | Extracted p.16–18 |
-| 7 | Methodology | `ProcessRail` | 6 phases | Extracted p.19–20 |
-| 8 | Three foundations | `ThreeCardFeature` + `PullQuote` | Risk · Training · QI | Extracted p.24–37 |
-| 9 | Why Panta | `NumberedFeatureList` | 5 reasons | Extracted p.21 |
-| 10 | Director's quote | `QuotePanel` | Founder quote | Extracted p.4 |
-| 11 | CTA band | `CTABand` | See 6.1.5 | Proposed |
-| 12 | Contact strip | `ContactStrip` | Address, phones, email | Extracted p.38 |
+| 3 | Training credentials | `CredentialStrip` | QCTO-approved training and HPCSA CPD service provider | Client-provided; confirm approved course details |
+| 4 | The reality | `EditorialSplit` | See 6.1.2 | Extracted p.3, p.5 |
+| 5 | Three tiers | `ServiceTierGrid` | See 6.1.3; Tier 1 has 3 items, Tier 2 has 5, Tier 3 has 7 | Extracted p.11–13 + client notes |
+| 6 | What we cover | `FocusAreaGrid` | 6 focus areas | Extracted p.6 |
+| 7 | Our approach | `EditorialSplit` + `PrincipleList` | See 6.1.4 | Extracted p.16–18 |
+| 8 | Methodology | `ProcessRail` | 6 phases | Extracted p.19–20 |
+| 9 | Three foundations | `ThreeCardFeature` + `PullQuote` | Risk · Training · QI | Extracted p.24–37 |
+| 10 | Why Panta | `NumberedFeatureList` | 5 reasons | Extracted p.21 |
+| 11 | Director's quote | `QuotePanel` | Founder quote | Extracted p.4 |
+| 12 | CTA band | `CTABand` | See 6.1.5 | Proposed |
+| 13 | Contact strip | `ContactStrip` | Address, phones, email | Extracted p.38 |
 
 #### 6.1.1 Hero copy
 
@@ -384,7 +387,7 @@ Each page definition includes the route, template, goal, SEO, H1, section order,
 
 **H1:** Health quality standards should be non-negotiable.
 
-**Subheadline:** We help GP practices and specialists become genuinely inspection-ready — with practical systems, plain-language SOPs and hands-on support from people who have worked inside the system.
+**Subheadline:** We help healthcare practices and providers across the sector become genuinely inspection-ready — and sustain quality care — with practical systems, plain-language SOPs, continuous training and hands-on support from people who have worked inside the system.
 
 **Primary CTA:** Book a readiness consultation → `/book`
 
@@ -392,7 +395,7 @@ Each page definition includes the route, template, goal, SEO, H1, section order,
 
 **Trust line:** Est. 2022 · Naturena, Johannesburg · 30+ years' healthcare quality leadership
 
-**Visual direction:** full-bleed documentary photograph of a GP consultation or practice team; teal and gold diagonal bands bottom-right; a circular detail image overlapping the lower-left corner; charcoal scrim behind the headline.
+**Visual direction:** documentary photograph of a diverse healthcare team in a care setting; teal and gold diagonal bands bottom-right; a circular detail image overlapping the lower-left corner; charcoal scrim behind the headline.
 
 #### 6.1.2 “The reality” copy
 
@@ -402,7 +405,7 @@ Each page definition includes the route, template, goal, SEO, H1, section order,
 
 **Body:**
 
-> South Africa's healthcare compliance landscape is shifting fast. The National Health Insurance Act is no longer a distant policy conversation — it is law. For every GP practice and specialist, the choice is simple: meet the standard, or don't qualify. There is no comfortable middle ground anymore.
+> South Africa's healthcare compliance landscape is shifting fast. Every healthcare service needs to understand and meet the standards that apply to it. Compliance is not a checklist you complete the week before an inspection. It is a system — clinical governance, documentation, infection prevention, medicines management, staff competence and quality improvement working together.
 
 > Compliance is not a checklist you complete the week before an inspection. It is a system — clinical governance, documentation, infection prevention, medicines management, staff competence and quality improvement working together.
 
@@ -420,13 +423,13 @@ Each page definition includes the route, template, goal, SEO, H1, section order,
 
 **Lead:** No one-size-fits-all. Choose where you enter — we handle the rest.
 
-| Card | Tier | Title | Best for | 3 inclusions | CTA |
+| Card | Tier | Title | Best for | Inclusions | CTA |
 |---|---|---|---|---|---|
-| 1 | Tier 1 | Basic Readiness Package | Practices preparing for inspection, with identified gaps, or committed to sustained improvement | Baseline compliance assessment · Certification readiness gap analysis · Compliance gap report | View Tier 1 |
-| 2 | Tier 2 | Standard Compliance & Implementation Package | New or existing GPs and specialists preparing for a first assessment, or unsure of their standing | Priority SOPs · Policy alignment · IPC and patient safety support | View Tier 2 |
-| 3 | Tier 3 | Comprehensive Inspection & Certification Readiness Package | Practices seeking full inspection confidence or accreditation readiness at the highest level | All required SOPs · Mock inspection · Readiness verification | View Tier 3 |
+| 1 | Tier 1 | Basic Readiness Package | Healthcare providers preparing for inspection or with identified gaps | Baseline assessment · Readiness gap analysis · Prioritised report | View Tier 1 |
+| 2 | Tier 2 | Standard Compliance & Implementation Package | Healthcare services preparing for an assessment or needing implementation support | Everything in Tier 1 · Priority SOPs · Policy alignment · IPC support · Staff orientation | View Tier 2 |
+| 3 | Tier 3 | Comprehensive Inspection & Readiness Package | Services seeking comprehensive inspection readiness or working towards relevant accreditation | Everything in Tier 2 · Full framework · Mock inspection · Readiness verification · Close-out support | View Tier 3 |
 
-**Card footer:** “Request a quote” — no pricing published unless confirmed.
+**Card footer:** Fees are confirmed case by case after scoping the service and support needs.
 
 #### 6.1.4 “Our approach” copy
 
@@ -470,14 +473,14 @@ Use the global FAQ set in 8.4. If the home page includes an FAQ, limit it to 5 q
 | Field | Definition |
 |---|---|
 | **Template** | Editorial |
-| **Goal** | Build trust in the people, philosophy and track record behind Panta |
+| **Goal** | Build trust in Panta's team-based expertise, philosophy and track record |
 | **Audience** | Prospective clients checking credibility; referral partners; candidates |
 | **SEO title** | About Panta Healthcare Solutions — Compliance Advisory |
-| **Meta description** | Established in 2022, Panta is a South African healthcare advisory practice led by 30+ years of quality, compliance and health systems experience. |
+| **Meta description** | Established in 2022, Panta is a South African healthcare quality partner that brings practical team experience to compliance, training and sustainable improvement. |
 | **H1** | Who we are. |
-| **Primary CTA** | Read the director's note |
+| **Primary CTA** | Explore our approach |
 | **Secondary CTA** | Explore our approach |
-| **Schema** | `Organization`, `Person` (director — **Confirm** name), `BreadcrumbList` |
+| **Schema** | `Organization`, `BreadcrumbList` |
 
 #### Sections
 
@@ -486,7 +489,7 @@ Use the global FAQ set in 8.4. If the home page includes an FAQ, limit it to 5 q
 | 1 | Hero | `CompactHero` | H1 + lead | Proposed |
 | 2 | Story | `EditorialSplit` | See 6.2.1 | Extracted p.5 |
 | 3 | The gap | `EditorialSplit` | See 6.2.2 | Extracted p.5 |
-| 4 | Director's note | `DirectorNote` | See 6.2.3 | Extracted p.4; name **Confirm** |
+| 4 | Team leadership | `TeamFeature` | See 6.2.3 | Proposed team-based copy |
 | 5 | Vision & mission | `TwoPanel` | See 6.2.4 | Extracted p.8 |
 | 6 | Values | `NumberedFeatureList` | 6 values | Extracted p.9 |
 | 7 | Reach & focus | `FocusAreaGrid` | 6 areas | Extracted p.6 |
@@ -523,27 +526,19 @@ Use the global FAQ set in 8.4. If the home page includes an FAQ, limit it to 5 q
 
 **Pull quote:** “Health quality standards should be non-negotiable.” — Panta conviction line
 
-#### 6.2.3 Director's note
+#### 6.2.3 Team leadership
 
-**Eyebrow:** Director's note
+**Eyebrow:** Leadership
 
-**H2:** A standard-setter, not just a standard-checker.
+**H2:** Experience from inside the system. Delivered as a team.
 
 **Body:**
 
-> With over 30 years of progressive experience in South Africa's healthcare sector — spanning frontline clinical service, nursing education reform, executive operations management, and the highest levels of provincial and national health governance — she is, quite simply, one of the most accomplished healthcare quality leaders this country has produced.
+> Panta's team draws on practical experience across healthcare quality, clinical governance, accreditation and frontline service delivery. We work alongside your people, bringing different perspectives together to make standards clear and systems practical for everyday use.
+>
+> We listen, share knowledge and develop solutions together — so the people who use the system can understand it, own it and sustain it.
 
-> When Panta Healthcare Solutions assesses your practice's compliance posture, it is drawing directly from the expertise of the person who helped architect the standard. That's not a marketing claim. That's a professional biography.
-
-> She founded Panta Healthcare Solutions because she understood, from the inside out, that what GP practices and specialists need isn't another checklist. They need a trusted, knowledgeable partner who speaks the language of regulated norms and standards, who understands the demands in practice, and who can walk alongside a team until the standard isn't just met — it's owned.
-
-**Quote:**
-
-> “My dedication to ethical leadership, strategic policy implementation and capacity building underscores my readiness to serve as a national custodian of the nursing profession.”
-
-**Attribution:** Founder, Panta Healthcare Solutions
-
-**Confirm:** Full name, professional title, qualifications, headshot and a 150-word third-person bio. Do not publish “she” without a name in the final copy. Also confirm the context of the “national custodian of the nursing profession” quote: in the profile it reads as a professional-nomination statement, not a statement about Panta's services. Use it only if the director approves that framing, or replace it with a service-relevant quote.
+**Visual:** Use approved team photography. Add named team profiles or individual credentials only after Panta confirms the details and approves publication.
 
 #### 6.2.4 Vision and mission
 
@@ -573,11 +568,11 @@ Use the global FAQ set in 8.4. If the home page includes an FAQ, limit it to 5 q
 | Area | Description | Examples |
 |---|---|---|
 | **Regulatory Compliance** | Registration, assessment and inspection readiness | Practice registration assistance · compliance assessments · inspection files and registers · mock inspections · pre/post-inspection support |
-| **NHI Accreditation Readiness** | Gap analysis and documentation alignment | Accreditation gap analysis · policy framework alignment · readiness reports with prioritised pathways |
+| **Inspection Readiness & NHI Preparation** | Inspection-readiness gap analysis and preparation for future NHI requirements | Applicable-standard gap analysis · policy alignment · prioritised readiness pathways; describe Panta as working towards NHI readiness, not as owning or issuing NHI accreditation |
 | **Clinical Governance & Documentation** | SOPs, policies and document control | SOP drafting · governance, clinical and operational policies · audit trail and evidence management |
 | **Patient Safety & Infection Prevention** | IPC and patient safety systems | IPC compliance · patient safety assessment · user rights and patient communication |
 | **Medicines & Equipment Compliance** | Medicines management and device checks | Medicines advisory · equipment compliance checks · sourcing guidance |
-| **Staff Development & Orientation** | Training and quality improvement support | Orientation on regulated norms · training registers · policy acknowledgements · QI planning |
+| **Staff Development & Training** | Continuous CPD and customised healthcare-team training | Tailored GP and cross-sector training · QCTO-approved Health and Safety Assistance, OHS Officer and Home-Based Care programmes · HPCSA CPD opportunities · competency development |
 
 #### 6.2.7 Partnership & support summary
 
@@ -599,9 +594,9 @@ Use the global FAQ set in 8.4. If the home page includes an FAQ, limit it to 5 q
 |---|---|
 | **Template** | Hub |
 | **Goal** | Help a practice choose the right tier or specialist service without reading seven full pages |
-| **Audience** | Practice owners and managers comparing options |
+| **Audience** | Healthcare providers and managers comparing options across the sector |
 | **SEO title** | Healthcare Compliance Services & Packages — Panta |
-| **Meta description** | Three compliance packages for GP practices and specialists, plus risk assessment, staff training, quality improvement and occupational health support. |
+| **Meta description** | Three readiness tiers for healthcare providers, plus risk assessment, continuous staff training, quality improvement and occupational health support. |
 | **H1** | Services built around where your practice actually is. |
 | **Primary CTA** | Find your starting point |
 | **Secondary CTA** | Talk to us |
@@ -676,7 +671,7 @@ Use the global FAQ set in 8.4, limited to 5 questions:
 | **Goal** | Convert practices that need an honest baseline and a prioritised plan |
 | **Audience** | Practices preparing for inspection, with identified gaps, or at the start of a compliance journey |
 | **SEO title** | Basic Readiness Package — Healthcare Compliance — Panta |
-| **Meta description** | A structured baseline compliance assessment, certification readiness gap analysis and prioritised report for South African GP practices and specialists. |
+| **Meta description** | A structured baseline compliance assessment, inspection-readiness gap analysis and prioritised report for South African healthcare providers. |
 | **H1** | Basic Readiness Package |
 | **Standfirst** | A clear, evidence-based baseline of where your practice stands — and a prioritised plan for what to fix first. |
 | **Primary CTA** | Request a Tier 1 quote |
@@ -766,7 +761,7 @@ Only where necessary for evidence and records management. We work within POPIA a
 |---|---|
 | **Template** | Service detail |
 | **Goal** | Convert practices that need systems built, not just diagnosed |
-| **Audience** | New or existing GPs and specialists preparing for a first assessment, or unsure of their regulatory standing |
+| **Audience** | Healthcare providers preparing for a first assessment or unsure of their regulatory standing |
 | **SEO title** | Standard Compliance & Implementation — Panta |
 | **Meta description** | Baseline assessment plus hands-on implementation: priority SOPs, policy alignment, IPC and patient safety support, compliance files and staff orientation. |
 | **H1** | Standard Compliance & Implementation Package |
@@ -868,7 +863,7 @@ You keep the systems and evidence. We can continue with QI planning, annual revi
 | **Goal** | Convert practices seeking full inspection confidence and accreditation readiness |
 | **Audience** | Practices targeting certification, NHI participation eligibility or the highest level of accreditation readiness |
 | **SEO title** | Comprehensive Certification Readiness — Panta |
-| **Meta description** | Full compliance implementation, mock inspection, readiness verification and post-inspection sustainability for GP practices and specialists. |
+| **Meta description** | Full compliance implementation, mock inspection, readiness verification and post-inspection sustainability for healthcare providers. |
 | **H1** | Comprehensive Inspection & Certification Readiness Package |
 | **Standfirst** | Everything in Tiers 1 and 2, plus a full mock inspection, readiness verification and a post-inspection sustainability plan. |
 | **Primary CTA** | Request a Tier 3 quote |
@@ -892,7 +887,7 @@ You keep the systems and evidence. We can continue with QI planning, annual revi
 
 #### 6.6.1 What this package is
 
-> The Comprehensive Package is designed for GPs and specialists who are serious about their compliance standing, their NHI participation eligibility and the quality of care their patients receive every day.
+> The Comprehensive Package is designed for healthcare providers focused on their compliance standing, future NHI readiness and the quality of care their patients receive every day.
 >
 > It covers everything in Tiers 1 and 2 and goes significantly further — culminating in a mock inspection, full readiness verification and a post-inspection sustainability plan that ensures the standard doesn't slip the moment we leave. Because achieving certification is one milestone. Maintaining it is the real victory.
 
@@ -967,7 +962,7 @@ The post-inspection action plan is structured to help you respond, close gaps an
 | **Goal** | Convert practices that need a clear, current view of where risk lives |
 | **Audience** | Practice owners and managers preparing for inspection, accreditation or annual review |
 | **SEO title** | Healthcare Risk Assessment — Six Domains — Panta |
-| **Meta description** | A six-domain risk assessment for GP practices and specialists, with a risk register, likelihood × impact ratings and prioritised corrective actions. |
+| **Meta description** | A six-domain risk assessment for healthcare providers, with a risk register, likelihood × impact ratings and prioritised corrective actions. |
 | **H1** | Risk assessment for healthcare practices. |
 | **Standfirst** | Every practice carries risk. The question is whether you know where it lives — and whether you have systems to manage it before it manages you. |
 | **Primary CTA** | Request a risk assessment |
@@ -1249,7 +1244,7 @@ Yes. New staff orientation support and annual refreshers are available.
 | **Goal** | Convert practices that need documented, sustained quality improvement |
 | **Audience** | Practice owners and managers preparing for accreditation, responding to findings, or building a quality culture |
 | **SEO title** | Quality Improvement Planning for Healthcare — Panta |
-| **Meta description** | A four-pillar quality improvement planning service for GP practices and specialists: assess, plan, implement and monitor, review and embed. |
+| **Meta description** | A four-pillar quality improvement planning service for healthcare providers: assess, plan, implement and monitor, review and embed. |
 | **H1** | Quality improvement that outlasts the inspection. |
 | **Standfirst** | A living Quality Improvement Plan is more than a compliance document. It is how a practice proves it knows itself — and keeps raising its own bar. |
 | **Primary CTA** | Build your QI plan |
@@ -1578,9 +1573,9 @@ This means:
 | **Goal** | Convert prospects who are comparing advisers and need proof of difference |
 | **Audience** | Practice owners and managers shortlisting compliance partners |
 | **SEO title** | Why Choose Panta Healthcare Solutions — Compliance Advisory |
-| **Meta description** | Practical solutions, capacity building, end-to-end support and deep South African regulatory expertise — why GP practices and specialists choose Panta. |
-| **H1** | Why practices choose Panta. |
-| **Standfirst** | In this environment, who you trust with your practice's regulatory future is not a small decision. Here is what makes Panta different. |
+| **Meta description** | Practical systems, continuous training and ongoing support to help healthcare providers sustain quality care across South Africa. |
+| **H1** | We prepare healthcare providers to sustain quality healthcare. |
+| **Standfirst** | Panta empowers healthcare teams with customer-focused systems, continuous training and support to sustain quality care. |
 | **Primary CTA** | Book a consultation |
 | **Secondary CTA** | Read our approach |
 | **Schema** | `BreadcrumbList`, `FAQPage` |
@@ -1594,7 +1589,8 @@ This means:
 | 3 | Partnership over prescription | `EditorialSplit` | See 6.12.2 | Extracted p.22 |
 | 4 | Inspector vs partner | `ComparisonTable` | See 6.12.3 | Proposed from p.22 |
 | 5 | Proof strip | `StatBand` | 5 stats | Extracted |
-| 6 | CTA band | `CTABand` | Book a consultation | Proposed |
+| 6 | Testimonials | `TestimonialPanel` | Invite client feedback; publish only with written permission | No approved quotes supplied |
+| 7 | CTA band | `CTABand` | Book a consultation | Proposed |
 
 #### 6.12.1 Five reasons
 
@@ -1615,7 +1611,7 @@ This means:
 
 #### 6.12.2 Partnership over prescription
 
-> The moment Panta engages with a GP or specialist, the relationship is established on a single, non-negotiable foundation: we are partners, not inspectors. That distinction matters more than it might initially seem.
+> The moment Panta engages with a healthcare provider, the relationship is established on a single, non-negotiable foundation: we are partners, not inspectors. That distinction matters more than it might initially seem.
 >
 > An inspector arrives to measure. A partner arrives to build. An inspector leaves with a report. A partner leaves with a transformed practice — and a team that knows how to sustain what was built long after the engagement ends.
 >
@@ -1700,7 +1696,7 @@ This means:
 
 | # | Working title | Target query | Intent | Outline | Internal links |
 |---|---|---|---|---|---|
-| 1 | NHI accreditation readiness: what GP practices need to know now | “NHI accreditation GP practice” | Informational | What the NHI Act changes · who is eligible · what accreditation requires · the evidence gap · a readiness checklist · how Panta helps | Tier 2, Tier 3, Risk Assessment |
+| 1 | NHI readiness: what healthcare providers need to know | “NHI readiness healthcare provider” | Informational | What the NHI Act changes · who is eligible · what accreditation requires · the evidence gap · an inspection-readiness checklist · how Panta helps providers prepare | Services, Tier 2, Tier 3, Risk Assessment |
 | 2 | The inspection-readiness checklist every practice should keep current | “practice inspection checklist South Africa” | Informational | Registration · governance · clinical protocols · IPC · medicines · records · staff · equipment · evidence files · mock inspection | Tier 1, Tier 2, Tier 3 |
 | 3 | How to build a risk register for your medical practice | “healthcare risk register” | Informational | Why risk-based inspections · the six domains · likelihood × impact · the eight register fields · review rhythm · common mistakes | Risk Assessment, QI |
 | 4 | What a Quality Improvement Plan should contain (and why inspectors ask for it) | “quality improvement plan healthcare” | Informational | The regulatory requirement · four pillars · plan elements · evidence of progress · governance calendar · embedding the culture | QI, Tier 3 |
@@ -1717,9 +1713,9 @@ This means:
 | **Goal** | Make it easy to ask a question, request a quote or book a conversation |
 | **Audience** | Anyone ready to talk, or unsure which service fits |
 | **SEO title** | Contact Panta Healthcare Solutions — Johannesburg |
-| **Meta description** | Contact Panta Healthcare Solutions in Naturena, Johannesburg. Call 082 782 4413, email info@pantahealthcaresolutions.co.za or send an enquiry. |
-| **H1** | Let's talk about where your practice stands. |
-| **Standfirst** | Tell us a little about your practice and what you need. We'll respond with a clear next step — not a sales pitch. |
+| **Meta description** | Contact Panta Healthcare Solutions in Naturena, Johannesburg. Call 082 782 4413, email pantahealthcaresolutions@gmail.com or send an enquiry. |
+| **H1** | Let's talk about where your service stands. |
+| **Standfirst** | Tell us a little about your healthcare service and what you need. We'll respond with a clear next step — not a sales pitch. |
 | **Primary CTA** | Send an enquiry |
 | **Schema** | `ContactPage`, `LocalBusiness` / `ProfessionalService`, `BreadcrumbList` |
 
@@ -1739,7 +1735,7 @@ This means:
 |---|---|---|
 | Phone | 082 782 4413 | `tel:+27827824413` |
 | Phone | 063 685 9226 | `tel:+27636859226` |
-| Email | info@pantahealthcaresolutions.co.za | `mailto:info@pantahealthcaresolutions.co.za` |
+| Email | pantahealthcaresolutions@gmail.com | `mailto:pantahealthcaresolutions@gmail.com` |
 | Website | www.pantahealthcare.co.za | `https://www.pantahealthcare.co.za` |
 | Address | 55 Marguerite Crescent, Naturena, Johannesburg, Gauteng | Map link |
 | Hours | **Confirm** — proposed Monday–Friday, 08:00–17:00 | — |
@@ -1759,6 +1755,22 @@ This means:
 | Submit | button | — | “Send enquiry” |
 
 **Rules:** single column; 560px max; labels visible; no placeholder-only fields; honeypot field hidden from users; success replaces the form and announces with `role="status"`.
+
+### 6.15 Service feedback — `/survey`
+
+| Field | Definition |
+|---|---|
+| **Template** | Feedback form |
+| **Goal** | Gather post-service feedback on overall experience, customer care and training relevance |
+| **Audience** | Healthcare providers and staff who have received Panta services |
+| **SEO title** | Service Feedback — Panta Healthcare Solutions |
+| **Primary CTA** | Prepare feedback email |
+
+**Form:** service type (optional), overall rating (required), customer care, training/CPD relevance, what worked, what to improve, optional name/email, and an optional request to be contacted about a possible testimonial.
+
+**Privacy and delivery:** do not request patient-identifiable or sensitive health information. The prototype does not store or transmit survey data; it prepares a `mailto:` draft to pantahealthcaresolutions@gmail.com that the respondent reviews and sends. Connect an approved form service before replacing this explicit email-draft flow with direct submission.
+
+**Testimonial rule:** permission to discuss a quote is not publication consent. Obtain written approval, attribution details and practice permission before publishing any testimonial.
 
 #### 6.14.3 What happens next
 
@@ -2040,7 +2052,7 @@ export type SiteSettings = {
 
 **50 words**
 
-> Panta Healthcare Solutions is a specialist South African healthcare advisory practice established in 2022. We help GP practices and specialists become genuinely inspection-ready through practical compliance, risk assessment, staff training and quality improvement — building systems that hold long after the inspection.
+> Panta Healthcare Solutions is a specialist South African healthcare quality partner established in 2022. We help healthcare practices and providers become inspection-ready through practical compliance, risk assessment, continuous training and quality improvement — building systems that hold long after the inspection.
 
 **100 words**
 
@@ -2163,9 +2175,9 @@ Avoid:
 
 | Route | Title (≤60) | Meta description (≤155) |
 |---|---|---|
-| `/` | Healthcare Compliance & Inspection Readiness — Panta | Panta helps South African GP practices and specialists become inspection-ready through practical compliance, training and quality improvement. |
+| `/` | Healthcare Compliance & Inspection Readiness — Panta | Panta helps South African healthcare practices and providers become inspection-ready and sustain quality care through practical compliance, training and quality improvement. |
 | `/about` | About Panta Healthcare Solutions — Compliance Advisory | Established in 2022, Panta is a South African healthcare advisory practice led by 30+ years of quality, compliance and health systems experience. |
-| `/services` | Healthcare Compliance Services & Packages — Panta | Three compliance packages for GP practices and specialists, plus risk assessment, staff training, quality improvement and occupational health support. |
+| `/services` | Healthcare Compliance Services & Tiers — Panta | Three readiness tiers for healthcare providers, plus risk assessment, continuous staff training, quality improvement and occupational health support. |
 | `/services/basic-readiness` | Basic Readiness Package — Healthcare Compliance — Panta | A structured baseline compliance assessment, certification readiness gap analysis and prioritised report for South African GP practices and specialists. |
 | `/services/standard-compliance` | Standard Compliance & Implementation — Panta | Baseline assessment plus hands-on implementation: priority SOPs, policy alignment, IPC and patient safety support, compliance files and staff orientation. |
 | `/services/comprehensive-certification` | Comprehensive Certification Readiness — Panta | Full compliance implementation, mock inspection, readiness verification and post-inspection sustainability for GP practices and specialists. |
@@ -2174,9 +2186,9 @@ Avoid:
 | `/services/quality-improvement` | Quality Improvement Planning for Healthcare — Panta | A four-pillar quality improvement planning service for GP practices and specialists: assess, plan, implement and monitor, review and embed. |
 | `/services/occupational-health` | Occupational Health & Safety Services — Panta | Occupational health medicals, audiology, spirometry, drug and HIV testing, fitness certification and OHS training for South African workplaces. |
 | `/approach` | Our Approach & Six-Phase Methodology — Panta | Practical, inspection-focused compliance support rooted in South African regulatory reality — with skills transfer and a six-phase methodology. |
-| `/why-panta` | Why Choose Panta Healthcare Solutions — Compliance Advisory | Practical solutions, capacity building, end-to-end support and deep South African regulatory expertise — why GP practices and specialists choose Panta. |
+| `/why-panta` | Why Choose Panta Healthcare Solutions — Compliance Advisory | Practical systems, continuous training and ongoing support to help healthcare providers sustain quality care across South Africa. |
 | `/insights` | Insights for Inspection-Ready Practices — Panta | Practical guidance on NHI accreditation, inspection readiness, risk registers, staff training and quality improvement for South African practices. |
-| `/contact` | Contact Panta Healthcare Solutions — Johannesburg | Contact Panta Healthcare Solutions in Naturena, Johannesburg. Call 082 782 4413, email info@pantahealthcaresolutions.co.za or send an enquiry. |
+| `/contact` | Contact Panta Healthcare Solutions — Johannesburg | Contact Panta Healthcare Solutions in Naturena, Johannesburg. Call 082 782 4413, email pantahealthcaresolutions@gmail.com or send an enquiry. |
 | `/book` | Book a Readiness Consultation — Panta | Book a focused readiness consultation with Panta Healthcare Solutions. Identify your compliance gaps, priorities and the right next step. |
 
 ### 9.3 Schema plan
@@ -2201,7 +2213,7 @@ Panta Healthcare Solutions
 Naturena, Johannesburg
 Gauteng, South Africa
 +27 82 782 4413
-info@pantahealthcaresolutions.co.za
+pantahealthcaresolutions@gmail.com
 https://www.pantahealthcare.co.za
 ```
 
@@ -2289,7 +2301,7 @@ These items block or risk the build. Resolve them before the page they affect go
 |---|---|---|---|---|
 | 1 | Director's full name, title, qualifications and headshot | The About page and every trust claim depend on it; “she” cannot carry the story alone | Client | Before About design |
 | 2 | Evidence for “30+ years” and “helped architect the standard” | Claims must be substantiated; regulated audiences are sceptical | Client | Before copy sign-off |
-| 3 | Testimonials or case studies | The profile has none; do not invent them. If unavailable, launch without a testimonial section | Client | Before Home final |
+| 3 | Client testimonials or case studies | Invite feedback; publish real testimonials only after written consent and attribution approval | Client | Before publishing any quote |
 | 4 | Pricing model | “Request a quote” is the default; if prices are published, the tier cards and schema change | Client | Before services design |
 | 5 | Service area | National vs Gauteng-only changes the copy, local SEO and travel terms | Client | Before Contact/SEO |
 | 6 | Business hours and response time | Contact and booking pages promise a response; the promise must be true | Client | Before Contact/Book |

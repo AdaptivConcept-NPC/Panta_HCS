@@ -56,12 +56,12 @@ This is the single source of truth for how Panta Healthcare Solutions looks, sou
 
 | Element | Definition |
 |---|---|
-| **Purpose** | To make non-negotiable health quality standards achievable for every GP practice and specialist in South Africa. |
-| **Positioning** | A specialist South African healthcare advisory partner that builds compliance systems from the inside — practically, ethically and for the long term. |
-| **Promise** | You will know exactly where your practice stands, what to fix first, and how to make the standard hold after we leave. |
+| **Purpose** | To help healthcare practices and providers across South Africa achieve and sustain quality healthcare. |
+| **Positioning** | A South African healthcare quality partner that builds practical systems, develops people and supports improvement for the long term. |
+| **Promise** | You will know where your service stands, what to address first, and how to sustain the standard after we leave. |
 | **Personality** | Authoritative · Plain-spoken · Principled · Practical · Warm · Locally rooted |
 | **Enemy** | The expensive mirror: a gap report that documents the problem and changes nothing. Generic templates. Compliance theatre. |
-| **Audience** | GP practice owners, specialists, practice managers and healthcare groups in South Africa — especially practices preparing for OHSC inspection, NHI accreditation or their first compliance assessment. |
+| **Audience** | Healthcare providers, practice owners, managers and healthcare groups across South Africa — including primary care, specialist, nurse-led and other health professional services. |
 | **Brand pillars** | **Standards** (quality is non-negotiable) · **Partnership** (we build with you, not at you) · **Practicality** (real systems for real workflows) · **Permanence** (skills transfer, not dependency) |
 
 **Differentiators from the profile** (p.3)
@@ -76,8 +76,8 @@ This is the single source of truth for how Panta Healthcare Solutions looks, sou
 | Level | Line | Use |
 |---|---|---|
 | **Master brand line** | *Health quality standards should be non-negotiable.* | Hero, brand campaigns, editorial pull quotes |
-| **Descriptor** | Healthcare compliance advisory for GP practices and specialists. | Metadata, footer, partner introductions |
-| **Campaign line** | Building safer, inspection-ready GP practices. | Section dividers, service campaigns |
+| **Descriptor** | Healthcare quality, compliance and training support for health services. | Metadata, footer, partner introductions |
+| **Campaign line** | Preparing healthcare providers to sustain quality healthcare. | Section dividers, service campaigns |
 | **Supporting line** | Turning compliance into everyday excellence. | Capability pages, presentations |
 | **Proof line** | Practical systems. Lasting standards. | Short social and print applications |
 
@@ -114,7 +114,7 @@ Do not use more than one campaign line in the same viewport. The master brand li
 | practice, establishment, healthcare service provider | clinic (unless the client uses it), facility (generic) |
 | inspection-ready, readiness, compliance | audit-proof, bulletproof, guaranteed |
 | Regulated Norms and Standards (capitalised when naming the regulation) | “the norms” in formal copy |
-| GP practices and specialists | “GPs and Specialists” as a title case phrase |
+| healthcare practices and providers | “GPs and Specialists” as a title case phrase |
 | programme, organisation, centre, behaviour (South African English) | program, organization, center, behavior |
 | practice (noun) / practise (verb) | mixing the two |
 | NHI, OHSC, HPCSA, IPC, POPIA — spell out on first use | unexplained acronyms |
@@ -849,7 +849,7 @@ Components are grouped by job. Each entry gives purpose, anatomy, variants, stat
 #### `UtilityBar`
 
 - **Purpose:** phone, email and a short trust line above the header.
-- **Content:** `082 782 4413` · `info@pantahealthcaresolutions.co.za` · `Naturena, Johannesburg`.
+- **Content:** `082 782 4413` · `pantahealthcaresolutions@gmail.com` · `Naturena, Johannesburg`.
 - **Rules:** hidden on mobile; 36–40px tall; `neutral.900` background, white text; phone and email are links.
 
 #### `SiteHeader`
@@ -1035,7 +1035,7 @@ Components are grouped by job. Each entry gives purpose, anatomy, variants, stat
 
 #### `TestimonialCard` (placeholder only)
 
-- **Rules:** do not invent testimonials. Use only with written consent, a real name/role and practice permission. Until then, use the director's quote or a conviction panel.
+- **Rules:** do not invent testimonials. Use only with written consent, a real name/role and practice permission. Until then, show an invitation to share feedback, not fabricated quotes.
 
 ### 5.6 Lists and data
 
@@ -1245,7 +1245,7 @@ Templates define the order of sections. They are not rigid; remove a section if 
 ```
 1. Compact hero (H1 + lead)
 2. Story (editorial split)
-3. Director's note (portrait + quote + bio)
+3. Team leadership (team image + team-based copy)
 4. Vision & mission (two panels)
 5. Values (6 numbered)
 6. Reach & focus (6 cards)
@@ -1253,7 +1253,7 @@ Templates define the order of sections. They are not rigid; remove a section if 
 8. CTA band
 ```
 
-**Rules:** use anchor links for the director, vision, values and reach sections. The director’s name and headshot are required before launch (Confirm).
+**Rules:** use anchor links for leadership, vision, values and reach sections. Use approved team photography; verify team names and credentials before publishing individual profiles.
 
 ### 6.5 Approach / Methodology
 
@@ -1866,7 +1866,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   1. Validate payload.
   2. Honeypot + time-to-submit check.
   3. Rate limit by IP.
-  4. Send email via Resend/Postmark to `info@pantahealthcaresolutions.co.za`.
+  4. Send email via Resend/Postmark to `pantahealthcaresolutions@gmail.com`.
   5. POST to CRM (HubSpot/Pipedrive/Google Sheet) if configured.
   6. Return `{ ok: true }` and redirect to `/thank-you`.
 - Record consent: version, timestamp, IP hash, source page.
@@ -1882,7 +1882,7 @@ export const site = {
   name: "Panta Healthcare Solutions",
   url: "https://www.pantahealthcare.co.za",
   phone: "+27827824413",
-  email: "info@pantahealthcaresolutions.co.za",
+  email: "pantahealthcaresolutions@gmail.com",
   address: {
     street: "55 Marguerite Crescent",
     suburb: "Naturena",
@@ -2039,10 +2039,10 @@ Page references are **PDF page numbers** (the file's 39 pages), not the printed 
 | 1 | Cover, logo, contact strip, circular photo montage | Brand foundation, Home hero |
 | 2 | Table of contents, teal panel, gold bars | Navigation, section labels |
 | 3 | Overview, manifesto quote, key differentiators | Home “The reality”, About |
-| 4 | Director's note, founder quote, teal panel | About director section, Home quote |
+| 4 | Team leadership section, team image | About leadership section |
 | 5 | Who we are, the gap, landscape | About story |
 | 6 | Reach & focus areas (6) | Home focus grid, About |
-| 7 | “Building safer inspection-ready GP practices” divider | Campaign line, service hero |
+| 7 | “Preparing healthcare providers to sustain quality healthcare” divider | Campaign line, service hero |
 | 8 | Vision & mission | About |
 | 9 | Core values (6) | About values |
 | 10 | “Turning compliance into everyday excellence” divider | Campaign line |
