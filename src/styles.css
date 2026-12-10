@@ -1131,14 +1131,25 @@
         box-shadow: var(--shadow);
         border-color: var(--gold-500);
       }
-      .tier-card--dark {
-        background: var(--n900);
-        border-color: var(--n900);
-        border-top-color: var(--gold-500);
-        color: rgba(255, 255, 255, 0.78);
+      .tier-card--gold {
+        background: var(--gold-500);
+        border-color: var(--gold-500);
+        border-top-color: var(--n900);
+        color: var(--n900);
       }
-      .tier-card--dark h3 {
-        color: #fff;
+      .tier-card--gold:hover {
+        border-color: var(--gold-600);
+        border-top-color: var(--n900);
+      }
+      .tier-card--teal {
+        background: var(--teal-500);
+        border-color: var(--teal-500);
+        border-top-color: var(--gold-500);
+        color: var(--n900);
+      }
+      .tier-card--teal:hover {
+        border-color: var(--teal-600);
+        border-top-color: var(--gold-500);
       }
       .tier-label {
         font-size: 0.68rem;
@@ -1147,8 +1158,9 @@
         font-weight: 700;
         color: var(--gold-700);
       }
-      .tier-card--dark .tier-label {
-        color: var(--gold-400);
+      .tier-card--gold .tier-label,
+      .tier-card--teal .tier-label {
+        color: var(--n900);
       }
       .tier-card h3 {
         font-size: 1.35rem;
@@ -1161,8 +1173,9 @@
         color: var(--n600);
         min-height: 4.6em;
       }
-      .tier-card--dark .best {
-        color: rgba(255, 255, 255, 0.65);
+      .tier-card--gold .best,
+      .tier-card--teal .best {
+        color: var(--n900);
       }
       .checklist {
         list-style: none;
@@ -1184,16 +1197,18 @@
         color: var(--teal-700);
         margin-top: 0.15rem;
       }
-      .tier-card--dark .checklist .icon {
-        color: var(--gold-400);
+      .tier-card--gold .checklist .icon,
+      .tier-card--teal .checklist .icon {
+        color: var(--n900);
       }
       .tier-card .tier-foot {
         margin-top: auto;
         padding-top: 1rem;
         border-top: 1px solid var(--n200);
       }
-      .tier-card--dark .tier-foot {
-        border-color: rgba(255, 255, 255, 0.15);
+      .tier-card--gold .tier-foot,
+      .tier-card--teal .tier-foot {
+        border-color: rgba(31, 35, 38, 0.18);
       }
       .tier-note {
         font-size: 0.8rem;
@@ -2229,8 +2244,9 @@
       main:focus {
         outline: none;
       }
-      .tier-card--dark .link-arrow {
-        color: var(--gold-400);
+      .tier-card--gold .link-arrow,
+      .tier-card--teal .link-arrow {
+        color: var(--n900);
       }
       .section--teal .checklist .icon,
       .section--gold .checklist .icon {

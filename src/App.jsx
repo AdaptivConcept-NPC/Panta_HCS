@@ -1457,7 +1457,7 @@ export default function App() {
                   ></button>
                 </div>
               </article>
-              <article className="tier-card tier-card--dark">
+              <article className="tier-card tier-card--gold">
                 <p className="tier-label">Tier 2</p>
                 <h3>Standard Compliance &amp; Implementation</h3>
                 <p className="best">
@@ -1499,7 +1499,7 @@ export default function App() {
                   ></button>
                 </div>
               </article>
-              <article className="tier-card">
+              <article className="tier-card tier-card--teal">
                 <p className="tier-label">Tier 3</p>
                 <h3>Comprehensive Inspection &amp; Certification Readiness</h3>
                 <p className="best">
