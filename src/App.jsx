@@ -45,11 +45,23 @@ const routes = {
     description:
       "Share feedback about your Panta Healthcare Solutions service experience and help us sustain quality healthcare.",
   },
+  "/training": {
+    page: "page-training",
+    title: "QCTO Training Programmes — Panta Healthcare Solutions",
+    description:
+      "Explore Panta's health and safety assistance, occupational health and safety officer, and home-based care training programmes.",
+  },
+  "/continuing-development": {
+    page: "page-continuing-development",
+    title: "Continuing Development & CPD — Panta Healthcare Solutions",
+    description:
+      "Discover practical continuing professional development ideas for healthcare teams, with guidance to check current HPCSA requirements.",
+  },
 };
 
 const serviceTiers = {
   "1": {
-    name: "Basic Readiness",
+    name: "T1 - Basic Readiness",
     intro: "A clear baseline and a prioritised plan for what to address first.",
     inclusions: [
       "Baseline compliance assessment",
@@ -58,7 +70,7 @@ const serviceTiers = {
     ],
   },
   "2": {
-    name: "Standard Compliance & Implementation",
+    name: "T2 - Standard Compliance & Implementation",
     intro: "Practical implementation support to help close priority gaps.",
     inclusions: [
       "Everything in Tier 1",
@@ -69,7 +81,7 @@ const serviceTiers = {
     ],
   },
   "3": {
-    name: "Comprehensive Inspection Readiness",
+    name: "T3 - Comprehensive Inspection Readiness",
     intro: "A full readiness programme, with systems tested before inspection.",
     inclusions: [
       "Baseline assessment and prioritised gap report",
@@ -184,6 +196,7 @@ export default function App() {
   const [route, setRoute] = useState(routes[initialPath] ? initialPath : "/");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(window.scrollY > 8);
+  const [headerCtaIsCall, setHeaderCtaIsCall] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [formErrors, setFormErrors] = useState({});
   const [activeTier, setActiveTier] = useState(null);
@@ -194,6 +207,13 @@ export default function App() {
   const mobileNav = useRef(null);
   const main = useRef(null);
   const successMessage = useRef(null);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setHeaderCtaIsCall((isCall) => !isCall);
+    }, 3500);
+    return () => window.clearInterval(interval);
+  }, []);
 
   const closeMenu = useCallback((restoreFocus = false) => {
     setMenuOpen(false);
@@ -606,15 +626,20 @@ export default function App() {
         </nav>
 
         <div className="header-actions">
-          <a className="header-phone" href="tel:+27827824413"
-            ><svg className="icon" aria-hidden="true"><use href="#i-phone" /></svg>
-            082 782 4413</a
-          >
           <a
-            className="btn btn--primary btn--sm"
+            className="btn btn--primary btn--sm header-cta"
             href="#/contact"
             data-goto="enquiry"
-            >Book a consultation</a
+            ><span key={headerCtaIsCall ? "call" : "book"} className="header-cta__label">
+              {headerCtaIsCall ? (
+                <>
+                  <svg className="icon" aria-hidden="true"><use href="#i-phone" /></svg>
+                  082 782 4413
+                </>
+              ) : (
+                "Book a consultation"
+              )}
+            </span></a
           >
           <button
             className="menu-btn"
@@ -751,11 +776,19 @@ export default function App() {
               <span className="training-proof__label">Training</span>
               <strong>QCTO-approved programmes</strong>
               <p>Health and Safety Assistance · OHS Officer · Home-Based Care</p>
+              <a className="btn btn--secondary btn--sm training-proof__link" href="#/training">
+                Explore programmes
+                <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
             </div>
             <div>
               <span className="training-proof__label">Continuing development</span>
               <strong>Recognised HPCSA CPD service provider</strong>
               <p>Continuing professional development alongside tailored staff training.</p>
+              <a className="btn btn--secondary btn--sm training-proof__link" href="#/continuing-development">
+                Explore CPD options
+                <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
             </div>
           </div>
         </section>
@@ -2775,6 +2808,228 @@ export default function App() {
                   </button>
                 </div>
               )}
+            </div>
+          </div>
+        </section>
+      </section>
+      <section className="page" id="page-training" hidden={route !== "/training"}>
+        <header className="page-hero page-hero--teal">
+          <div className="container">
+            <p className="eyebrow">QCTO-approved training</p>
+            <h1>
+              Practical learning for safer{" "}
+              <span className="accent">healthcare.</span>
+            </h1>
+            <p className="lead">
+              Explore training for workplace safety, occupational health and
+              safety coordination, and person-centred home-based care.
+            </p>
+          </div>
+        </header>
+        <section className="section">
+          <div className="container">
+            <div className="section-head">
+              <p className="eyebrow">Programmes</p>
+              <h2 className="h2">Build skills teams can use at work.</h2>
+              <p className="lead">
+                These summaries outline the focus of each programme. The
+                learning areas below are indicative; confirm the current
+                qualification title, curriculum, entry criteria and assessment
+                requirements with Panta before enrolment.
+              </p>
+            </div>
+            <div className="cols-3">
+              <article className="spec-card">
+                <p className="eyebrow">Programme 01</p>
+                <h3>Health and Safety Assistance</h3>
+                <p>
+                  Foundational skills for recognising workplace hazards,
+                  following safe procedures and supporting a safer healthcare
+                  environment.
+                </p>
+                <h4>Indicative learning areas</h4>
+                <ul className="checklist">
+                  <li><svg className="icon" aria-hidden="true"><use href="#i-check" /></svg>Health and safety roles and responsibilities</li>
+                  <li><svg className="icon" aria-hidden="true"><use href="#i-check" /></svg>Hazard identification and basic risk controls</li>
+                  <li><svg className="icon" aria-hidden="true"><use href="#i-check" /></svg>Safe work practices, housekeeping and infection prevention</li>
+                  <li><svg className="icon" aria-hidden="true"><use href="#i-check" /></svg>Incident reporting and emergency awareness</li>
+                </ul>
+              </article>
+              <article className="spec-card">
+                <p className="eyebrow">Programme 02</p>
+                <h3>Occupational Health and Safety Officer</h3>
+                <p>
+                  Development for people who support or coordinate workplace
+                  health and safety activities, including monitoring risks and
+                  keeping practical records.
+                </p>
+                <h4>Indicative learning areas</h4>
+                <ul className="checklist">
+                  <li><svg className="icon" aria-hidden="true"><use href="#i-check" /></svg>OHS systems, responsibilities and consultation</li>
+                  <li><svg className="icon" aria-hidden="true"><use href="#i-check" /></svg>Workplace inspections and risk-control follow-up</li>
+                  <li><svg className="icon" aria-hidden="true"><use href="#i-check" /></svg>Incident investigation and corrective actions</li>
+                  <li><svg className="icon" aria-hidden="true"><use href="#i-check" /></svg>Emergency readiness, records and reporting</li>
+                </ul>
+              </article>
+              <article className="spec-card">
+                <p className="eyebrow">Programme 03</p>
+                <h3>Home-Based Care</h3>
+                <p>
+                  Person-centred care skills for supporting people in their
+                  homes while respecting dignity, privacy, safety and the
+                  agreed care plan.
+                </p>
+                <h4>Indicative learning areas</h4>
+                <ul className="checklist">
+                  <li><svg className="icon" aria-hidden="true"><use href="#i-check" /></svg>Professional conduct, communication and boundaries</li>
+                  <li><svg className="icon" aria-hidden="true"><use href="#i-check" /></svg>Infection prevention and a safe home environment</li>
+                  <li><svg className="icon" aria-hidden="true"><use href="#i-check" /></svg>Everyday support, observation and timely escalation</li>
+                  <li><svg className="icon" aria-hidden="true"><use href="#i-check" /></svg>Care notes, confidentiality and working with families</li>
+                </ul>
+              </article>
+            </div>
+            <div className="note-card note-card--gold training-course-note">
+              <strong>Programme details are confirmed before enrolment.</strong>
+              Course titles, module sequence, assessment and certification
+              depend on the applicable QCTO-approved curriculum and Panta's
+              current delivery scope.
+            </div>
+            <div className="cta-actions training-page-cta">
+              <a className="btn btn--primary" href="#/contact" data-goto="enquiry">
+                Ask about a programme
+                <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+              <a className="btn btn--secondary" href="#/continuing-development">
+                Explore continuing development
+              </a>
+            </div>
+          </div>
+        </section>
+      </section>
+      <section
+        className="page"
+        id="page-continuing-development"
+        hidden={route !== "/continuing-development"}
+      >
+        <header className="page-hero page-hero--teal">
+          <div className="container">
+            <p className="eyebrow">Continuing development</p>
+            <h1>
+              Learning that supports quality{" "}
+              <span className="accent">over time.</span>
+            </h1>
+            <p className="lead">
+              Practical CPD and tailored development can help healthcare
+              professionals connect new learning to the work they do every day.
+            </p>
+          </div>
+        </header>
+        <section className="section">
+          <div className="container split split--narrow">
+            <div>
+              <p className="eyebrow">A useful starting point</p>
+              <h2 className="h2">Make learning relevant, applied and reflective.</h2>
+              <p>
+                The World Health Organization highlights the importance of a
+                capable, quality health workforce. For a practice, continuing
+                development is most useful when it responds to a real learning
+                need and helps staff strengthen everyday care and systems.
+              </p>
+              <p>
+                Panta is a recognised HPCSA CPD service provider and can support
+                continuing professional development alongside customised
+                healthcare-team training.
+              </p>
+            </div>
+            <div className="note-card">
+              <strong>Check activity details before booking.</strong>
+              CPD points and recognition depend on the relevant professional
+              board and the specific activity. Confirm the current HPCSA
+              requirements, activity approval and points with Panta before
+              enrolling; attendance alone should not be taken as confirmation
+              of CPD credit.
+            </div>
+          </div>
+        </section>
+        <section className="section section--paper">
+          <div className="container">
+            <div className="section-head">
+              <p className="eyebrow">A practical CPD cycle</p>
+              <h2 className="h2">From a learning need to a better routine.</h2>
+              <p className="lead">
+                A simple draft framework for turning development into
+                improvement at work.
+              </p>
+            </div>
+            <ol className="steps">
+              <li>
+                <h3>Identify a need</h3>
+                <p>Start with a practice challenge, professional goal or standard to strengthen.</p>
+              </li>
+              <li>
+                <h3>Choose relevant learning</h3>
+                <p>Select a suitable CPD activity or team session and check its recognition and points.</p>
+              </li>
+              <li>
+                <h3>Apply it at work</h3>
+                <p>Translate learning into a specific action, discussion or improvement to a routine.</p>
+              </li>
+              <li>
+                <h3>Reflect and record</h3>
+                <p>Review what changed, capture learning evidence and identify the next development need.</p>
+              </li>
+            </ol>
+          </div>
+        </section>
+        <section className="section">
+          <div className="container split split--even">
+            <div>
+              <p className="eyebrow">Possible focus areas</p>
+              <h2 className="h2">Develop the skills that sustain care.</h2>
+              <p>
+                Session content can be tailored to the roles, services and
+                priorities of each healthcare team.
+              </p>
+            </div>
+            <ul className="checklist">
+              <li><svg className="icon" aria-hidden="true"><use href="#i-check" /></svg>Infection prevention and patient safety</li>
+              <li><svg className="icon" aria-hidden="true"><use href="#i-check" /></svg>Clinical governance, SOPs and documentation</li>
+              <li><svg className="icon" aria-hidden="true"><use href="#i-check" /></svg>Communication, user rights and person-centred care</li>
+              <li><svg className="icon" aria-hidden="true"><use href="#i-check" /></svg>Medicines, equipment and workplace safety</li>
+              <li><svg className="icon" aria-hidden="true"><use href="#i-check" /></svg>Quality improvement and learning from incidents</li>
+            </ul>
+          </div>
+        </section>
+        <section className="section section--paper">
+          <div className="container container--narrow">
+            <div className="section-head">
+              <p className="eyebrow">Further reading</p>
+              <h2 className="h2">Check current guidance.</h2>
+            </div>
+            <ul className="resource-links">
+              <li>
+                <a href="https://www.hpcsa.co.za/cpd" target="_blank" rel="noreferrer">
+                  HPCSA continuing professional development information
+                  <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.who.int/teams/health-workforce/health-workforce-education-and-training"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  WHO health workforce education and training
+                  <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+              </li>
+            </ul>
+            <div className="cta-actions training-page-cta">
+              <a className="btn btn--primary" href="#/contact" data-goto="enquiry">
+                Discuss CPD for your team
+                <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+              <a className="btn btn--secondary" href="#/training">View QCTO programmes</a>
             </div>
           </div>
         </section>

@@ -160,6 +160,8 @@ The website must do four jobs:
 | `/insights/[slug]` | Article | Article | Yes | 0.5 | Contextual service CTA |
 | `/contact` | Contact | Contact | Yes | 0.8 | Send an enquiry |
 | `/survey` | Service Feedback | Feedback | Yes | 0.4 | Share service feedback |
+| `/training` | QCTO Training Programmes | Programme overview | Yes | 0.7 | Ask about a programme |
+| `/continuing-development` | Continuing Development & CPD | Editorial / service | Yes | 0.7 | Discuss CPD for your team |
 | `/book` | Book a consultation | Booking | Yes | 0.9 | Request consultation |
 | `/legal/privacy-policy` | Privacy & POPIA | Legal | Yes | 0.2 | Contact us |
 | `/legal/cookie-policy` | Cookie Policy | Legal | Yes | 0.2 | Contact us |
@@ -369,7 +371,7 @@ Each page definition includes the route, template, goal, SEO, H1, section order,
 |---|---|---|---|---|
 | 1 | Hero | `HeroFullBleed` | See 6.1.1 | Extracted p.3 + Proposed |
 | 2 | Proof strip | `StatBand` | 30+ years · 3 service tiers · 6 risk domains · 6 methodology phases | Extracted p.3, p.19, p.24 |
-| 3 | Training credentials | `CredentialStrip` | QCTO-approved training and HPCSA CPD service provider | Client-provided; confirm approved course details |
+| 3 | Training credentials | `CredentialStrip` | QCTO-approved training and HPCSA CPD service provider, with links to programme and CPD details | Client-provided; confirm approved course details |
 | 4 | The reality | `EditorialSplit` | See 6.1.2 | Extracted p.3, p.5 |
 | 5 | Three tiers | `ServiceTierGrid` | See 6.1.3; Tier 1 has 3 items, Tier 2 has 5, Tier 3 has 7 | Extracted p.11–13 + client notes |
 | 6 | What we cover | `FocusAreaGrid` | 6 focus areas | Extracted p.6 |
@@ -1782,7 +1784,35 @@ This means:
 
 ---
 
-### 6.15 Book a consultation — `/book`
+### 6.16 Training programmes — `/training`
+
+| Field | Definition |
+|---|---|
+| **Template** | Programme overview |
+| **Goal** | Explain the three training programmes named in the home credential strip |
+| **Audience** | Healthcare employers, learners and teams considering QCTO training |
+| **SEO title** | QCTO Training Programmes — Panta Healthcare Solutions |
+| **Primary CTA** | Ask about a programme |
+
+List Health and Safety Assistance, Occupational Health and Safety Officer, and Home-Based Care with a short description and indicative learning areas. Do not label the outline as a placeholder or imply that the listed areas are the exact approved curriculum.
+
+**Accuracy note:** programme titles, module sequence, entry criteria, assessment and certification must be confirmed against the current QCTO-approved curriculum and Panta's delivery scope before enrolment.
+
+### 6.17 Continuing development — `/continuing-development`
+
+| Field | Definition |
+|---|---|
+| **Template** | Editorial / service |
+| **Goal** | Introduce Panta's continuing CPD and team-development offer with a short, practical draft |
+| **Audience** | HPCSA-regulated practitioners and healthcare teams |
+| **SEO title** | Continuing Development & CPD — Panta Healthcare Solutions |
+| **Primary CTA** | Discuss CPD for your team |
+
+Explain that effective development connects a learning need to relevant activity, application at work, and reflection. Include practice-relevant topic examples, but do not promise CPD points for attendance alone.
+
+**Accuracy note:** direct visitors to the current HPCSA guidance and ask them to confirm activity recognition and points with Panta before booking. Suggested references: [HPCSA CPD information](https://www.hpcsa.co.za/cpd) and the [WHO health workforce education and training overview](https://www.who.int/teams/health-workforce/health-workforce-education-and-training).
+
+### 6.18 Book a consultation — `/book`
 
 | Field | Definition |
 |---|---|
@@ -1836,7 +1866,7 @@ This means:
 
 ---
 
-### 6.16 Legal pages
+### 6.19 Legal pages
 
 | Route | Page | Key content | Owner |
 |---|---|---|---|
@@ -1859,7 +1889,7 @@ This means:
 
 ---
 
-### 6.17 Thank-you and utility pages
+### 6.20 Thank-you and utility pages
 
 The copy for `/thank-you`, `/404` and `/500` is in 5.8–5.10.
 
@@ -2189,6 +2219,8 @@ Avoid:
 | `/why-panta` | Why Choose Panta Healthcare Solutions — Compliance Advisory | Practical systems, continuous training and ongoing support to help healthcare providers sustain quality care across South Africa. |
 | `/insights` | Insights for Inspection-Ready Practices — Panta | Practical guidance on NHI accreditation, inspection readiness, risk registers, staff training and quality improvement for South African practices. |
 | `/contact` | Contact Panta Healthcare Solutions — Johannesburg | Contact Panta Healthcare Solutions in Naturena, Johannesburg. Call 082 782 4413, email pantahealthcaresolutions@gmail.com or send an enquiry. |
+| `/training` | QCTO Training Programmes — Panta Healthcare Solutions | Explore Panta's health and safety assistance, occupational health and safety officer, and home-based care training programmes. |
+| `/continuing-development` | Continuing Development & CPD — Panta Healthcare Solutions | Practical continuing professional development ideas for healthcare teams, with guidance to check current HPCSA requirements. |
 | `/book` | Book a Readiness Consultation — Panta | Book a focused readiness consultation with Panta Healthcare Solutions. Identify your compliance gaps, priorities and the right next step. |
 
 ### 9.3 Schema plan
