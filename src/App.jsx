@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import pantaLogo from "../mockup/panta_logo.svg";
 
 const routes = {
   "/": {
@@ -537,7 +538,7 @@ export default function App() {
           aria-label="Panta Healthcare Solutions — home"
         >
           <img
-            src="/mockup/panta_logo.svg"
+            src={pantaLogo}
             className="logo-mark"
             style={{"width": "50px", "height": "50px", "objectFit": "contain"}}
             alt="panta healthcare solutions"
@@ -638,7 +639,7 @@ export default function App() {
           aria-label="Panta Healthcare Solutions — home"
         >
           <img
-            src="/mockup/panta_logo.svg"
+            src={pantaLogo}
             className="logo-mark"
             style={{"width": "50px", "height": "50px", "objectFit": "contain"}}
             alt="panta healthcare solutions"
@@ -2790,7 +2791,7 @@ export default function App() {
               aria-label="Panta Healthcare Solutions — home"
             >
               <img
-                src="/mockup/panta_logo.svg"
+                src={pantaLogo}
                 style={{"width": "100px", "height": "100px", "objectFit": "contain", "margin": "0px auto"}}
                 alt="panta healthcare solutions"
               />
