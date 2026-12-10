@@ -57,11 +57,46 @@ const routes = {
     description:
       "Discover practical continuing professional development ideas for healthcare teams, with guidance to check current HPCSA requirements.",
   },
+  "/privacy": {
+    page: "page-privacy",
+    title: "Privacy Policy & POPIA — Panta Healthcare Solutions",
+    description:
+      "How Panta Healthcare Solutions collects, uses, shares and protects personal information, and the rights you have under POPIA.",
+  },
+  "/terms": {
+    page: "page-terms",
+    title: "Terms of Use — Panta Healthcare Solutions",
+    description:
+      "The terms governing use of the Panta Healthcare Solutions website, including acceptable use, intellectual property and external links.",
+  },
+  "/paia": {
+    page: "page-paia",
+    title: "PAIA & POPIA — Access to Information — Panta Healthcare Solutions",
+    description:
+      "Panta's commitment to the Promotion of Access to Information Act (PAIA) and the Protection of Personal Information Act (POPIA), and how to request access to records.",
+  },
+  "/disclaimer": {
+    page: "page-disclaimer",
+    title: "Disclaimer — Panta Healthcare Solutions",
+    description:
+      "Panta provides advisory, training and quality improvement support. Inspection, accreditation and certification outcomes are not guaranteed and remain with the relevant authority.",
+  },
+};
+
+const contactInterests = {
+  tier1: "Tier 1 — Basic Readiness",
+  tier2: "Tier 2 — Standard Compliance & Implementation",
+  tier3: "Tier 3 — Comprehensive Certification Readiness",
+  riskAssessment: "Risk Assessment",
+  staffTraining: "Staff Training & Development",
+  qualityImprovement: "Quality Improvement Planning",
+  occupationalHealth: "Occupational Health add-on",
+  unspecified: "Other",
 };
 
 const serviceTiers = {
   "1": {
-    name: "T1 - Basic Readiness",
+    name: "Basic Readiness",
     intro: "A clear baseline and a prioritised plan for what to address first.",
     inclusions: [
       "Baseline compliance assessment",
@@ -70,7 +105,7 @@ const serviceTiers = {
     ],
   },
   "2": {
-    name: "T2 - Standard Compliance & Implementation",
+    name: "Standard Compliance & Implementation",
     intro: "Practical implementation support to help close priority gaps.",
     inclusions: [
       "Everything in Tier 1",
@@ -81,7 +116,7 @@ const serviceTiers = {
     ],
   },
   "3": {
-    name: "T3 - Comprehensive Inspection Readiness",
+    name: "Comprehensive Inspection Readiness",
     intro: "A full readiness programme, with systems tested before inspection.",
     inclusions: [
       "Baseline assessment and prioritised gap report",
@@ -145,6 +180,7 @@ function TierDialog({ tier, onClose }) {
           className="btn btn--primary"
           href="#/contact"
           data-goto="enquiry"
+          data-interest={contactInterests[`tier${tier}`]}
         >
           Discuss this tier
           <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
@@ -160,6 +196,8 @@ function pathFromHash() {
   return (hash.startsWith("/") ? hash : `/${hash}`).replace(/\/+$/, "") || "/";
 }
 
+let cardHighlightTimer;
+
 function scrollToTarget(id) {
   const element = document.getElementById(id);
   if (!element) return;
@@ -171,7 +209,12 @@ function scrollToTarget(id) {
     block: "start",
   });
 
-  const focusable = element.querySelector("h1, h2, h3, input, button, a");
+  // Specialist cards are the focus target so the landing card highlights
+  // (see .spec-card:focus); fall back to the first heading/control otherwise.
+  const card = element.classList.contains("spec-card")
+    ? element
+    : element.querySelector(".spec-card");
+  const focusable = card ?? element.querySelector("h1, h2, h3, input, button, a");
   if (!focusable) return;
   if (
     !focusable.hasAttribute("tabindex") &&
@@ -179,7 +222,20 @@ function scrollToTarget(id) {
   ) {
     focusable.setAttribute("tabindex", "-1");
   }
-  window.setTimeout(() => focusable.focus({ preventScroll: true }), 450);
+  window.setTimeout(() => {
+    if (focusable.classList.contains("spec-card")) {
+      document
+        .querySelectorAll(".spec-card.is-targeted")
+        .forEach((card) => card.classList.remove("is-targeted"));
+      window.clearTimeout(cardHighlightTimer);
+      focusable.classList.add("is-targeted");
+      cardHighlightTimer = window.setTimeout(
+        () => focusable.classList.remove("is-targeted"),
+        3000,
+      );
+    }
+    focusable.focus({ preventScroll: true });
+  }, 450);
 }
 
 function BrandMotifs({ variant }) {
@@ -191,6 +247,500 @@ function BrandMotifs({ variant }) {
   );
 }
 
+function LegalRelated({ current }) {
+  const legalPages = [
+    {
+      key: "privacy",
+      href: "#/privacy",
+      label: "Privacy policy",
+      text: "How we handle personal information",
+    },
+    {
+      key: "terms",
+      href: "#/terms",
+      label: "Terms of use",
+      text: "The terms that govern use of this website",
+    },
+    {
+      key: "paia",
+      href: "#/paia",
+      label: "PAIA & POPIA",
+      text: "Access to information and information protection commitments",
+    },
+    {
+      key: "disclaimer",
+      href: "#/disclaimer",
+      label: "Disclaimer",
+      text: "What our advisory and training services do — and do not — guarantee",
+    },
+  ];
+  const related = legalPages.filter((page) => page.key !== current);
+
+  return (
+    <nav className="legal-related" aria-label="Other legal pages">
+      <h2>Other legal pages</h2>
+      <ul className="resource-links">
+        {related.map((page) => (
+          <li key={page.key}>
+            <a href={page.href}>
+              <span>
+                <strong>{page.label}</strong>
+                <span className="legal-related__text">{page.text}</span>
+              </span>
+              <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+function LegalPage({ id, active, legalKey, eyebrow, title, lead, children }) {
+  return (
+    <section className="page" id={id} hidden={!active}>
+      <header className="page-hero">
+        <div className="container">
+          <p className="eyebrow">{eyebrow}</p>
+          <h1>{title}</h1>
+          <p className="lead">{lead}</p>
+        </div>
+      </header>
+      <section className="section">
+        <div className="container container--narrow">
+          <div className="legal-prose">
+            <p className="legal-updated">Last updated: 10 December 2026</p>
+            {children}
+          </div>
+          <LegalRelated current={legalKey} />
+        </div>
+      </section>
+    </section>
+  );
+}
+
+function PrivacyPage({ active }) {
+  return (
+    <LegalPage
+      id="page-privacy"
+      legalKey="privacy"
+      active={active}
+      eyebrow="Legal · Privacy"
+      title={<>Your information, <span className="accent">handled plainly.</span></>}
+      lead="This policy explains what personal information Panta Healthcare Solutions collects through this website and our enquiries, why we use it, and the choices and rights you have under the Protection of Personal Information Act (POPIA)."
+    >
+      <h2>Who is responsible for your information</h2>
+      <p>
+        Panta Healthcare Solutions (&ldquo;Panta&rdquo;, &ldquo;we&rdquo; or &ldquo;us&rdquo;) is a South African healthcare
+        quality and compliance advisory practice based at 55 Marguerite Crescent, Naturena,
+        Johannesburg, Gauteng. You can contact us about privacy matters on{" "}
+        <a href="tel:+27827824413">082 782 4413</a>, on{" "}
+        <a href="tel:+27636859226">063 685 9226</a>, or by email at{" "}
+        <a href="mailto:pantahealthcaresolutions@gmail.com">pantahealthcaresolutions@gmail.com</a>.
+      </p>
+
+      <h2>What we collect</h2>
+      <p>Depending on how you interact with us, we may collect:</p>
+      <ul>
+        <li>
+          <strong>Contact details you give us</strong> — your name, practice or organisation,
+          email address and phone number when you enquire, book a consultation, contact us by
+          phone or email, or start an engagement.
+        </li>
+        <li>
+          <strong>Information about your enquiry or engagement</strong> — the service you are
+          interested in, your practice context, preferred dates or requirements, and the
+          correspondence between us.
+        </li>
+        <li>
+          <strong>Training and engagement records</strong> — for example attendance lists,
+          training assessments, plans and reports that a practice shares with us, or that we
+          agree to create with the practice, for the work itself.
+        </li>
+        <li>
+          <strong>Limited technical information</strong> — information needed to deliver and
+          secure this website, such as the type of device or browser used and pages visited,
+          which may be processed by our hosting and security providers.
+        </li>
+      </ul>
+      <div className="note-card">
+        <strong>Please do not send patient-identifiable information through this website.</strong>
+        Do not include patient names or other identifiable health information in enquiry forms
+        or unsolicited email. We only need enough information to respond to your enquiry. If a
+        specific engagement genuinely requires particular records, we will agree a secure way to
+        handle them first.
+      </div>
+
+      <h2>Why we use it</h2>
+      <ul>
+        <li>To respond to enquiries and arrange consultations.</li>
+        <li>To scope, provide and administer our advisory, implementation, training and quality improvement services.</li>
+        <li>To prepare proposals, agreements, invoices and related administration.</li>
+        <li>To keep records required by law, and to protect our rights and the security of this website.</li>
+        <li>To understand how the website is used and improve it.</li>
+      </ul>
+
+      <h2>Lawful basis for processing</h2>
+      <p>
+        Where POPIA requires a lawful basis, we rely on one or more of the following: your
+        consent (for example, the consent checkbox on the enquiry form, which you may withdraw);
+        steps taken at your request before an agreement, or performance of an agreement with
+        you or your practice; a legal obligation; or our legitimate interests, balanced against
+        your rights and freedoms.
+      </p>
+
+      <h2>Who we share it with</h2>
+      <p>
+        We share personal information only where necessary for the purposes above — for
+        example with service providers who help us operate this website and our communications,
+        professional advisers where needed, or a regulator, court or authority where the law
+        requires or permits it. Where a practice provides staff details for training or an
+        engagement, we use them for that agreed work.{" "}
+        <strong>We do not sell your personal information.</strong>
+      </p>
+
+      <h2>Cookies and similar technologies</h2>
+      <p>
+        This website does not currently use advertising or analytics cookies. Limited technical
+        processing may occur to deliver and secure the site and to load its fonts and content.
+        If non-essential tracking is ever introduced, we will update this policy and, where the
+        law requires it, ask for your permission first. Links to third-party websites are
+        provided for convenience; those websites have their own privacy policies.
+      </p>
+
+      <h2>How long we keep it, and security</h2>
+      <p>
+        We keep personal information only for as long as we need it for the purposes described
+        above or to meet legal obligations, after which it is deleted or archived securely. We
+        use reasonable technical and organisational safeguards and limit access to people who
+        need it for the work. No method of internet transmission or storage is completely
+        secure, so we cannot promise absolute security.
+      </p>
+
+      <h2>Your rights under POPIA</h2>
+      <p>
+        Subject to POPIA, you may request access to your personal information, ask us to correct
+        or delete it, object to particular processing, or withdraw consent where we rely on
+        consent. To exercise a right, contact us using the details above. We may need to verify
+        your identity, and we will respond within the period POPIA requires. Requests for access
+        to records more generally are explained on our{" "}
+        <a href="#/paia">PAIA and POPIA</a> page.
+      </p>
+
+      <h2>Complaints</h2>
+      <p>
+        Please contact us first if you have a concern about how we handle personal information,
+        and we will try to resolve it. If the matter remains unresolved, you may complain to the
+        Information Regulator (South Africa).
+      </p>
+
+      <h2>Changes to this policy</h2>
+      <p>
+        We may update this policy from time to time. The version on this page is the current
+        one, and the &ldquo;last updated&rdquo; date above shows when it last changed.
+      </p>
+    </LegalPage>
+  );
+}
+
+function TermsPage({ active }) {
+  return (
+    <LegalPage
+      id="page-terms"
+      legalKey="terms"
+      active={active}
+      eyebrow="Legal · Terms"
+      title={<>Terms of <span className="accent">use.</span></>}
+      lead="The rules for using this website. If we agree to provide services to your practice, the proposal or written agreement for that engagement governs the work and prevails over these website terms to the extent of any conflict."
+    >
+      <h2>Acceptance</h2>
+      <p>
+        By using this website you accept these terms. If you do not agree with them, please do
+        not use the website.
+      </p>
+
+      <h2>About this website</h2>
+      <p>
+        This website describes Panta&rsquo;s advisory, implementation support, training and
+        quality improvement services in general terms. The information on it is not an offer to
+        provide a service, and using the website or sending an enquiry does not by itself create
+        a client relationship. Any engagement is subject to scoping and confirmation, and fees
+        are confirmed case by case.
+      </p>
+
+      <h2>Accuracy and changes</h2>
+      <p>
+        We aim to keep website information accurate and current, but healthcare law, standards
+        and guidance change, and information may become out of date. Please check the official
+        source or relevant authority before acting on website information. We may change,
+        suspend or remove any part of this website at any time without notice.
+      </p>
+
+      <h2>No professional reliance</h2>
+      <p>
+        Website content is general information only. It is not legal, clinical or regulatory
+        advice for your specific practice or situation, and it does not replace professional
+        judgement, the applicable standards, or guidance from the relevant authority. Your
+        practice remains responsible for its own decisions and implementation. Please also read
+        our <a href="#/disclaimer">disclaimer</a>.
+      </p>
+
+      <h2>Intellectual property</h2>
+      <p>
+        The content, design and logo on this website belong to Panta or its licensors. You may
+        view and print pages for your own personal or internal evaluation. You may not copy,
+        reproduce, distribute, modify or frame website content, or use the Panta logo, without
+        our prior written permission. Other names and marks belong to their respective owners.
+      </p>
+
+      <h2>Acceptable use</h2>
+      <p>When using this website, you must not:</p>
+      <ul>
+        <li>use it unlawfully, fraudulently or in a misleading way, or impersonate another person or organisation;</li>
+        <li>attempt to disrupt the website&rsquo;s operation or security, or gain unauthorised access to it or to our systems;</li>
+        <li>submit false information, or information you are not entitled to share; or</li>
+        <li>include patient names or other identifiable health information in enquiry forms or unsolicited email.</li>
+      </ul>
+
+      <h2>External links</h2>
+      <p>
+        This website links to third-party websites, including government and professional-body
+        sites, for convenience. A link is not an endorsement. We do not control those websites
+        and are not responsible for their content, terms or privacy practices. Use them at your
+        own risk and subject to their terms.
+      </p>
+
+      <h2>Privacy</h2>
+      <p>
+        Your use of this website is also subject to our{" "}
+        <a href="#/privacy">privacy policy</a> and our{" "}
+        <a href="#/paia">PAIA and POPIA</a> commitments, which explain how we handle personal
+        information.
+      </p>
+
+      <h2>Liability</h2>
+      <p>
+        This website is provided &ldquo;as is&rdquo;, to the extent permitted by South African
+        law. Subject to that law, Panta is not liable for indirect or consequential loss arising
+        from use of, or inability to use, this website, or from reliance on its general
+        information. Nothing in these terms limits liability that cannot lawfully be limited,
+        or affects rights you may have under applicable law.
+      </p>
+
+      <h2>Governing law and contact</h2>
+      <p>
+        These terms are governed by the laws of South Africa. Questions about them can be sent
+        to <a href="mailto:pantahealthcaresolutions@gmail.com">pantahealthcaresolutions@gmail.com</a>{" "}
+        or addressed to Panta Healthcare Solutions, 55 Marguerite Crescent, Naturena,
+        Johannesburg, Gauteng, South Africa.
+      </p>
+    </LegalPage>
+  );
+}
+
+function PaiaPage({ active }) {
+  return (
+    <LegalPage
+      id="page-paia"
+      legalKey="paia"
+      active={active}
+      eyebrow="Legal · PAIA & POPIA"
+      title={<>Open about records. <span className="accent">Careful with information.</span></>}
+      lead="Panta Healthcare Solutions is committed to the Promotion of Access to Information Act 2 of 2000 (PAIA) and the Protection of Personal Information Act 4 of 2013 (POPIA): making information accessible to people who are entitled to it, and protecting personal information entrusted to us."
+    >
+      <h2>Our commitment</h2>
+      <p>
+        Healthcare practices work with sensitive records and real deadlines. The work we do
+        involves registers, policies, training records and correspondence — information that
+        must be accessible to the right people, and protected from everyone else. We support
+        PAIA&rsquo;s purpose of giving effect to the constitutional right of access to
+        information, and we process personal information in line with POPIA. You can read both
+        Acts on the South African government website:
+      </p>
+      <div className="cta-actions">
+        <a
+          className="btn btn--primary"
+          href="https://www.gov.za/documents/promotion-access-information-act"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Read the Promotion of Access to Information Act on gov.za (opens in a new tab)"
+        >
+          Read PAIA on gov.za
+          <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+        </a>
+        <a
+          className="btn btn--secondary"
+          href="https://www.gov.za/documents/protection-personal-information-act"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Read the Protection of Personal Information Act on gov.za (opens in a new tab)"
+        >
+          Read POPIA on gov.za
+          <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+        </a>
+      </div>
+
+      <h2>How we put POPIA into practice</h2>
+      <ul>
+        <li>
+          <strong>Accountability and openness</strong> — we are responsible for the personal
+          information we process, and we explain that processing in our{" "}
+          <a href="#/privacy">privacy policy</a>.
+        </li>
+        <li>
+          <strong>Lawful, minimal and purpose-specific</strong> — we collect only the personal
+          information needed for an enquiry, engagement or training activity, and use it for
+          that stated purpose.
+        </li>
+        <li>
+          <strong>Quality and security safeguards</strong> — we take reasonable steps to keep
+          information accurate, limit access to those who need it, keep it confidential, and
+          use reputable service providers.
+        </li>
+        <li>
+          <strong>Your participation</strong> — individuals may request access to, correction
+          of, or deletion of their personal information, and may object to particular
+          processing, subject to POPIA.
+        </li>
+        <li>
+          <strong>Confidentiality in practice engagements</strong> — we do not ask for
+          patient-identifiable information through this website or unsolicited email. Where an
+          engagement legitimately requires particular records, we agree what is needed and how
+          it will be handled securely before work starts.
+        </li>
+      </ul>
+      <p>
+        When a practice engages us, the practice remains responsible for its own patient
+        records and clinical decisions. Panta handles any information shared with us for the
+        agreed work in confidence, only for that work, and subject to the legal and
+        professional duties that apply to it.
+      </p>
+
+      <h2>Requesting access to records under PAIA</h2>
+      <p>
+        You may request access to a record held by Panta where PAIA entitles you to it. To help
+        us respond, please:
+      </p>
+      <ul>
+        <li>
+          put your request in writing (email or post, to the contact details below) and describe
+          the record you are requesting as clearly as you can, including the right you rely on
+          where PAIA requires one;
+        </li>
+        <li>
+          give us your contact details, and be prepared to verify your identity — or your
+          authority to act for someone else — where that is reasonably required; and
+        </li>
+        <li>
+          expect us to respond within the period PAIA requires. If access is granted, we will
+          provide the record in a reasonable manner, subject to PAIA. If it is refused, we will
+          give reasons as PAIA requires and explain the review or complaint options available.
+        </li>
+      </ul>
+      <p>
+        Our PAIA manual is available from Panta on request, where PAIA requires it to be made
+        available. Tell us what you need and we will point you to the current version.
+      </p>
+
+      <h2>Questions or complaints</h2>
+      <p>
+        Please raise PAIA or POPIA questions with us first, using the contact details below, and
+        we will try to resolve the matter. If it remains unresolved and you are entitled to do
+        so under PAIA or POPIA, you may complain to the Information Regulator (South Africa).
+      </p>
+
+      <h2>Contact us about PAIA or POPIA</h2>
+      <p>
+        Panta Healthcare Solutions, 55 Marguerite Crescent, Naturena, Johannesburg, Gauteng,
+        South Africa · <a href="tel:+27827824413">082 782 4413</a> ·{" "}
+        <a href="mailto:pantahealthcaresolutions@gmail.com">pantahealthcaresolutions@gmail.com</a>
+      </p>
+    </LegalPage>
+  );
+}
+
+function DisclaimerPage({ active }) {
+  return (
+    <LegalPage
+      id="page-disclaimer"
+      legalKey="disclaimer"
+      active={active}
+      eyebrow="Legal · Disclaimer"
+      title={<>Advice and support, <span className="accent">not a guarantee.</span></>}
+      lead="Panta provides advisory, implementation, training and quality improvement support. This page explains the limits of that support, and of the information on this website, before you rely on either."
+    >
+      <h2>What Panta does — and does not do</h2>
+      <p>
+        Panta Healthcare Solutions provides advisory and implementation support, training and
+        quality improvement services to healthcare practices and providers.{" "}
+        <strong>We are not a regulatory body, and we do not issue certification or
+        accreditation.</strong> We do not make inspection, registration, accreditation,
+        certification or continuing professional development recognition decisions. Those
+        decisions rest with the relevant authority or body.
+      </p>
+
+      <h2>No guaranteed outcomes</h2>
+      <div className="note-card note-card--gold">
+        <strong>We never guarantee inspection, accreditation or certification success.</strong>
+        Our work can help a practice understand where it stands, prioritise the gaps that matter
+        and build practical systems — but the outcome of any inspection, assessment or
+        application depends on the practice&rsquo;s implementation, evidence, staffing and
+        corrective action, and on the assessment of the relevant authority.
+      </div>
+      <p>
+        For the same reason, no engagement guarantees registration, a particular inspection
+        result, accreditation or certification, eligibility for any programme, or approval of a
+        specific training activity or CPD points. Standards, requirements and guidance also
+        change over time, and outcomes are assessed against the requirements that apply at the
+        time.
+      </p>
+
+      <h2>General information only</h2>
+      <p>
+        The content of this website is general information about healthcare quality, compliance
+        and training in South Africa. It is updated periodically, but it is not legal, clinical
+        or regulatory advice for your specific practice or situation, and it may not reflect the
+        latest law, standard or guidance. For a decision that matters, check the official source
+        or speak to the relevant authority or a suitably qualified adviser.
+      </p>
+
+      <h2>Responsibility remains with the practice</h2>
+      <p>
+        Practice owners, providers and managers remain responsible for patient care, clinical
+        decisions, staffing and competence, resources, and for adopting, implementing and
+        maintaining the systems they put in place. Recommendations and training only have
+        lasting effect when a practice owns and sustains them — which is why our work is built
+        around skills transfer, not dependency.
+      </p>
+
+      <h2>Scope and fees</h2>
+      <p>
+        Service descriptions on this website are summaries. The final scope, timeline and fees
+        of any engagement are confirmed case by case in a proposal or written agreement, and
+        those documents govern the work. See our <a href="#/terms">terms of use</a> for the
+        terms that govern use of this website.
+      </p>
+
+      <h2>External information and links</h2>
+      <p>
+        Links to government, regulator and other third-party websites are provided for
+        convenience and are not endorsements. We are not responsible for third-party content.
+        Where a summary on this website differs from an official source, the official source
+        prevails.
+      </p>
+
+      <h2>Accuracy</h2>
+      <p>
+        We aim to keep this website accurate, but we do not warrant that its content is complete
+        or always current, to the extent permitted by South African law. If you spot an error,
+        please tell us at{" "}
+        <a href="mailto:pantahealthcaresolutions@gmail.com">pantahealthcaresolutions@gmail.com</a>{" "}
+        and we will correct it.
+      </p>
+    </LegalPage>
+  );
+}
+
 export default function App() {
   const initialPath = pathFromHash();
   const [route, setRoute] = useState(routes[initialPath] ? initialPath : "/");
@@ -198,6 +748,7 @@ export default function App() {
   const [scrolled, setScrolled] = useState(window.scrollY > 8);
   const [headerCtaIsCall, setHeaderCtaIsCall] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [selectedInterest, setSelectedInterest] = useState("");
   const [formErrors, setFormErrors] = useState({});
   const [activeTier, setActiveTier] = useState(null);
   const [surveyEmail, setSurveyEmail] = useState("");
@@ -374,6 +925,21 @@ export default function App() {
     const element = event.target instanceof Element ? event.target : null;
     if (!element) return;
 
+    const interestLink = element.closest("[data-interest]");
+    if (interestLink) {
+      const interest = interestLink.getAttribute("data-interest");
+      if (interest) {
+        setSelectedInterest(interest);
+      } else {
+        // An empty data-interest marks the Services page consultation link:
+        // keep any specialist interest carried in from the navigation links,
+        // and fall back to "Other" when there is none.
+        setSelectedInterest((current) => current || contactInterests.unspecified);
+      }
+    } else if (element.closest('a[href="#/contact"]')) {
+      setSelectedInterest(contactInterests.unspecified);
+    }
+
     const goto = element.closest("[data-goto]");
     const tierLink = element.closest("[data-tier]");
     if (tierLink) {
@@ -388,6 +954,8 @@ export default function App() {
       const hash = href.startsWith("#") ? href.slice(1) : "";
       if (hash) {
         event.preventDefault();
+        setActiveTier(null);
+        goto.closest("details[open]")?.removeAttribute("open");
         const path = hash.startsWith("/") ? hash : `/${hash}`;
         const targetId = goto.getAttribute("data-goto");
         pendingTarget.current = targetId;
@@ -407,6 +975,7 @@ export default function App() {
       setActiveTier(null);
       closeMenu();
       routeLink.closest("details[open]")?.removeAttribute("open");
+      routeLink.closest(".nav-menu")?.querySelector("details[open]")?.removeAttribute("open");
     }
 
     if (
@@ -573,56 +1142,59 @@ export default function App() {
 
         <nav className="desktop-nav" aria-label="Primary">
           <a href="#/about" data-nav aria-current={route === "/about" ? "page" : undefined}>About</a>
-          <details className="nav-menu">
-            <summary>
-              Services <svg className="icon"><use href="#i-chev" /></svg>
-            </summary>
+          <div className="nav-menu">
+            <a href="#/services" data-nav aria-current={route === "/services" ? "page" : undefined}>Services</a>
+            <details className="nav-menu__details">
+              <summary aria-label="Open service shortcuts">
+                <svg className="icon" aria-hidden="true"><use href="#i-chev" /></svg>
+              </summary>
             <div className="dropdown">
               <div>
                 <p className="drop-label">Tiers</p>
                 <button className="dropdown-tier" type="button" data-tier="1"
-                  >Basic Readiness<span
+                  >T1 - Basic Readiness<span
                     >A clear baseline and prioritised plan</span
                   ></button
                 >
                 <button className="dropdown-tier" type="button" data-tier="2"
-                  >Standard Compliance<span
+                  >T2 - Standard Compliance<span
                     >Priority SOPs and hands-on implementation</span
                   ></button
                 >
                 <button className="dropdown-tier" type="button" data-tier="3"
-                  >Comprehensive Certification<span
+                  >T3 - Comprehensive Certification<span
                     >Mock inspection and readiness verification</span
                   ></button
                 >
               </div>
               <div>
                 <p className="drop-label">Specialist services</p>
-                <a href="#/services" data-goto="specialist"
+                <a href="#/services" data-goto="risk-assessment" data-interest={contactInterests.riskAssessment}
                   >Risk Assessment<span
                     >Six domains, register and ratings</span
                   ></a
                 >
-                <a href="#/services" data-goto="specialist"
+                <a href="#/services" data-goto="staff-training" data-interest={contactInterests.staffTraining}
                   >Staff Training<span>Customised training and continuing CPD</span></a
                 >
-                <a href="#/services" data-goto="specialist"
+                <a href="#/services" data-goto="quality-improvement" data-interest={contactInterests.qualityImprovement}
                   >Quality Improvement<span
                     >Four pillars for improvement that lasts</span
                   ></a
                 >
-                <a href="#/services" data-goto="ohs"
+                <a href="#/services" data-goto="ohs" data-interest={contactInterests.occupationalHealth}
                   >Occupational Health<span
                     >Medicals, certificates and OHS training</span
                   ></a
                 >
               </div>
             </div>
-          </details>
+            </details>
+          </div>
           <a href="#/approach" data-nav aria-current={route === "/approach" ? "page" : undefined}>Approach</a>
           <a href="#/why-panta" data-nav aria-current={route === "/why-panta" ? "page" : undefined}>Why Panta</a>
           <a href="#/survey" data-nav aria-current={route === "/survey" ? "page" : undefined}>Service feedback</a>
-          <a href="#/contact" data-nav aria-current={route === "/contact" ? "page" : undefined}>Contact</a>
+          <a href="#/contact" data-interest={contactInterests.unspecified} data-nav aria-current={route === "/contact" ? "page" : undefined}>Contact</a>
         </nav>
 
         <div className="header-actions">
@@ -630,6 +1202,7 @@ export default function App() {
             className="btn btn--primary btn--sm header-cta"
             href="#/contact"
             data-goto="enquiry"
+            data-interest={contactInterests.unspecified}
             ><span key={headerCtaIsCall ? "call" : "book"} className="header-cta__label">
               {headerCtaIsCall ? (
                 <>
@@ -682,25 +1255,28 @@ export default function App() {
       </div>
       <nav aria-label="Mobile">
         <a href="#/about">About</a>
+        <a href="#/services">Services</a>
         <details>
           <summary>
-            Services
+            Packages &amp; specialist services
             <svg className="icon" aria-hidden="true"><use href="#i-chev" /></svg>
           </summary>
           <div className="sub">
-            <button className="mobile-tier" type="button" data-tier="1">Basic Readiness</button>
-            <button className="mobile-tier" type="button" data-tier="2">Standard Compliance</button>
-            <button className="mobile-tier" type="button" data-tier="3">Comprehensive Certification</button>
-            <a href="#/services" data-goto="specialist">Risk Assessment</a>
-            <a href="#/services" data-goto="specialist">Staff Training</a>
-            <a href="#/services" data-goto="specialist">Quality Improvement</a>
-            <a href="#/services" data-goto="ohs">Occupational Health</a>
+            <p className="drop-label">Tiers</p>
+            <button className="mobile-tier" type="button" data-tier="1">T1 - Basic Readiness</button>
+            <button className="mobile-tier" type="button" data-tier="2">T2 - Standard Compliance</button>
+            <button className="mobile-tier" type="button" data-tier="3">T3 - Comprehensive Certification</button>
+            <p className="drop-label">Specialist services</p>
+            <a href="#/services" data-goto="risk-assessment" data-interest={contactInterests.riskAssessment}>Risk Assessment</a>
+            <a href="#/services" data-goto="staff-training" data-interest={contactInterests.staffTraining}>Staff Training</a>
+            <a href="#/services" data-goto="quality-improvement" data-interest={contactInterests.qualityImprovement}>Quality Improvement</a>
+            <a href="#/services" data-goto="ohs" data-interest={contactInterests.occupationalHealth}>Occupational Health</a>
           </div>
         </details>
         <a href="#/approach">Approach</a>
         <a href="#/why-panta">Why Panta</a>
         <a href="#/survey">Service feedback</a>
-        <a href="#/contact">Contact</a>
+        <a href="#/contact" data-interest={contactInterests.unspecified}>Contact</a>
       </nav>
       <div className="mobile-contact">
         <a href="tel:+27827824413">082 782 4413</a>
@@ -713,6 +1289,7 @@ export default function App() {
         className="btn btn--primary btn--block"
         href="#/contact"
         data-goto="enquiry"
+        data-interest={contactInterests.unspecified}
         >Book a consultation</a
       >
     </div>
@@ -736,7 +1313,7 @@ export default function App() {
               hands-on support from people who have worked inside the health sector.
             </p>
             <div className="hero-actions">
-              <a className="btn btn--primary" href="#/contact" data-goto="enquiry"
+              <a className="btn btn--primary" href="#/contact" data-goto="enquiry" data-interest={contactInterests.unspecified}
                 >Book a readiness consultation
                 <svg className="icon" aria-hidden="true">
                   <use href="#i-arrow" /></svg
@@ -1211,7 +1788,7 @@ export default function App() {
               — just an honest view of your practice and the next sensible step.
             </p>
             <div className="cta-actions">
-              <a className="btn btn--primary" href="#/contact" data-goto="enquiry"
+              <a className="btn btn--primary" href="#/contact" data-goto="enquiry" data-interest={contactInterests.unspecified}
                 >Book a consultation
                 <svg className="icon" aria-hidden="true">
                   <use href="#i-arrow" /></svg
@@ -1435,7 +2012,7 @@ export default function App() {
               would do next — and whether you need us at all.
             </p>
             <div className="cta-actions">
-              <a className="btn btn--primary" href="#/contact" data-goto="enquiry"
+              <a className="btn btn--primary" href="#/contact" data-goto="enquiry" data-interest={contactInterests.unspecified}
                 >Book a consultation
                 <svg className="icon" aria-hidden="true">
                   <use href="#i-arrow" /></svg
@@ -1629,6 +2206,7 @@ export default function App() {
                     className="btn btn--primary"
                     href="#/contact"
                     data-goto="enquiry"
+                    data-interest={contactInterests.tier1}
                     >Enquire about Tier 1
                     <svg className="icon" aria-hidden="true">
                       <use href="#i-arrow" /></svg
@@ -1703,6 +2281,7 @@ export default function App() {
                     className="btn btn--primary"
                     href="#/contact"
                     data-goto="enquiry"
+                    data-interest={contactInterests.tier2}
                     >Enquire about Tier 2
                     <svg className="icon" aria-hidden="true">
                       <use href="#i-arrow" /></svg
@@ -1770,6 +2349,7 @@ export default function App() {
                     className="btn btn--primary"
                     href="#/contact"
                     data-goto="enquiry"
+                    data-interest={contactInterests.tier3}
                     >Enquire about Tier 3
                     <svg className="icon" aria-hidden="true">
                       <use href="#i-arrow" /></svg
@@ -1794,7 +2374,7 @@ export default function App() {
               </p>
             </div>
             <div className="spec-grid">
-              <article className="spec-card">
+              <article className="spec-card" id="risk-assessment" tabIndex={-1}>
                 <h3>Risk Assessment</h3>
                 <p>
                   A structured assessment across six domains, with a risk
@@ -1833,7 +2413,7 @@ export default function App() {
                   </li>
                 </ul>
               </article>
-              <article className="spec-card">
+              <article className="spec-card" id="staff-training" tabIndex={-1}>
                 <h3>Staff Training &amp; Development</h3>
                 <p>
                   Continuous professional development and customised training
@@ -1878,7 +2458,7 @@ export default function App() {
                   </li>
                 </ul>
               </article>
-              <article className="spec-card">
+              <article className="spec-card" id="quality-improvement" tabIndex={-1}>
                 <h3>Quality Improvement Planning</h3>
                 <p>
                   A four-pillar improvement plan that gives the practice a
@@ -1907,7 +2487,7 @@ export default function App() {
                   </li>
                 </ul>
               </article>
-              <article className="spec-card" id="ohs">
+              <article className="spec-card" id="ohs" tabIndex={-1}>
                 <h3>Occupational Health Add-on</h3>
                 <p>
                   Support for practices running occupational health services,
@@ -1951,7 +2531,7 @@ export default function App() {
               one we can sell.
             </p>
             <div className="cta-actions">
-              <a className="btn btn--primary" href="#/contact" data-goto="enquiry"
+              <a className="btn btn--primary" href="#/contact" data-goto="enquiry" data-interest=""
                 >Book a readiness conversation
                 <svg className="icon" aria-hidden="true">
                   <use href="#i-arrow" /></svg
@@ -2191,7 +2771,7 @@ export default function App() {
               you what we see and what we would do next.
             </p>
             <div className="cta-actions">
-              <a className="btn btn--primary" href="#/contact" data-goto="enquiry"
+              <a className="btn btn--primary" href="#/contact" data-goto="enquiry" data-interest={contactInterests.unspecified}
                 >Book a consultation
                 <svg className="icon" aria-hidden="true">
                   <use href="#i-arrow" /></svg
@@ -2423,7 +3003,7 @@ export default function App() {
               in your stomach. We will start there.
             </p>
             <div className="cta-actions">
-              <a className="btn btn--primary" href="#/contact" data-goto="enquiry"
+              <a className="btn btn--primary" href="#/contact" data-goto="enquiry" data-interest={contactInterests.unspecified}
                 >Book a consultation
                 <svg className="icon" aria-hidden="true">
                   <use href="#i-arrow" /></svg
@@ -2576,20 +3156,31 @@ export default function App() {
                 </div>
                 <div className="field">
                   <label htmlFor="interest">What are you interested in?</label>
-                  <select id="interest" name="interest">
+                  <select
+                    id="interest"
+                    name="interest"
+                    value={selectedInterest}
+                    onChange={(event) => setSelectedInterest(event.target.value)}
+                  >
                     <option value="">Select an option</option>
-                    <option>Tier 1 — Basic Readiness</option>
-                    <option>
-                      Tier 2 — Standard Compliance &amp; Implementation
+                    <option value={contactInterests.tier1}>{contactInterests.tier1}</option>
+                    <option value={contactInterests.tier2}>{contactInterests.tier2}</option>
+                    <option value={contactInterests.tier3}>{contactInterests.tier3}</option>
+                    <option value={contactInterests.riskAssessment}>
+                      {contactInterests.riskAssessment}
                     </option>
-                    <option>
-                      Tier 3 — Comprehensive Certification Readiness
+                    <option value={contactInterests.staffTraining}>
+                      {contactInterests.staffTraining}
                     </option>
-                    <option>Risk Assessment</option>
-                    <option>Staff Training &amp; Development</option>
-                    <option>Quality Improvement Planning</option>
-                    <option>Occupational Health add-on</option>
-                    <option>Not sure yet</option>
+                    <option value={contactInterests.qualityImprovement}>
+                      {contactInterests.qualityImprovement}
+                    </option>
+                    <option value={contactInterests.occupationalHealth}>
+                      {contactInterests.occupationalHealth}
+                    </option>
+                    <option value={contactInterests.unspecified}>
+                      {contactInterests.unspecified}
+                    </option>
                   </select>
                 </div>
                 <div className="field">
@@ -2618,7 +3209,7 @@ export default function App() {
                   />
                   <span
                     >I agree that Panta may contact me about this enquiry. See
-                    the <a href="#/contact">privacy notice</a>.
+                    the <a href="#/privacy">privacy notice</a>.
                     <span id="consent-error" className="hint" hidden={!formErrors.consent}
                       >Please confirm consent.</span
                     ></span
@@ -2895,7 +3486,7 @@ export default function App() {
               current delivery scope.
             </div>
             <div className="cta-actions training-page-cta">
-              <a className="btn btn--primary" href="#/contact" data-goto="enquiry">
+              <a className="btn btn--primary" href="#/contact" data-goto="enquiry" data-interest={contactInterests.staffTraining}>
                 Ask about a programme
                 <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
               </a>
@@ -3025,7 +3616,7 @@ export default function App() {
               </li>
             </ul>
             <div className="cta-actions training-page-cta">
-              <a className="btn btn--primary" href="#/contact" data-goto="enquiry">
+              <a className="btn btn--primary" href="#/contact" data-goto="enquiry" data-interest={contactInterests.staffTraining}>
                 Discuss CPD for your team
                 <svg className="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
               </a>
@@ -3034,6 +3625,10 @@ export default function App() {
           </div>
         </section>
       </section>
+      <PrivacyPage active={route === "/privacy"} />
+      <TermsPage active={route === "/terms"} />
+      <PaiaPage active={route === "/paia"} />
+      <DisclaimerPage active={route === "/disclaimer"} />
     </main>
     <footer className="footer">
       <div className="container">
@@ -3067,10 +3662,10 @@ export default function App() {
             <button className="footer-tier" type="button" data-tier="1">Basic Readiness</button>
             <button className="footer-tier" type="button" data-tier="2">Standard Compliance</button>
             <button className="footer-tier" type="button" data-tier="3">Comprehensive Certification</button>
-            <a href="#/services" data-goto="specialist">Risk Assessment</a>
-            <a href="#/services" data-goto="specialist">Staff Training</a>
-            <a href="#/services" data-goto="specialist">Quality Improvement</a>
-            <a href="#/services" data-goto="ohs">Occupational Health</a>
+            <a href="#/services" data-goto="risk-assessment" data-interest={contactInterests.riskAssessment}>Risk Assessment</a>
+            <a href="#/services" data-goto="staff-training" data-interest={contactInterests.staffTraining}>Staff Training</a>
+            <a href="#/services" data-goto="quality-improvement" data-interest={contactInterests.qualityImprovement}>Quality Improvement</a>
+            <a href="#/services" data-goto="ohs" data-interest={contactInterests.occupationalHealth}>Occupational Health</a>
           </div>
           <div>
             <h3>Company</h3>
@@ -3078,8 +3673,8 @@ export default function App() {
             <a href="#/approach">Our approach</a>
             <a href="#/why-panta">Why Panta</a>
             <a href="#/survey">Service feedback</a>
-            <a href="#/contact">Contact</a>
-            <a href="#/contact" data-goto="enquiry">Book a consultation</a>
+            <a href="#/contact" data-interest={contactInterests.unspecified}>Contact</a>
+            <a href="#/contact" data-goto="enquiry" data-interest={contactInterests.unspecified}>Book a consultation</a>
           </div>
           <div>
             <h3>Contact</h3>
@@ -3097,10 +3692,10 @@ export default function App() {
         <div className="footer-legal">
           <span>© 2026 Panta Healthcare Solutions. All rights reserved.</span>
           <span>
-            <a href="#/contact">Privacy</a>
-            <a href="#/contact">Terms</a>
-            <a href="#/contact">PAIA</a>
-            <a href="#/contact">Disclaimer</a>
+            <a href="#/privacy" aria-current={route === "/privacy" ? "page" : undefined}>Privacy</a>
+            <a href="#/terms" aria-current={route === "/terms" ? "page" : undefined}>Terms</a>
+            <a href="#/paia" aria-current={route === "/paia" ? "page" : undefined}>PAIA</a>
+            <a href="#/disclaimer" aria-current={route === "/disclaimer" ? "page" : undefined}>Disclaimer</a>
           </span>
         </div>
         <p className="footer-disclaimer">
@@ -3119,7 +3714,7 @@ export default function App() {
         ><svg className="icon" aria-hidden="true"><use href="#i-phone" /></svg
         >&nbsp;Call</a
       >
-      <a className="book" href="#/contact" data-goto="enquiry"
+      <a className="book" href="#/contact" data-goto="enquiry" data-interest={contactInterests.unspecified}
         >Book a consultation</a
       >
     </div>
