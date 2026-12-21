@@ -1,17 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import pantaLogo from "../mockup/panta_logo.svg";
+import GalleryPage from "./components/GalleryPage.jsx";
+import ShapesTestPage from "./components/ShapesTestPage.jsx";
+import { HERO_VARIANT_PRESET, SHAPE_STUDIES } from "./shapePresets.js";
 
 const routes = {
   "/": {
     page: "page-home",
     title:
-      "Healthcare Compliance & Inspection Readiness — Panta Healthcare Solutions",
+      "Healthcare Service Compliance & Inspection Readiness — Panta Healthcare & Quality Solutions",
     description:
       "Panta helps South African healthcare practices and providers become inspection-ready and sustain quality care through practical compliance, training and quality improvement.",
   },
   "/about": {
     page: "page-about",
-    title: "About Panta Healthcare Solutions — Healthcare Compliance Advisory",
+    title: "About Panta Healthcare & Quality Solutions — Healthcare Service Compliance Advisory",
     description:
       "Established in 2022 in Johannesburg, Panta brings 30+ years of healthcare quality leadership to practices that need practical compliance support.",
   },
@@ -23,63 +26,75 @@ const routes = {
   },
   "/approach": {
     page: "page-approach",
-    title: "Our Six-Phase Compliance Approach — Panta Healthcare Solutions",
+    title: "Our Six-Phase Compliance Approach — Panta Healthcare & Quality Solutions",
     description:
       "From discovery to verified readiness: how Panta builds compliance systems that survive inspection and daily practice.",
   },
   "/why-panta": {
     page: "page-why",
-    title: "Why Choose Panta — Practical, Honest Healthcare Compliance",
+    title: "Why Choose Panta — Practical, Honest Healthcare Service Compliance",
     description:
       "Operator experience, practice-specific systems and hands-on implementation. See why healthcare practices keep Panta on call.",
   },
   "/contact": {
     page: "page-contact",
-    title: "Contact & Book a Consultation — Panta Healthcare Solutions",
+    title: "Contact & Book a Consultation — Panta Healthcare & Quality Solutions",
     description:
       "Book a 30-minute readiness consultation with Panta. Call 082 782 4413 or email pantahealthcaresolutions@gmail.com.",
   },
   "/survey": {
     page: "page-survey",
-    title: "Service Feedback — Panta Healthcare Solutions",
+    title: "Service Feedback — Panta Healthcare & Quality Solutions",
     description:
-      "Share feedback about your Panta Healthcare Solutions service experience and help us sustain quality healthcare.",
+      "Share feedback about your Panta Healthcare & Quality Solutions service experience and help us sustain quality healthcare.",
   },
   "/training": {
     page: "page-training",
-    title: "QCTO Training Programmes — Panta Healthcare Solutions",
+    title: "QCTO Training Programmes — Panta Healthcare & Quality Solutions",
     description:
       "Explore Panta's health and safety assistance, occupational health and safety officer, and home-based care training programmes.",
   },
   "/continuing-development": {
     page: "page-continuing-development",
-    title: "Continuing Development & CPD — Panta Healthcare Solutions",
+    title: "Continuing Development & CPD — Panta Healthcare & Quality Solutions",
     description:
       "Discover practical continuing professional development ideas for healthcare teams, with guidance to check current HPCSA requirements.",
   },
   "/privacy": {
     page: "page-privacy",
-    title: "Privacy Policy & POPIA — Panta Healthcare Solutions",
+    title: "Privacy Policy & POPIA — Panta Healthcare & Quality Solutions",
     description:
-      "How Panta Healthcare Solutions collects, uses, shares and protects personal information, and the rights you have under POPIA.",
+      "How Panta Healthcare & Quality Solutions collects, uses, shares and protects personal information, and the rights you have under POPIA.",
   },
   "/terms": {
     page: "page-terms",
-    title: "Terms of Use — Panta Healthcare Solutions",
+    title: "Terms of Use — Panta Healthcare & Quality Solutions",
     description:
-      "The terms governing use of the Panta Healthcare Solutions website, including acceptable use, intellectual property and external links.",
+      "The terms governing use of the Panta Healthcare & Quality Solutions website, including acceptable use, intellectual property and external links.",
   },
   "/paia": {
     page: "page-paia",
-    title: "PAIA & POPIA — Access to Information — Panta Healthcare Solutions",
+    title: "PAIA & POPIA — Access to Information — Panta Healthcare & Quality Solutions",
     description:
       "Panta's commitment to the Promotion of Access to Information Act (PAIA) and the Protection of Personal Information Act (POPIA), and how to request access to records.",
   },
   "/disclaimer": {
     page: "page-disclaimer",
-    title: "Disclaimer — Panta Healthcare Solutions",
+    title: "Disclaimer — Panta Healthcare & Quality Solutions",
     description:
       "Panta provides advisory, training and quality improvement support. Inspection, accreditation and certification outcomes are not guaranteed and remain with the relevant authority.",
+  },
+  "/gallery": {
+    page: "page-gallery",
+    title: "Gallery — Panta Healthcare & Quality Solutions",
+    description:
+      "Explore photos of healthcare inspection readiness, clinical governance reviews, staff training and compliant practice environments.",
+  },
+  "/shapes-test": {
+    page: "page-shapes-test",
+    title: "Vector Shapes Test Lab — Panta Healthcare & Quality Solutions",
+    description:
+      "Design test page for exploring triangles and diagonally rotated rectangle vector shapes.",
   },
 };
 
@@ -239,10 +254,19 @@ function scrollToTarget(id) {
 }
 
 function BrandMotifs({ variant }) {
+  const presetId = HERO_VARIANT_PRESET[variant] ?? SHAPE_STUDIES[0].id;
+  const preset =
+    SHAPE_STUDIES.find((study) => study.id === presetId) ?? SHAPE_STUDIES[0];
+
   return (
     <div className={`brand-motifs brand-motifs--${variant}`} aria-hidden="true">
-      <span className="brand-motifs__wedge" data-parallax="1" />
-      <span className="brand-motifs__band" data-parallax="-0.6" />
+      {preset.shapes.map((shape, index) => (
+        <span
+          key={`${preset.id}-${index}`}
+          className={`shape-item shape-item--${shape.kind} shape-tone--${shape.tone}`}
+          style={shape.style}
+        />
+      ))}
     </div>
   );
 }
@@ -327,11 +351,11 @@ function PrivacyPage({ active }) {
       active={active}
       eyebrow="Legal · Privacy"
       title={<>Your information, <span className="accent">handled plainly.</span></>}
-      lead="This policy explains what personal information Panta Healthcare Solutions collects through this website and our enquiries, why we use it, and the choices and rights you have under the Protection of Personal Information Act (POPIA)."
+      lead="This policy explains what personal information Panta Healthcare & Quality Solutions collects through this website and our enquiries, why we use it, and the choices and rights you have under the Protection of Personal Information Act (POPIA)."
     >
       <h2>Who is responsible for your information</h2>
       <p>
-        Panta Healthcare Solutions (&ldquo;Panta&rdquo;, &ldquo;we&rdquo; or &ldquo;us&rdquo;) is a South African healthcare
+        Panta Healthcare & Quality Solutions (&ldquo;Panta&rdquo;, &ldquo;we&rdquo; or &ldquo;us&rdquo;) is a South African healthcare
         quality and compliance advisory practice based at 55 Marguerite Crescent, Naturena,
         Johannesburg, Gauteng. You can contact us about privacy matters on{" "}
         <a href="tel:+27827824413">082 782 4413</a>, on{" "}
@@ -531,7 +555,7 @@ function TermsPage({ active }) {
       <p>
         These terms are governed by the laws of South Africa. Questions about them can be sent
         to <a href="mailto:pantahealthcaresolutions@gmail.com">pantahealthcaresolutions@gmail.com</a>{" "}
-        or addressed to Panta Healthcare Solutions, 55 Marguerite Crescent, Naturena,
+        or addressed to Panta Healthcare & Quality Solutions, 55 Marguerite Crescent, Naturena,
         Johannesburg, Gauteng, South Africa.
       </p>
     </LegalPage>
@@ -546,7 +570,7 @@ function PaiaPage({ active }) {
       active={active}
       eyebrow="Legal · PAIA & POPIA"
       title={<>Open about records. <span className="accent">Careful with information.</span></>}
-      lead="Panta Healthcare Solutions is committed to the Promotion of Access to Information Act 2 of 2000 (PAIA) and the Protection of Personal Information Act 4 of 2013 (POPIA): making information accessible to people who are entitled to it, and protecting personal information entrusted to us."
+      lead="Panta Healthcare & Quality Solutions is committed to the Promotion of Access to Information Act 2 of 2000 (PAIA) and the Protection of Personal Information Act 4 of 2013 (POPIA): making information accessible to people who are entitled to it, and protecting personal information entrusted to us."
     >
       <h2>Our commitment</h2>
       <p>
@@ -651,7 +675,7 @@ function PaiaPage({ active }) {
 
       <h2>Contact us about PAIA or POPIA</h2>
       <p>
-        Panta Healthcare Solutions, 55 Marguerite Crescent, Naturena, Johannesburg, Gauteng,
+        Panta Healthcare & Quality Solutions, 55 Marguerite Crescent, Naturena, Johannesburg, Gauteng,
         South Africa · <a href="tel:+27827824413">082 782 4413</a> ·{" "}
         <a href="mailto:pantahealthcaresolutions@gmail.com">pantahealthcaresolutions@gmail.com</a>
       </p>
@@ -671,7 +695,7 @@ function DisclaimerPage({ active }) {
     >
       <h2>What Panta does — and does not do</h2>
       <p>
-        Panta Healthcare Solutions provides advisory and implementation support, training and
+        Panta Healthcare & Quality Solutions provides advisory and implementation support, training and
         quality improvement services to healthcare practices and providers.{" "}
         <strong>We are not a regulatory body, and we do not issue certification or
         accreditation.</strong> We do not make inspection, registration, accreditation,
@@ -1120,11 +1144,11 @@ export default function App() {
     </svg>
 
     <header className={`site-header${scrolled ? " scrolled" : ""}`} id="siteHeader">
-      <div className="container header-inner">
+      <div className="container-fluid px-4 header-inner">
         <a
           className="brand"
           href="#/"
-          aria-label="Panta Healthcare Solutions — home"
+          aria-label="Panta Healthcare & Quality Solutions — home"
         >
           <img
             src={pantaLogo}
@@ -1134,8 +1158,8 @@ export default function App() {
           />
 
           <span className="brand-word"
-            >Panta Healthcare Solutions<small
-              >Health Quality Standards</small
+            >Panta Healthcare & Quality Solutions<small
+              >Excellence in Health Quality Standards</small
             ></span
           >
         </a>
@@ -1193,6 +1217,7 @@ export default function App() {
           </div>
           <a href="#/approach" data-nav aria-current={route === "/approach" ? "page" : undefined}>Approach</a>
           <a href="#/why-panta" data-nav aria-current={route === "/why-panta" ? "page" : undefined}>Why Panta</a>
+          <a href="#/gallery" data-nav aria-current={route === "/gallery" ? "page" : undefined}>Gallery</a>
           <a href="#/survey" data-nav aria-current={route === "/survey" ? "page" : undefined}>Service feedback</a>
           <a href="#/contact" data-interest={contactInterests.unspecified} data-nav aria-current={route === "/contact" ? "page" : undefined}>Contact</a>
         </nav>
@@ -1234,7 +1259,7 @@ export default function App() {
         <a
           className="brand"
           href="#/"
-          aria-label="Panta Healthcare Solutions — home"
+          aria-label="Panta Healthcare & Quality Solutions — home"
         >
           <img
             src={pantaLogo}
@@ -1244,8 +1269,8 @@ export default function App() {
           />
 
           <span className="brand-word"
-            >Panta Healthcare Solutions<small
-              >Health Quality Standards</small
+            >Panta Healthcare & Quality Solutions<small
+              >Excellence in Health Quality Standards</small
             ></span
           >
         </a>
@@ -1275,6 +1300,7 @@ export default function App() {
         </details>
         <a href="#/approach">Approach</a>
         <a href="#/why-panta">Why Panta</a>
+        <a href="#/gallery">Gallery</a>
         <a href="#/survey">Service feedback</a>
         <a href="#/contact" data-interest={contactInterests.unspecified}>Contact</a>
       </nav>
@@ -1300,7 +1326,7 @@ export default function App() {
           <BrandMotifs variant="home" />
           <div className="container hero-content">
             <p className="eyebrow eyebrow--light">
-              Healthcare compliance advisory · South Africa
+              Healthcare service compliance advisory · South Africa
             </p>
             <h1>
               Health quality standards should be <span>non-negotiable.</span>
@@ -1380,8 +1406,8 @@ export default function App() {
               </h2>
               <img
                 className="circle-photo"
-                src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=80"
-                alt="Practice manager reviewing compliance documents with a colleague"
+                src="https://images.pexels.com/photos/5452228/pexels-photo-5452228.jpeg?auto=compress&cs=tinysrgb&w=900"
+                alt="Clinical team reviewing healthcare compliance records and medicines together"
                 width="280"
                 height="280"
                 loading="lazy"
@@ -1410,6 +1436,45 @@ export default function App() {
                 <svg className="icon" aria-hidden="true">
                   <use href="#i-arrow" /></svg
               ></a>
+
+              <div className="commitments-row">
+                {[
+                  {
+                    title: "Integrity over easy answers",
+                    text: "Honest readiness feedback — never a comfortable report that fails at inspection.",
+                    img: "https://images.pexels.com/photos/5722160/pexels-photo-5722160.jpeg?auto=compress&cs=tinysrgb&w=600",
+                    alt: "Clinicians reviewing an inspection checklist",
+                  },
+                  {
+                    title: "Evidence over intention",
+                    text: "Records, registers and routines that prove the work is happening.",
+                    img: "https://images.pexels.com/photos/6129444/pexels-photo-6129444.jpeg?auto=compress&cs=tinysrgb&w=600",
+                    alt: "Doctor auditing clinical compliance documentation",
+                  },
+                  {
+                    title: "Partnership over handover",
+                    text: "Hands-on coaching for the people who use the system every day.",
+                    img: "https://images.pexels.com/photos/35645527/pexels-photo-35645527.jpeg?auto=compress&cs=tinysrgb&w=600",
+                    alt: "Healthcare staff practising clinical procedures together",
+                  },
+                  {
+                    title: "Improvement over compliance theatre",
+                    text: "Quality systems that keep working long after the visit.",
+                    img: "https://images.pexels.com/photos/8460095/pexels-photo-8460095.jpeg?auto=compress&cs=tinysrgb&w=600",
+                    alt: "Accredited medical consultation room",
+                  },
+                ].map((item) => (
+                  <article className="commitment-thumb-card" key={item.title}>
+                    <div className="commitment-thumb-card__media">
+                      <img src={item.img} alt={item.alt} loading="lazy" />
+                    </div>
+                    <div className="commitment-thumb-card__body">
+                      <h4>{item.title}</h4>
+                      <p>{item.text}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -1802,7 +1867,13 @@ export default function App() {
       </section>
 
       <section className="page" id="page-about" hidden={route !== "/about"}>
-        <header className="page-hero">
+        <header
+          className="page-hero page-hero--with-image"
+          style={{
+            "--hero-image":
+              'url("https://images.pexels.com/photos/6129444/pexels-photo-6129444.jpeg?auto=compress&cs=tinysrgb&w=1600")',
+          }}
+        >
           <BrandMotifs variant="about" />
           <div className="container">
             <p className="eyebrow">About Panta</p>
@@ -1811,7 +1882,7 @@ export default function App() {
               <span className="accent">provable care.</span>
             </h1>
             <p className="lead">
-              Panta Healthcare Solutions is a South African healthcare quality
+              Panta Healthcare & Quality Solutions is a South African healthcare quality
               partner supporting practices and providers across the sector to
               meet applicable standards and sustain safe, person-centred care.
             </p>
@@ -2023,7 +2094,13 @@ export default function App() {
         </section>
       </section>
       <section className="page" id="page-services" hidden={route !== "/services"}>
-        <header className="page-hero page-hero--teal">
+        <header
+          className="page-hero page-hero--teal page-hero--with-image"
+          style={{
+            "--hero-image":
+              'url("https://images.pexels.com/photos/8460095/pexels-photo-8460095.jpeg?auto=compress&cs=tinysrgb&w=1600")',
+          }}
+        >
           <BrandMotifs variant="services" />
           <div className="container">
             <p className="eyebrow">Services</p>
@@ -2544,7 +2621,13 @@ export default function App() {
         </section>
       </section>
       <section className="page" id="page-approach" hidden={route !== "/approach"}>
-        <header className="page-hero">
+        <header
+          className="page-hero page-hero--with-image"
+          style={{
+            "--hero-image":
+              'url("https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=1600&q=80")',
+          }}
+        >
           <BrandMotifs variant="approach" />
           <div className="container">
             <p className="eyebrow">Our approach</p>
@@ -2782,7 +2865,13 @@ export default function App() {
         </section>
       </section>
       <section className="page" id="page-why" hidden={route !== "/why-panta"}>
-        <header className="page-hero page-hero--teal">
+        <header
+          className="page-hero page-hero--teal page-hero--with-image"
+          style={{
+            "--hero-image":
+              'url("https://images.pexels.com/photos/5722160/pexels-photo-5722160.jpeg?auto=compress&cs=tinysrgb&w=1600")',
+          }}
+        >
           <BrandMotifs variant="why" />
           <div className="container">
             <p className="eyebrow">Why Panta</p>
@@ -3014,7 +3103,13 @@ export default function App() {
         </section>
       </section>
       <section className="page" id="page-contact" hidden={route !== "/contact"}>
-        <header className="page-hero">
+        <header
+          className="page-hero page-hero--with-image"
+          style={{
+            "--hero-image":
+              'url("https://images.pexels.com/photos/6809658/pexels-photo-6809658.jpeg?auto=compress&cs=tinysrgb&w=1600")',
+          }}
+        >
           <BrandMotifs variant="contact" />
           <div className="container">
             <p className="eyebrow">Contact</p>
@@ -3278,7 +3373,14 @@ export default function App() {
         </section>
       </section>
       <section className="page" id="page-survey" hidden={route !== "/survey"}>
-        <header className="page-hero page-hero--teal">
+        <header
+          className="page-hero page-hero--teal page-hero--with-image"
+          style={{
+            "--hero-image":
+              'url("https://images.pexels.com/photos/7578797/pexels-photo-7578797.jpeg?auto=compress&cs=tinysrgb&w=1600")',
+          }}
+        >
+          <BrandMotifs variant="survey" />
           <div className="container">
             <p className="eyebrow">Service feedback</p>
             <h1>
@@ -3404,7 +3506,14 @@ export default function App() {
         </section>
       </section>
       <section className="page" id="page-training" hidden={route !== "/training"}>
-        <header className="page-hero page-hero--teal">
+        <header
+          className="page-hero page-hero--teal page-hero--with-image"
+          style={{
+            "--hero-image":
+              'url("https://images.pexels.com/photos/35645527/pexels-photo-35645527.jpeg?auto=compress&cs=tinysrgb&w=1600")',
+          }}
+        >
+          <BrandMotifs variant="training" />
           <div className="container">
             <p className="eyebrow">QCTO-approved training</p>
             <h1>
@@ -3502,7 +3611,14 @@ export default function App() {
         id="page-continuing-development"
         hidden={route !== "/continuing-development"}
       >
-        <header className="page-hero page-hero--teal">
+        <header
+          className="page-hero page-hero--teal page-hero--with-image"
+          style={{
+            "--hero-image":
+              'url("https://images.pexels.com/photos/8761667/pexels-photo-8761667.jpeg?auto=compress&cs=tinysrgb&w=1600")',
+          }}
+        >
+          <BrandMotifs variant="cpd" />
           <div className="container">
             <p className="eyebrow">Continuing development</p>
             <h1>
@@ -3625,6 +3741,8 @@ export default function App() {
           </div>
         </section>
       </section>
+      <GalleryPage active={route === "/gallery"} BrandMotifs={BrandMotifs} />
+      <ShapesTestPage active={route === "/shapes-test"} />
       <PrivacyPage active={route === "/privacy"} />
       <TermsPage active={route === "/terms"} />
       <PaiaPage active={route === "/paia"} />
@@ -3638,7 +3756,7 @@ export default function App() {
               className="brand"
               style={{"display": "grid", "justifyContent": "center", "textAlign": "center"}}
               href="#/"
-              aria-label="Panta Healthcare Solutions — home"
+              aria-label="Panta Healthcare & Quality Solutions — home"
             >
               <img
                 src={pantaLogo}
@@ -3646,8 +3764,8 @@ export default function App() {
                 alt="panta healthcare solutions"
               />
               <span className="brand-word"
-                >Panta Healthcare Solutions<small
-                  >Health Quality Standards</small
+                >Panta Healthcare & Quality Solutions<small
+                  >Excellence in Health Quality Standards</small
                 ></span
               >
             </a>
@@ -3672,7 +3790,9 @@ export default function App() {
             <a href="#/about">About Panta</a>
             <a href="#/approach">Our approach</a>
             <a href="#/why-panta">Why Panta</a>
+            <a href="#/gallery">Gallery</a>
             <a href="#/survey">Service feedback</a>
+            <a href="#/shapes-test">Shapes test lab</a>
             <a href="#/contact" data-interest={contactInterests.unspecified}>Contact</a>
             <a href="#/contact" data-goto="enquiry" data-interest={contactInterests.unspecified}>Book a consultation</a>
           </div>
@@ -3690,7 +3810,7 @@ export default function App() {
           </div>
         </div>
         <div className="footer-legal">
-          <span>© 2026 Panta Healthcare Solutions. All rights reserved.</span>
+          <span>© 2026 Panta Healthcare & Quality Solutions. All rights reserved.</span>
           <span>
             <a href="#/privacy" aria-current={route === "/privacy" ? "page" : undefined}>Privacy</a>
             <a href="#/terms" aria-current={route === "/terms" ? "page" : undefined}>Terms</a>
@@ -3699,7 +3819,7 @@ export default function App() {
           </span>
         </div>
         <p className="footer-disclaimer">
-          Panta Healthcare Solutions provides advisory, training and quality
+          Panta Healthcare & Quality Solutions provides advisory, training and quality
           improvement services. We do not issue certification or accreditation,
           and we are not a regulatory body. Client outcomes depend on
           implementation within the practice.
