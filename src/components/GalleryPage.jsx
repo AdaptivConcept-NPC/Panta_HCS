@@ -2,9 +2,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import exclusionsConfig from "../assets/gallery/exclusions.json";
 
 const galleryModules = import.meta.glob(
-  "../assets/gallery/**/*.{png,jpg,jpeg,webp,gif,svg,avif}",
+  "../assets/gallery/**/*.{png,jpg,jpeg,webp,gif,svg,avif,mp4,webm,mov,m4v,ogg}",
   { eager: true, import: "default" },
 );
+
+const VIDEO_EXT_RE = /\.(mp4|webm|mov|m4v|ogg)$/i;
 
 const HERO_IMAGE =
   "https://images.pexels.com/photos/5452193/pexels-photo-5452193.jpeg?auto=compress&cs=tinysrgb&w=1600";
@@ -78,6 +80,7 @@ function loadGalleryItems() {
       id: relativePath,
       src,
       fileName,
+      mediaType: VIDEO_EXT_RE.test(fileName) ? "video" : "image",
       title: formatLabel(fileName),
       folderKey: folderPath || "__root__",
       folderLabel: folderPath
@@ -90,6 +93,100 @@ function loadGalleryItems() {
   }
 
   return items.sort((a, b) => a.id.localeCompare(b.id));
+}
+
+const PREVIEW_DURATION_MS = 3500;
+
+function GalleryCard({ item, onOpen }) {
+  const videoRef = useRef(null);
+  const timerRef = useRef(null);
+  const [isPreviewing, setIsPreviewing] = useState(false);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  function startPreview() {
+    if (item.mediaType !== "video") return;
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    video.muted = true;
+    video.currentTime = 0;
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(() => {});
+    }
+    setIsPreviewing(true);
+
+    timerRef.current = window.setTimeout(() => {
+      video.pause();
+      setIsPreviewing(false);
+    }, PREVIEW_DURATION_MS);
+  }
+
+  function stopPreview() {
+    if (item.mediaType !== "video") return;
+    if (timerRef.current) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    const video = videoRef.current;
+    if (video) {
+      video.pause();
+      video.currentTime = 0;
+    }
+    setIsPreviewing(false);
+  }
+
+  return (
+    <button
+      type="button"
+      className={`gallery-card${isPreviewing ? " is-previewing" : ""}`}
+      onClick={() => {
+        stopPreview();
+        onOpen(item.id);
+      }}
+      onMouseEnter={startPreview}
+      onMouseLeave={stopPreview}
+      onFocus={startPreview}
+      onBlur={stopPreview}
+      aria-label={`View ${item.title} in lightbox`}
+    >
+      <div className="gallery-card__media">
+        {item.mediaType === "video" ? (
+          <>
+            <video
+              ref={videoRef}
+              src={item.src}
+              muted
+              playsInline
+              preload="metadata"
+              aria-hidden="true"
+            />
+            <span className="gallery-card__badge">Video</span>
+            <span className="gallery-card__play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5.5v13l11-6.5z" />
+              </svg>
+            </span>
+          </>
+        ) : (
+          <img src={item.src} alt={item.title} loading="lazy" />
+        )}
+        <span className="gallery-card__zoom" aria-hidden="true">
+          {item.mediaType === "video" ? "Play" : "Expand"}
+        </span>
+      </div>
+      <div className="gallery-card__meta">
+        <strong>{item.title}</strong>
+        <span>{item.folderLabel}</span>
+      </div>
+    </button>
+  );
 }
 
 export default function GalleryPage({ active, BrandMotifs }) {
@@ -237,35 +334,18 @@ export default function GalleryPage({ active, BrandMotifs }) {
                       <h2 className="h3">{group.label}</h2>
                       <span className="gallery-group__count">
                         {group.items.length}{" "}
-                        {group.items.length === 1 ? "photo" : "photos"}
+                        {group.items.length === 1 ? "item" : "items"}
                       </span>
                     </div>
                   )}
 
                   <div className="gallery-grid">
                     {group.items.map((item) => (
-                      <button
+                      <GalleryCard
                         key={item.id}
-                        type="button"
-                        className="gallery-card"
-                        onClick={() => openItem(item.id)}
-                        aria-label={`View ${item.title} in lightbox`}
-                      >
-                        <div className="gallery-card__media">
-                          <img
-                            src={item.src}
-                            alt={item.title}
-                            loading="lazy"
-                          />
-                          <span className="gallery-card__zoom" aria-hidden="true">
-                            Expand
-                          </span>
-                        </div>
-                        <div className="gallery-card__meta">
-                          <strong>{item.title}</strong>
-                          <span>{item.folderLabel}</span>
-                        </div>
-                      </button>
+                        item={item}
+                        onOpen={openItem}
+                      />
                     ))}
                   </div>
                 </div>
@@ -316,11 +396,23 @@ export default function GalleryPage({ active, BrandMotifs }) {
                 </button>
               )}
 
-              <img
-                src={activeItem.src}
-                alt={activeItem.title}
-                className="gallery-lightbox__img"
-              />
+              {activeItem.mediaType === "video" ? (
+                <video
+                  key={activeItem.id}
+                  src={activeItem.src}
+                  controls
+                  autoPlay
+                  muted
+                  playsInline
+                  className="gallery-lightbox__video"
+                />
+              ) : (
+                <img
+                  src={activeItem.src}
+                  alt={activeItem.title}
+                  className="gallery-lightbox__img"
+                />
+              )}
 
               {flatVisibleItems.length > 1 && (
                 <button

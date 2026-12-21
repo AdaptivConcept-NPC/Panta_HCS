@@ -1215,11 +1215,59 @@ export default function App() {
             </div>
             </details>
           </div>
-          <a href="#/approach" data-nav aria-current={route === "/approach" ? "page" : undefined}>Approach</a>
-          <a href="#/why-panta" data-nav aria-current={route === "/why-panta" ? "page" : undefined}>Why Panta</a>
-          <a href="#/gallery" data-nav aria-current={route === "/gallery" ? "page" : undefined}>Gallery</a>
-          <a href="#/survey" data-nav aria-current={route === "/survey" ? "page" : undefined}>Service feedback</a>
-          <a href="#/contact" data-interest={contactInterests.unspecified} data-nav aria-current={route === "/contact" ? "page" : undefined}>Contact</a>
+          <a className="desktop-nav__extra" href="#/approach" data-nav aria-current={route === "/approach" ? "page" : undefined}>Approach</a>
+          <a className="desktop-nav__extra" href="#/why-panta" data-nav aria-current={route === "/why-panta" ? "page" : undefined}>Why Panta</a>
+          <a className="desktop-nav__extra" href="#/gallery" data-nav aria-current={route === "/gallery" ? "page" : undefined}>Gallery</a>
+          <a className="desktop-nav__extra" href="#/survey" data-nav aria-current={route === "/survey" ? "page" : undefined}>Service feedback</a>
+          <a className="desktop-nav__extra" href="#/contact" data-interest={contactInterests.unspecified} data-nav aria-current={route === "/contact" ? "page" : undefined}>Contact</a>
+          {(() => {
+            const tabletItems = [
+              { href: "#/approach", path: "/approach", label: "Approach" },
+              { href: "#/why-panta", path: "/why-panta", label: "Why Panta" },
+              { href: "#/gallery", path: "/gallery", label: "Gallery" },
+              { href: "#/survey", path: "/survey", label: "Service feedback" },
+              {
+                href: "#/contact",
+                path: "/contact",
+                label: "Contact",
+                interest: contactInterests.unspecified,
+              },
+            ];
+            const activeItem = tabletItems.find((item) => item.path === route);
+            return (
+              <details
+                className="tablet-menu"
+                onClick={(event) => {
+                  if (event.target.closest("a")) {
+                    event.currentTarget.open = false;
+                  }
+                }}
+              >
+                <summary
+                  className="tablet-menu__trigger"
+                  aria-current={activeItem ? "page" : undefined}
+                >
+                  <span>{activeItem ? activeItem.label : "More"}</span>
+                  <svg className="icon" aria-hidden="true">
+                    <use href="#i-chev" />
+                  </svg>
+                </summary>
+                <div className="tablet-menu__dropdown">
+                  {tabletItems.map((item) => (
+                    <a
+                      key={item.path}
+                      href={item.href}
+                      data-nav
+                      data-interest={item.interest}
+                      aria-current={route === item.path ? "page" : undefined}
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </div>
+              </details>
+            );
+          })()}
         </nav>
 
         <div className="header-actions">

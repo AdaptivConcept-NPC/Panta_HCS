@@ -488,6 +488,71 @@
       .nav-menu__details[open] > summary .icon {
         transform: rotate(180deg);
       }
+      .tablet-menu {
+        display: none;
+        position: relative;
+      }
+      .tablet-menu__trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        color: var(--n700);
+        padding: 0.35rem 0;
+        border-bottom: 2px solid transparent;
+        list-style: none;
+        cursor: pointer;
+        user-select: none;
+        white-space: nowrap;
+      }
+      .tablet-menu__trigger::-webkit-details-marker {
+        display: none;
+      }
+      .tablet-menu__trigger:hover,
+      .tablet-menu__trigger[aria-current="page"] {
+        border-color: var(--gold-500);
+        color: var(--n900);
+      }
+      .tablet-menu__trigger .icon {
+        width: 14px;
+        height: 14px;
+        transition: transform 0.2s var(--ease);
+      }
+      .tablet-menu[open] > .tablet-menu__trigger .icon {
+        transform: rotate(180deg);
+      }
+      .tablet-menu__dropdown {
+        position: absolute;
+        top: calc(100% + 0.6rem);
+        right: 0;
+        min-width: 210px;
+        background: #fff;
+        border: 1px solid var(--n200);
+        border-top: 3px solid var(--gold-500);
+        box-shadow: var(--shadow);
+        padding: 0.5rem 0.9rem;
+        display: grid;
+        color: var(--n900);
+        z-index: 50;
+      }
+      .tablet-menu__dropdown a {
+        display: block;
+        padding: 0.55rem 0.25rem;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.86rem;
+        color: var(--n700);
+        border-bottom: 1px solid var(--n100);
+      }
+      .tablet-menu__dropdown a:last-child {
+        border-bottom: 0;
+      }
+      .tablet-menu__dropdown a:hover,
+      .tablet-menu__dropdown a[aria-current="page"] {
+        color: var(--teal-700);
+      }
       .dropdown {
         position: absolute;
         top: calc(100% + 0.6rem);
@@ -602,6 +667,7 @@
       body.home .site-header:not(.scrolled) .desktop-nav > a,
       body.home .site-header:not(.scrolled) .nav-menu > a,
       body.home .site-header:not(.scrolled) .nav-menu__details > summary,
+      body.home .site-header:not(.scrolled) .tablet-menu__trigger,
       body.home .site-header:not(.scrolled) .menu-btn {
         color: #fff;
       }
@@ -740,7 +806,7 @@
         color: #fff;
         background: #1f2326
           url("https://images.pexels.com/photos/7108319/pexels-photo-7108319.jpeg?auto=compress&cs=tinysrgb&w=1800")
-          right top / cover no-repeat;
+          center top / cover no-repeat;
         overflow: hidden;
       }
       .hero::before {
@@ -1527,7 +1593,7 @@
       .page-hero--with-image::before {
         z-index: 0;
         background-image: var(--hero-image);
-        background-position: right top;
+        background-position: center top;
         background-size: cover;
         background-repeat: no-repeat;
       }
@@ -1947,18 +2013,15 @@
         .desktop-nav {
           gap: 1.1rem;
         }
+        .desktop-nav__extra {
+          display: none;
+        }
+        .tablet-menu {
+          display: block;
+        }
       }
       @media (max-width: 1024px) {
         .ghost {
-          display: none;
-        }
-        .desktop-nav {
-          display: none;
-        }
-        .menu-btn {
-          display: inline-flex;
-        }
-        .header-actions .btn {
           display: none;
         }
         .phases {
@@ -1969,6 +2032,17 @@
         }
         .footer-grid > div:last-child {
           grid-column: 1/-1;
+        }
+      }
+      @media (max-width: 767px) {
+        .desktop-nav {
+          display: none;
+        }
+        .menu-btn {
+          display: inline-flex;
+        }
+        .header-actions .btn {
+          display: none;
         }
       }
       @media (max-width: 900px) {
@@ -2552,15 +2626,61 @@
         background: var(--n100);
         overflow: hidden;
       }
-      .gallery-card__media img {
+      .gallery-card__media img,
+      .gallery-card__media video {
         width: 100%;
         height: 100%;
         object-fit: cover;
         display: block;
         transition: transform 0.35s var(--ease);
       }
-      .gallery-card:hover .gallery-card__media img {
+      .gallery-card:hover .gallery-card__media img,
+      .gallery-card:hover .gallery-card__media video {
         transform: scale(1.04);
+      }
+      .gallery-card__badge {
+        position: absolute;
+        left: 0.75rem;
+        top: 0.75rem;
+        background: rgba(31, 35, 38, 0.84);
+        color: var(--gold-400);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 0.25rem 0.55rem;
+        border-radius: var(--radius);
+      }
+      .gallery-card__play {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: rgba(31, 35, 38, 0.78);
+        border: 2px solid rgba(255, 255, 255, 0.85);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+        transition:
+          opacity 0.2s var(--ease),
+          transform 0.2s var(--ease),
+          background 0.2s var(--ease);
+      }
+      .gallery-card__play svg {
+        width: 22px;
+        height: 22px;
+        margin-left: 2px;
+      }
+      .gallery-card:hover .gallery-card__play {
+        background: rgba(40, 167, 159, 0.9);
+        transform: translate(-50%, -50%) scale(1.06);
+      }
+      .gallery-card.is-previewing .gallery-card__play {
+        opacity: 0;
       }
       .gallery-card__zoom {
         position: absolute;
@@ -2652,7 +2772,8 @@
         max-height: calc(92vh - 72px);
         padding: 1rem 3.5rem;
       }
-      .gallery-lightbox__img {
+      .gallery-lightbox__img,
+      .gallery-lightbox__video {
         max-width: 100%;
         max-height: calc(92vh - 104px);
         object-fit: contain;
@@ -2763,7 +2884,7 @@
         border-radius: inherit;
         overflow: hidden;
         background-image: var(--hero-image);
-        background-position: right top;
+        background-position: center top;
         background-size: cover;
         background-repeat: no-repeat;
       }
